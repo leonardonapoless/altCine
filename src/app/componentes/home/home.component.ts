@@ -43,26 +43,26 @@ export class HomeComponent implements OnInit {
         'Um filme direto ao ponto que faz questão de mostrar outra perspectiva de mundo além da neurotípica que estamos acostumados.'
     },
     {
-      id: 'f2',
-      titulo: 'O Farol',
-      diretor: 'Robert Eggers',
-      pais: 'Estados Unidos / Brasil',
-      duracaoMin: 109,
+      id: 'f20',
+      titulo: 'Minotaur',
+      diretor: 'Andrey Zvyagintsev',
+      pais: 'França / Letônia / Alemanha',
+      duracaoMin: 135,
       classificacao: '16',
       categoria: 'INTERNACIONAL',
-      dataDia: '02',
-      dataMes: '01',
-      dataAno: '2020',
-      capa: 'https://m.media-amazon.com/images/M/MV5BMTI4MjFhMjAtNmQxYi00N2IxLWJjMGEtYWY1YmU3OTQ0Zjk3XkEyXkFqcGc@._V1_.jpg',
-      trailerImg: 'https://i.ytimg.com/vi/Hyag7lR8CPA/maxresdefault.jpg',
-      youtubeId: 'Hyag7lR8CPA',
+      dataDia: '21',
+      dataMes: '05',
+      dataAno: '2026',
+      capa: 'https://m.media-amazon.com/images/M/MV5BMjRjMjUwM2QtMzk1OC00MGU4LTlmZTEtNTJjYWIzNDFlMDZhXkEyXkFqcGc@._V1_FMjpg_UX1200_.jpg',
+      trailerImg: 'https://i.ytimg.com/vi/4ydcWHJ7Klo/maxresdefault.jpg',
+      youtubeId: '4ydcWHJ7Klo',
       mostrarSeloJornal: false,
       linhasVazias: false,
       mostrarSetaPlay: true,
       resenha:
-        'Filmado em película 35mm preto e branco com proporção quase quadrada 1.19:1 e lentes vintage Baltar, O Farol tranca Willem Dafoe e Robert Pattinson em um rochedo isolado da Nova Inglaterra no fim do século XIX.\n' +
-        'Co-produzido pelo brasileiro Rodrigo Teixeira (RT Features) ao lado da A24, o filme de Robert Eggers transforma o trabalho braçal sob tempestades incessantes em um delírio mitológico entre Prometeu, Proteu e contos de marinheiros.\n' +
-        'O desenho de som ensurdecedor da sirene de nevoeiro e o duelo verbal entre os dois faroleiros fazem desta uma das experiências mais hipnóticas do cinema independente contemporâneo.'
+        'Vencedor do Grand Prix em Cannes 2026, Minotaur marca o retorno de Andrey Zvyagintsev (Leviatã, Sem Amor) com um thriller político e doméstico ambientado na Rússia de 2022, em plena mobilização militar.\n' +
+        'Inspirado livremente em A Mulher Infiel, de Claude Chabrol, o filme acompanha Gleb (Dmitriy Mazurov), um executivo pressionado a entregar funcionários para o front enquanto descobre que a esposa, Galina (Iris Lebedeva), mantém um caso.\n' +
+        'Com fotografia gélida e tensão sufocante, Zvyagintsev transforma o colapso conjugal e a engrenagem burocrática do Estado em um labirinto moral onde cada tentativa de manter o controle empurra o protagonista para a violência.'
     }
   ];
 
