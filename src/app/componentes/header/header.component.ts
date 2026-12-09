@@ -5,10 +5,11 @@ import { filter } from 'rxjs';
 import { Usuario } from '../../Usuario';
 import { TemaService } from '../../servicos/tema.service';
 import { UsuarioService } from '../../servicos/usuario.service';
+import { LogoAltcineComponent } from './logo-altcine/logo-altcine.component';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, LogoAltcineComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })

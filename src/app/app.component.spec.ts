@@ -66,7 +66,7 @@ describe('AppComponent', () => {
     expect(fixture.componentInstance.modoAtual()).toBe('auth');
     expect(fixture.componentInstance.mostrarFooter()).toBe(false);
     expect(fixture.componentInstance.classeFundo()).toContain('fundo-login');
-    expect(loginEl.querySelector('img[src="img/assets/logo-main.svg"]')).toBeNull();
+    expect(loginEl.querySelector('app-logo-altcine')).toBeNull();
     expect(loginEl.querySelector('img[src="img/assets/logo--simple-bw.svg"]')).toBeTruthy();
 
     await router.navigateByUrl('/cadastro');

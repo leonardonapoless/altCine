@@ -68,6 +68,10 @@
   height: 32px;
 }
 
+.logo-link {
+  pointer-events: none;
+}
+
 .logo-altcine {
   width: 310px;
   max-width: 100%;

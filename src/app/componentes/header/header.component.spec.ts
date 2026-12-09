@@ -43,7 +43,7 @@ describe('HeaderComponent', () => {
     fixture.componentRef.setInput('modo', 'detalhe');
     fixture.detectChanges();
     expect(el.querySelectorAll('.lista-categorias a').length).toBe(3);
-    expect(el.querySelector('img[src="img/assets/logo-main.svg"].icone-pb')).toBeTruthy();
+    expect(el.querySelector('app-logo-altcine.logo-altcine.icone-pb svg.logo-svg')).toBeTruthy();
 
     fixture.componentRef.setInput('modo', 'planos');
     fixture.detectChanges();
