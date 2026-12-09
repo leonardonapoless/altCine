@@ -1,0 +1,228 @@
+<main class="container-xxl px-3 px-md-5 auth-container">
+  <div class="row w-100 g-4 auth-row">
+    <div class="col-12 col-lg-4 auth-col-logo">
+      <a routerLink="/" aria-label="Página inicial altCine">
+        <img
+          src="img/assets/logo--simple-bw.svg"
+          alt="altCine"
+          class="logo-auth logo-bw"
+        />
+      </a>
+    </div>
+
+    <div class="col-12 col-lg-5 auth-col-form">
+      <form #cadastroForm="ngForm" (ngSubmit)="cadastrar(cadastroForm)" class="auth-form mx-auto" novalidate>
+        <div class="d-flex flex-column gap-3">
+          <div>
+            <label for="cadNome" class="label-auth">Nome Completo</label>
+            <input
+              id="cadNome"
+              type="text"
+              class="campo-pill-preto"
+              placeholder=""
+              name="nomeCompleto"
+              #nomeCtrl="ngModel"
+              required
+              appNomeCompleto
+              maxlength="80"
+              autocomplete="name"
+              [(ngModel)]="nomeCompleto"
+              [class.campo-invalido]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || cadastroForm.submitted)"
+              [class.campo-valido]="nomeCtrl.valid && nomeCtrl.dirty"
+              [attr.aria-invalid]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || cadastroForm.submitted)"
+              [attr.aria-describedby]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || cadastroForm.submitted) ? 'erroCadNome' : null"
+            />
+            @if (nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || cadastroForm.submitted)) {
+              <p id="erroCadNome" class="msg-validacao-erro" role="alert">
+                @if (nomeCtrl.errors?.['required']) {
+                  Informe seu nome completo.
+                } @else {
+                  Use apenas letras e espaços (mín. 2 caracteres).
+                }
+              </p>
+            }
+          </div>
+          <div>
+            <label for="cadUsuario" class="label-auth">Nome de Usuário</label>
+            <input
+              id="cadUsuario"
+              type="text"
+              class="campo-pill-preto"
+              placeholder=""
+              name="nomeUsuario"
+              #usuarioCtrl="ngModel"
+              required
+              appNomeUsuario
+              maxlength="30"
+              autocomplete="username"
+              [(ngModel)]="nomeUsuario"
+              [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || cadastroForm.submitted)"
+              [class.campo-valido]="usuarioCtrl.valid && usuarioCtrl.dirty"
+              [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || cadastroForm.submitted)"
+              [attr.aria-describedby]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || cadastroForm.submitted) ? 'erroCadUsuario' : null"
+            />
+            @if (usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || cadastroForm.submitted)) {
+              <p id="erroCadUsuario" class="msg-validacao-erro" role="alert">
+                @if (usuarioCtrl.errors?.['required']) {
+                  Informe um nome de usuário.
+                } @else {
+                  3 a 30 caracteres (letras, números, ponto, traço ou sublinhado; sem iniciar/terminar com símbolo).
+                }
+              </p>
+            }
+          </div>
+          <div>
+            <label for="cadEmail" class="label-auth">E-Mail</label>
+            <input
+              id="cadEmail"
+              type="email"
+              class="campo-pill-preto"
+              placeholder=""
+              name="email"
+              #emailCtrl="ngModel"
+              required
+              appEmailRobusto
+              autocomplete="email"
+              [(ngModel)]="email"
+              [class.campo-invalido]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted)"
+              [class.campo-valido]="emailCtrl.valid && emailCtrl.dirty"
+              [attr.aria-invalid]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted)"
+              [attr.aria-describedby]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted) ? 'erroCadEmail' : null"
+            />
+            @if (emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted)) {
+              <p id="erroCadEmail" class="msg-validacao-erro" role="alert">
+                @if (emailCtrl.errors?.['required']) {
+                  Informe seu e-mail.
+                } @else {
+                  Informe um e-mail válido (ex: nome@dominio.com).
+                }
+              </p>
+            }
+          </div>
+          <div>
+            <label for="cadSenha" class="label-auth">Senha</label>
+            <div class="auth-senha-wrap">
+              <input
+                id="cadSenha"
+                [type]="mostrarSenha ? 'text' : 'password'"
+                class="campo-pill-preto auth-input-senha"
+                placeholder=""
+                name="senha"
+                #senhaCtrl="ngModel"
+                required
+                appSenhaForte
+                maxlength="64"
+                autocomplete="new-password"
+                [(ngModel)]="senha"
+                [class.campo-invalido]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || cadastroForm.submitted)"
+                [class.campo-valido]="senhaCtrl.valid && senhaCtrl.dirty"
+                [attr.aria-invalid]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || cadastroForm.submitted)"
+                [attr.aria-describedby]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || cadastroForm.submitted) ? 'erroCadSenha' : 'reqCadSenha'"
+              />
+              <button
+                type="button"
+                class="auth-btn-ver"
+                (click)="alternarMostrarSenha()"
+                [attr.aria-label]="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'">
+                {{ mostrarSenha ? 'OCULTAR' : 'VER' }}
+              </button>
+            </div>
+            @if (senha.length > 0 || senhaCtrl.touched || cadastroForm.submitted) {
+              <ul id="reqCadSenha" class="senha-requisitos" aria-live="polite">
+                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.min8">
+                  {{ requisitosSenha.min8 ? '✓' : '•' }} 8+ chars
+                </li>
+                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.maiuscula">
+                  {{ requisitosSenha.maiuscula ? '✓' : '•' }} Maiúscula
+                </li>
+                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.minuscula">
+                  {{ requisitosSenha.minuscula ? '✓' : '•' }} Minúscula
+                </li>
+                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.numero">
+                  {{ requisitosSenha.numero ? '✓' : '•' }} Número
+                </li>
+                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.simbolo">
+                  {{ requisitosSenha.simbolo ? '✓' : '•' }} Símbolo
+                </li>
+                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.semEspacos">
+                  {{ requisitosSenha.semEspacos ? '✓' : '•' }} Sem espaços
+                </li>
+              </ul>
+            }
+            @if (senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || cadastroForm.submitted)) {
+              <p id="erroCadSenha" class="msg-validacao-erro" role="alert">
+                @if (senhaCtrl.errors?.['required']) {
+                  Informe uma senha forte.
+                } @else {
+                  A senha precisa cumprir todos os requisitos acima.
+                }
+              </p>
+            }
+          </div>
+          <div>
+            <label for="cadConfirmarSenha" class="label-auth">Confirmar Senha</label>
+            <input
+              id="cadConfirmarSenha"
+              [type]="mostrarSenha ? 'text' : 'password'"
+              class="campo-pill-preto"
+              placeholder=""
+              name="confirmarSenha"
+              #confirmarCtrl="ngModel"
+              required
+              [appConfirmarSenha]="senha"
+              maxlength="64"
+              autocomplete="new-password"
+              [(ngModel)]="confirmarSenha"
+              [class.campo-invalido]="confirmarCtrl.invalid && (confirmarCtrl.dirty || confirmarCtrl.touched || cadastroForm.submitted)"
+              [class.campo-valido]="confirmarCtrl.valid && confirmarCtrl.dirty"
+              [attr.aria-invalid]="confirmarCtrl.invalid && (confirmarCtrl.dirty || confirmarCtrl.touched || cadastroForm.submitted)"
+              [attr.aria-describedby]="confirmarCtrl.invalid && (confirmarCtrl.dirty || confirmarCtrl.touched || cadastroForm.submitted) ? 'erroCadConfirmar' : null"
+            />
+            @if (confirmarCtrl.invalid && (confirmarCtrl.dirty || confirmarCtrl.touched || cadastroForm.submitted)) {
+              <p id="erroCadConfirmar" class="msg-validacao-erro" role="alert">
+                @if (confirmarCtrl.errors?.['required']) {
+                  Confirme sua senha.
+                } @else {
+                  As senhas não conferem.
+                }
+              </p>
+            }
+          </div>
+        </div>
+
+        @if (erro) {
+          <p class="auth-erro mt-3 mb-0 text-center">{{ erro }}</p>
+        }
+
+        <div class="text-center mt-4">
+          <button
+            type="submit"
+            class="btn-auth-principal"
+            [disabled]="cadastroForm.invalid || !dadosValidos() || enviando"
+          >
+            Criar Conta
+          </button>
+          <div class="sublinhado-duplo-vazio mx-auto"></div>
+        </div>
+
+        <div class="mt-4">
+          <a routerLink="/login" class="link-auth-secundario">
+            <span>Entrar</span>
+            <div class="sublinhado-duplo sublinhado-duplo-compacto"></div>
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <div class="col-12 col-lg-3 auth-col-membro">
+      <a routerLink="/planos" class="bloco-seja-membro">
+        <img
+          src="img/assets/subscription.svg"
+          alt="Seja Membro"
+          class="cadeira-auth icone-pb icone-tema-invertido"
+        />
+        <span class="texto-seja-membro">SEJA MEMBRO</span>
+      </a>
+    </div>
+  </div>
+</main>

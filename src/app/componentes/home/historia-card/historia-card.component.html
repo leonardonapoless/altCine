@@ -1,0 +1,36 @@
+<section class="historia-section">
+  <div class="linha-roxa-decorativa mb-4"></div>
+
+  <div class="historia-conteudo">
+    <h2 class="titulo-historia mb-3 px-1">Breve História do Cinema Alternativo</h2>
+
+    <div class="bloco-papel-wrap">
+      <div class="papel-camada-preta"></div>
+
+      <div class="papel-principal papel-pautado">
+        <p class="texto-historia mb-4">
+          O cinema é uma manifestação do espirito artistico visual. E assim como qualquer arte, ela possui um
+          modus operandi para produzi-la. O cinema sempre se destacou por ser uma manifestação rica e cheia de glamour.
+          Porém, ela tem sua beleza singular justamente quando autores utilizam da ausência desse glamour nas suas
+          produções para criar obras cruas e diretas. O Cinema Alternativo é uma resposta aos grandes estúdios e corporações.
+        </p>
+
+        @if (mostrarMais) {
+          <p class="texto-historia mb-4">
+            De mostras universitárias e cineclubes de bairro até festivais independentes como Sundance, Tiradentes e
+            Rotterdam, obras de baixo orçamento abriram espaço para vozes autorais, narrativas locais e experimentação
+            estética longe da fórmula comercial.
+          </p>
+        }
+
+        <div class="text-center pt-1">
+          <button type="button" class="btn-veja-mais" (click)="alternarMais()">
+            <span>{{ mostrarMais ? 'MENOS -' : 'VEJA +' }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="linha-roxa-decorativa mt-4"></div>
+</section>

@@ -1,0 +1,45 @@
+@if (filme) {
+  <div class="popup-fundo" (click)="fechar()"></div>
+
+  <div
+    class="popup-janela"
+    [class.popup-maximizado]="maximizado"
+    [style.left.px]="popupLeftPx"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Trailer do filme"
+    (click)="$event.stopPropagation()">
+    <div class="popup-barra-roxa">
+      <button type="button" class="btn-janela-img" (click)="fechar()" aria-label="Fechar trailer">
+        <img src="img/assets/player-window-close.svg" alt="" width="44" height="44">
+      </button>
+      <button
+        type="button"
+        class="btn-janela-img"
+        (click)="alternarMaximizar()"
+        [attr.aria-label]="maximizado ? 'Restaurar trailer' : 'Maximizar trailer'">
+        <img src="img/assets/player-window-maximize.svg" alt="" width="50" height="50">
+      </button>
+    </div>
+
+    <div class="popup-video-wrap">
+      <div class="popup-aspect-16x9">
+        <app-youtube-player
+          [youtubeId]="filme.youtubeId || 'z9gIOmX1G-s'"
+          [cardRef]="filme.id || 'f1'"
+          [titulo]="'Trailer de ' + filme.titulo"
+          iframeClass="popup-iframe">
+        </app-youtube-player>
+      </div>
+    </div>
+
+    <img
+      src="img/assets/player-bubble-tail.svg"
+      alt=""
+      class="popup-bubble-tail"
+      [class.popup-bubble-tail-invertida]="tailInvertido"
+      [style.left.px]="tailLeftPx"
+      width="56"
+      height="74">
+  </div>
+}

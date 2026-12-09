@@ -1,0 +1,179 @@
+<header class="header-altcine position-relative" [class.header-planos]="modo === 'planos'" [class.header-auth]="modo === 'auth'">
+  <div class="header-container pt-3 pb-2 px-3 px-md-5">
+    <div class="row align-items-center g-3">
+
+      @if (modo === 'home' || modo === 'detalhe') {
+        <div class="col-12 col-lg-4 order-2 order-lg-1">
+          <div class="lista-categorias">
+            <a routerLink="/filmes" [queryParams]="{ categoria: 'NACIONAL' }" class="item-categoria item-nacional">
+              <span>NACIONAL</span>
+              <img src="img/assets/flag-brazil.svg" alt="" class="icone-bandeira">
+            </a>
+
+            <a routerLink="/filmes" [queryParams]="{ categoria: 'INTERNACIONAL' }" class="item-categoria item-internacional">
+              <span>INTERNACIONAL</span>
+              <img src="img/assets/world.svg" alt="" class="icone-globo">
+            </a>
+
+            <a routerLink="/filmes" [queryParams]="{ categoria: 'THROWBACKS' }" class="item-categoria item-throwbacks">
+              <img src="img/assets/throwback.svg" alt="" class="icone-balao icone-tema-invertido">
+              <span>THROWBACKS</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-7 col-lg-4 order-1 order-lg-2 text-lg-center">
+          <a routerLink="/" class="logo-link d-inline-block" title="altCine - Pagina Inicial">
+            <img
+              src="img/assets/logo-main.svg"
+              alt="Logo altCine"
+              class="logo-altcine"
+              [class.icone-pb]="modo === 'detalhe'">
+          </a>
+        </div>
+      } @else if (modo === 'planos') {
+        <div class="col-6 col-lg-3 order-1">
+          <a routerLink="/" class="logo-link d-inline-block" title="altCine - Pagina Inicial">
+            <img src="img/assets/logo-main.svg" alt="Logo altCine" class="logo-altcine logo-planos">
+          </a>
+        </div>
+
+        <div class="col-12 col-lg-6 order-3 order-lg-2 d-flex justify-content-center">
+          <div class="cartao-cult-header">
+            <h1 class="titulo-cult-header mb-1">O quão CULT você é???</h1>
+            <p class="subtitulo-cult-header mb-0">Prove o seu valor para a comunidade do cinema!</p>
+          </div>
+        </div>
+      } @else if (modo === 'busca') {
+        <div class="col-7 col-lg-6">
+          <a routerLink="/" class="logo-link d-inline-block" title="altCine - Pagina Inicial">
+            <img src="img/assets/logo-main.svg" alt="Logo altCine" class="logo-altcine logo-busca icone-pb">
+          </a>
+        </div>
+      } @else {
+        <div class="col-6"></div>
+      }
+
+      <div [class]="classeColunaDireita()">
+        @if (modo === 'home' || modo === 'busca' || modo === 'detalhe') {
+          @if (usuarioLogado) {
+            <a
+              routerLink="/perfil"
+              class="acao-icone acao-perfil-header badge-usuario-header text-decoration-none"
+              title="Meu Perfil">
+              @if (temAvatarCustomizado() && !avatarHeaderErro) {
+                <img
+                  [src]="usuarioLogado.avatar"
+                  [alt]="'Foto de ' + usuarioLogado.nomeCompleto"
+                  class="avatar-perfil-header"
+                  (error)="aoErrarAvatarHeader()">
+              } @else {
+                <img
+                  src="img/assets/profile.svg"
+                  alt="Meu Perfil"
+                  class="icone-header icone-perfil-header icone-tema-invertido">
+              }
+              <span class="nome-usuario-header">&#64;{{ usuarioLogado.nomeUsuario }}</span>
+            </a>
+          } @else {
+            <a routerLink="/login" class="acao-icone" title="Entrar">
+              <img src="img/icone-login.svg" alt="Entrar" class="icone-header icone-login-header">
+            </a>
+          }
+
+          <a routerLink="/planos" class="acao-icone" title="Planos - Seja Membro">
+            <img src="img/assets/subscription.svg" alt="Planos" class="icone-header">
+          </a>
+        } @else {
+          @if (usuarioLogado) {
+            <a
+              routerLink="/perfil"
+              class="acao-icone acao-perfil-header badge-usuario-header text-decoration-none"
+              title="Meu Perfil">
+              @if (temAvatarCustomizado() && !avatarHeaderErro) {
+                <img
+                  [src]="usuarioLogado.avatar"
+                  [alt]="'Foto de ' + usuarioLogado.nomeCompleto"
+                  class="avatar-perfil-header"
+                  (error)="aoErrarAvatarHeader()">
+              } @else {
+                <img
+                  src="img/assets/profile.svg"
+                  alt="Meu Perfil"
+                  class="icone-header icone-perfil-header icone-tema-invertido">
+              }
+              <span class="nome-usuario-header">&#64;{{ usuarioLogado.nomeUsuario }}</span>
+            </a>
+          }
+
+          <a routerLink="/" class="acao-icone" title="Voltar para Home">
+            <img
+              [src]="temaService.modoEscuro ? 'img/assets/icone-home-branco.svg' : 'img/assets/icone-home.svg'"
+              alt="Home"
+              class="icone-header icone-home-header">
+          </a>
+        }
+
+        <button
+          type="button"
+          class="acao-icone btn-menu-hamburguer"
+          [class.menu-ativo]="menuAberto"
+          (click)="alternarMenu()"
+          [attr.aria-expanded]="menuAberto"
+          [attr.aria-label]="menuAberto ? 'Fechar menu' : 'Abrir menu'">
+          <img src="img/assets/menu-hamburger.svg" alt="" class="icone-header icone-menu-header icone-tema-invertido">
+        </button>
+
+        @if (menuAberto) {
+          <div class="menu-fundo-clique" (click)="fecharMenu()"></div>
+          <nav class="menu-suspenso" aria-label="Navegacao principal">
+            @if (usuarioLogado) {
+              <div class="menu-usuario">
+                <span class="menu-usuario-arroba">&#64;{{ usuarioLogado.nomeUsuario }}</span>
+                <button type="button" class="btn-sair-menu" (click)="sair()">Sair</button>
+              </div>
+              <div class="menu-divisor"></div>
+              <a routerLink="/perfil" routerLinkActive="link-ativo" (click)="fecharMenu()">
+                Meu Perfil
+              </a>
+              @if (ehAdmin()) {
+                <a routerLink="/gerenciar" routerLinkActive="link-ativo" (click)="fecharMenu()">
+                  Gerenciar Catálogo
+                </a>
+              }
+              <div class="menu-divisor"></div>
+            }
+
+            <a routerLink="/" routerLinkActive="link-ativo" [routerLinkActiveOptions]="{ exact: true }" (click)="fecharMenu()">
+              Início
+            </a>
+            <a routerLink="/filmes" routerLinkActive="link-ativo" [routerLinkActiveOptions]="{ exact: true }" (click)="fecharMenu()">
+              Busca de Sessões
+            </a>
+            <a routerLink="/filmes" [queryParams]="{ categoria: 'NACIONAL' }" routerLinkActive="link-ativo" (click)="fecharMenu()">
+              Nacional
+            </a>
+            <a routerLink="/filmes" [queryParams]="{ categoria: 'INTERNACIONAL' }" routerLinkActive="link-ativo" (click)="fecharMenu()">
+              Internacional
+            </a>
+            <a routerLink="/filmes" [queryParams]="{ categoria: 'THROWBACKS' }" routerLinkActive="link-ativo" (click)="fecharMenu()">
+              Throwbacks
+            </a>
+            <a routerLink="/planos" routerLinkActive="link-ativo" (click)="fecharMenu()">
+              Planos
+            </a>
+
+            @if (!usuarioLogado) {
+              <a routerLink="/login" routerLinkActive="link-ativo" (click)="fecharMenu()">
+                Entrar
+              </a>
+              <a routerLink="/cadastro" routerLinkActive="link-ativo" (click)="fecharMenu()">
+                Criar Conta
+              </a>
+            }
+          </nav>
+        }
+      </div>
+    </div>
+  </div>
+</header>

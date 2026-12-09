@@ -1,0 +1,31 @@
+<svg width="1460" height="1000" viewBox="0 0 146 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="30" y="16" width="88" height="65" rx="32.5" fill="#6B24FF"/>
+<g>
+<g clip-path="url(#clip0_56_773)">
+<rect x="28.5" y="14.5" width="91" height="68" rx="34" stroke-width="3" stroke="white"/>
+</g>
+</g>
+<g>
+<g clip-path="url(#clip1_56_773)">
+<g>
+<rect x="28.5" y="14.5" width="91" height="68" rx="34" stroke-width="3" stroke="black" shape-rendering="crispEdges"/>
+</g>
+</g>
+</g>
+<g>
+<rect width="3.20287" height="36.833" rx="1.60143" transform="matrix(0.61908 -0.785328 0.61908 0.785328 50.6559 35.4742)" fill="#846299"/>
+<rect width="3.21589" height="37.745" rx="1.60795" transform="matrix(-0.605719 -0.795679 -0.632372 0.774665 97.442 34.9574)" fill="#846299"/>
+</g>
+<g>
+<rect width="3.20287" height="36.833" rx="1.60143" transform="matrix(0.61908 -0.785328 0.61908 0.785328 50.6559 37.4742)" fill="white"/>
+<rect width="3.21589" height="37.745" rx="1.60795" transform="matrix(-0.605719 -0.795679 -0.632372 0.774665 97.442 36.9574)" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_56_773">
+<rect width="145" height="40" fill="white"/>
+</clipPath>
+<clipPath id="clip1_56_773">
+<rect width="145" height="61" fill="white" transform="translate(0.5 39)"/>
+</clipPath>
+</defs>
+</svg>

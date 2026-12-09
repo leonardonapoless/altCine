@@ -1,0 +1,330 @@
+@if (isModoCategoria()) {
+  <main class="container-fluid home-container py-4 px-3 px-lg-4">
+    <app-categoria-vitrine
+      [categoria]="categoriaAtiva"
+      [filmes]="filmesCategoria"
+      [sessoes]="todasSessoes" />
+  </main>
+} @else {
+  <main class="pagina-busca">
+    <div class="container-xxl pt-4 pb-3 px-3 px-md-5">
+      <section class="busca-palco-wrap secao-busca">
+        <div class="caixa-localizacao-sombra"></div>
+        <div class="caixa-localizacao">
+          <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-12 col-lg-4 d-flex flex-column align-items-center">
+              <a [routerLink]="['/filmes', filmePrincipal.id]" class="destaque-busca-link">
+                <div class="destaque-poster-wrap">
+                  <div class="destaque-poster-fundo"></div>
+                  <img
+                    [src]="filmePrincipal.capa"
+                    [alt]="filmePrincipal.titulo"
+                    class="destaque-poster-img"
+                    (error)="aoErrarCapa($event)"
+                  />
+                </div>
+                <span class="busca-ficha-cta">Ver ficha completa</span>
+              </a>
+
+              <dl class="detalhe-ficha-ledger busca-ficha-ledger mt-3 mb-0">
+                @if (filmePrincipal.diretor) {
+                  <div class="ficha-linha">
+                    <dt>DIREÇÃO</dt>
+                    <dd>{{ filmePrincipal.diretor }}</dd>
+                  </div>
+                }
+                <div class="ficha-linha">
+                  <dt>ESTREIA</dt>
+                  <dd>{{ filmePrincipal.dataAno }}</dd>
+                </div>
+                @if (filmePrincipal.duracaoMin) {
+                  <div class="ficha-linha">
+                    <dt>DURAÇÃO</dt>
+                    <dd>{{ filmePrincipal.duracaoMin }} min</dd>
+                  </div>
+                }
+              </dl>
+
+            </div>
+
+            <div class="col-12 col-lg-8 d-flex flex-column">
+              <div class="busca-palco-topo mb-3">
+                <h1 class="busca-titulo-principal mt-1 mb-1">{{ filmePrincipal.titulo }}</h1>
+                <h2 class="localizacao-titulo mb-0">
+                  Encontre sessões perto de você, calcule distâncias e vá direto à bilheteria, sem reunião de conselho.
+                </h2>
+              </div>
+
+              <div class="busca-filtros-linha mb-3">
+                <div class="busca-filtro-col">
+                  <label for="filtroEstado" class="label-filtro">Estado</label>
+                  <app-campo-busca-dropdown
+                    idCampo="filtroEstado"
+                    [opcoes]="estados"
+                    [valor]="estado"
+                    (valorChange)="aoMudarEstado($event)"
+                  />
+                </div>
+
+                <div class="busca-filtro-col">
+                  <label for="filtroCidade" class="label-filtro">Cidade</label>
+                  <app-campo-busca-dropdown
+                    idCampo="filtroCidade"
+                    [opcoes]="cidadesDisponiveis()"
+                    [valor]="cidade"
+                    (valorChange)="aoMudarCidade($event)"
+                  />
+                </div>
+
+                <div class="busca-filtro-col">
+                  <label for="filtroRaio" class="label-filtro">Raio de KM</label>
+                  <app-campo-busca-dropdown
+                    idCampo="filtroRaio"
+                    [opcoes]="raiosKm"
+                    [valor]="raioKm"
+                    (valorChange)="aoMudarRaio($event)"
+                  />
+                </div>
+              </div>
+
+              <form #cepForm="ngForm" class="busca-cep-linha mb-3" (ngSubmit)="buscarPorCepOuEndereco(cepForm)" novalidate>
+                <div class="busca-cep-campo">
+                  <label for="campoCepEndereco" class="label-filtro">CEP ou endereço</label>
+                  <div class="busca-cep-controles">
+                    <input
+                      id="campoCepEndereco"
+                      name="termoCepEndereco"
+                      type="text"
+                      required
+                      appCepOuEndereco
+                      maxlength="120"
+                      class="busca-cep-input"
+                      [(ngModel)]="termoCepEndereco"
+                      #cepCtrl="ngModel"
+                      [class.campo-invalido]="cepCtrl.invalid && (cepCtrl.dirty || cepCtrl.touched || cepForm.submitted)"
+                      [class.campo-valido]="cepCtrl.valid && cepCtrl.dirty"
+                      [attr.aria-invalid]="cepCtrl.invalid && (cepCtrl.dirty || cepCtrl.touched || cepForm.submitted) ? 'true' : 'false'"
+                      [attr.aria-describedby]="cepCtrl.invalid && (cepCtrl.dirty || cepCtrl.touched || cepForm.submitted) ? 'erroCepValidacao' : null"
+                      placeholder="Ex: 30130-010 ou Savassi, BH"
+                      autocomplete="postal-code"
+                    />
+                    <button
+                      id="btnBuscarCep"
+                      type="submit"
+                      class="btn-cep-buscar"
+                      [disabled]="buscandoCep || cepForm.invalid || !termoCepEndereco.trim()"
+                    >
+                      {{ buscandoCep ? 'Buscando...' : 'Calcular distância' }}
+                    </button>
+                    @if (origemCep) {
+                      <button
+                        id="btnLimparCep"
+                        type="button"
+                        class="btn-limpar-gps"
+                        (click)="limparCep()"
+                      >
+                        Limpar CEP
+                      </button>
+                    }
+                  </div>
+                  @if (cepCtrl.invalid && (cepCtrl.dirty || cepCtrl.touched || cepForm.submitted)) {
+                    <p id="erroCepValidacao" class="msg-validacao-erro" role="alert">
+                      @if (cepCtrl.errors?.['required']) {
+                        Informe um CEP (00000-000) ou endereço.
+                      } @else {
+                        CEP inválido ou endereço muito curto (use 8 dígitos ou ao menos 3 caracteres).
+                      }
+                    </p>
+                  }
+                </div>
+              </form>
+
+              <div class="barra-controles-loc mb-4">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <button
+                      id="btnUsarGps"
+                      type="button"
+                      class="btn-gps-loc"
+                      [disabled]="localizandoGps"
+                      (click)="usarMinhaLocalizacao()"
+                    >
+                      {{ localizandoGps ? 'Localizando...' : 'Usar minha localização' }}
+                    </button>
+
+                    @if (usandoGps) {
+                      <button
+                        id="btnLimparGps"
+                        type="button"
+                        class="btn-limpar-gps"
+                        (click)="limparGps()"
+                      >
+                        Limpar GPS
+                      </button>
+                    }
+                  </div>
+
+                  <div class="grupo-escopo" role="group" aria-label="Escopo de filmes na busca">
+                    <button
+                      id="btnEscopoAtivo"
+                      type="button"
+                      class="btn-escopo"
+                      [class.btn-escopo-ativo]="escopoFilme === 'ativo'"
+                      [attr.aria-pressed]="escopoFilme === 'ativo'"
+                      (click)="definirEscopoFilme('ativo')"
+                    >
+                      Este filme
+                    </button>
+                    <button
+                      id="btnEscopoTodos"
+                      type="button"
+                      class="btn-escopo"
+                      [class.btn-escopo-ativo]="escopoFilme === 'todos'"
+                      [attr.aria-pressed]="escopoFilme === 'todos'"
+                      (click)="definirEscopoFilme('todos')"
+                    >
+                      Todos em cartaz
+                    </button>
+                  </div>
+                </div>
+
+                @if (usandoGps) {
+                  <p class="status-gps-ativo mt-2 mb-0" role="status">
+                    GPS ativo. Distâncias calculadas a partir da sua posição.
+                  </p>
+                }
+
+                @if (origemCep) {
+                  <p class="status-gps-ativo mt-2 mb-0" role="status">
+                    Origem definida: {{ origemCep.rotulo }}. Distâncias calculadas a partir deste local.
+                  </p>
+                }
+
+                @if (erroGps) {
+                  <p class="erro-gps-loc mt-2 mb-0" role="alert">{{ erroGps }}</p>
+                }
+
+                @if (erroCep) {
+                  <p class="erro-gps-loc mt-2 mb-0" role="alert">{{ erroCep }}</p>
+                }
+              </div>
+
+              @if (sessoesEncontradas.length === 0) {
+                <div class="caixa-sessoes papel-pautado papel-pautado-adaptavel caixa-sessoes-vazia">
+                  <div class="row g-3 align-items-center">
+                    <div class="col-12 col-md-7 text-center text-md-start">
+                      @if (escopoFilme === 'ativo' && salasOutrasExibicoes.length > 0) {
+                        <p class="sessoes-subtexto mb-2">
+                          <strong>{{ filmePrincipal.titulo }}</strong> não está em cartaz em {{ resumoRegiaoBusca() }}, mas verificamos
+                          {{ salasOutrasExibicoes.length }}
+                          {{ salasOutrasExibicoes.length === 1 ? 'sala aberta' : 'salas abertas' }}
+                          neste raio passando outros filmes:
+                        </p>
+                        <ul class="bilhete-verificacao-vazio mb-3">
+                          @for (sala of salasOutrasExibicoes; track sala.id) {
+                            <li>
+                              <strong>{{ sala.cinema }}</strong> ({{ sala.distanciaTexto }}),
+                              <span>{{ sala.titulosResumo }}</span>
+                            </li>
+                          }
+                        </ul>
+                      } @else if (raioKm && raioNumerico() < 100 && (estado || cidade || usandoGps || origemCep)) {
+                        <p class="sessoes-subtexto mb-3">
+                          Nenhuma sala com este título em {{ raioKm }}. Amplie o raio: networking ainda não teletransporta cinema.
+                        </p>
+                      } @else if (estado || cidade || usandoGps || origemCep) {
+                        <p class="sessoes-subtexto mb-3">
+                          Nenhuma sessão confirmada em {{ resumoRegiaoBusca() }}. O conselho está deliberando; tente uma cidade do circuito.
+                        </p>
+                      } @else {
+                        <p class="sessoes-subtexto mb-3">
+                          Escolha estado e cidade, informe seu CEP ou ative o GPS. Kendall já preparou a apresentação.
+                        </p>
+                      }
+
+                      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-3">
+                        @if (escopoFilme === 'ativo' && salasOutrasExibicoes.length > 0) {
+                          <button
+                            id="btnVerOutrosFilmes"
+                            type="button"
+                            class="btn-atalho-sessao"
+                            (click)="definirEscopoFilme('todos')"
+                          >
+                            Ver todos em cartaz ({{ outrasSessoesNaRegiao }})
+                          </button>
+                        } @else if (raioKm && raioNumerico() < 100 && (estado || cidade || usandoGps || origemCep)) {
+                          <button
+                            id="btnAmpliarRaio"
+                            type="button"
+                            class="btn-atalho-sessao"
+                            (click)="ampliarRaioPara50Ou100Km()"
+                          >
+                            Ampliar raio para {{ raioNumerico() < 50 ? '50 km' : '100 km' }}
+                          </button>
+                        }
+
+                        <a routerLink="/" class="busca-link-home">Voltar à página inicial</a>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-5 text-center">
+                      <figure class="kendall-frame-wrap">
+                        <div class="kendall-frame-foto-wrap">
+                          <img
+                            src="img/assets/sessao-indisponivel.jpeg"
+                            alt="Nenhuma sessão disponível no momento"
+                            class="rosto-triste kendall-frame-img"
+                          />
+                        </div>
+                        <figcaption class="kendall-legenda">
+                          {{ legendaKendall() }}
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </div>
+              </div>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    @if (gruposConfirmados.length > 0) {
+      <app-sessoes-resultados
+        [filmePrincipal]="filmePrincipal"
+        [escopoFilme]="escopoFilme"
+        [gruposConfirmados]="gruposConfirmados"
+        [salasOutrasExibicoes]="salasOutrasExibicoes"
+        [cinemaSelecionadoId]="cinemaSelecionadoId"
+        [resumoRegiao]="resumoRegiaoBusca()"
+        [raioKm]="raioNumerico()"
+        [origem]="origemAtiva"
+        [temaEscuro]="temaEscuroAtivo()"
+        (selecionarCinema)="selecionarCinema($event)"
+        (verTodosNaRegiao)="definirEscopoFilme('todos')"
+        (trocarFilme)="aoTrocarFilme($event)"
+      />
+    }
+
+    <div class="container-xxl py-5 px-3 px-md-5">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4 busca-sugestoes-topo">
+        <div>
+          <span class="busca-eyebrow-claro">EXPLORE O CATÁLOGO</span>
+          <h2 class="detalhe-secao-titulo mb-0">Outros filmes para consultar</h2>
+        </div>
+        <a routerLink="/" class="detalhe-ver-todos">Voltar para Home</a>
+      </div>
+
+      <section class="secao-sugestoes">
+        <div class="row row-cols-2 row-cols-md-3 g-4">
+          @for (item of sugestoes; track item.id) {
+            <div class="col">
+              <app-filmes-item [filme]="item" />
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+}

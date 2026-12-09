@@ -1,0 +1,120 @@
+<footer class="rodape-altcine mt-5">
+  <div class="faixa-preta-rodape">
+    <div class="footer-container px-3 px-md-5">
+      <div class="footer-layout">
+        <div class="footer-brand-col">
+          <a routerLink="/" class="footer-logo-link" title="altCine - Página Inicial">
+            <img src="img/assets/logo-main-darkmode.svg" alt="Logo altCine" class="footer-logo" width="210" height="72">
+          </a>
+        </div>
+
+        <div class="footer-links-col">
+          <nav class="footer-nav-grupo" aria-label="Navegação">
+            <span class="footer-nav-titulo">altCine</span>
+            <a routerLink="/">Início</a>
+            <a routerLink="/filmes">Catálogo</a>
+            <a routerLink="/planos">Planos</a>
+            <a routerLink="/perfil">Perfil</a>
+          </nav>
+
+          <nav class="footer-nav-grupo" aria-label="Categorias">
+            <span class="footer-nav-titulo">Categorias</span>
+            <a routerLink="/filmes" [queryParams]="{ categoria: 'NACIONAL' }">Nacional</a>
+            <a routerLink="/filmes" [queryParams]="{ categoria: 'INTERNACIONAL' }">Internacional</a>
+            <a routerLink="/filmes" [queryParams]="{ categoria: 'THROWBACKS' }">Throwbacks</a>
+          </nav>
+        </div>
+
+        <div class="footer-feedback">
+          <div class="sugestao-cabecalho mb-2">
+            <label for="campoSugestaoFooter" class="titulo-sugestao mb-0">
+              Envie sua opinião ou sugestão
+            </label>
+            <span class="subtitulo-sugestao">Filmes, cinemas ou ideias para o altCine</span>
+          </div>
+
+          <form
+            #sugestaoForm="ngForm"
+            class="caixa-sugestao-pill"
+            [class.caixa-sugestao-invalida]="mostrarErroValidacao(sugestaoCtrl.invalid, sugestaoCtrl.dirty)"
+            [class.caixa-sugestao-valida]="textoPronto && !sugestaoEnviada"
+            [class.caixa-sugestao-enviada]="sugestaoEnviada"
+            (ngSubmit)="enviarSugestao(sugestaoForm)"
+            novalidate>
+            <textarea
+              id="campoSugestaoFooter"
+              class="campo-sugestao"
+              rows="3"
+              name="sugestao"
+              #sugestaoCtrl="ngModel"
+              required
+              minlength="3"
+              [appTextoNaoVazio]="3"
+              [maxlength]="limiteCaracteres"
+              [(ngModel)]="sugestaoTexto"
+              (input)="aoDigitar()"
+              (keydown)="aoTeclar($event, sugestaoForm)"
+              [attr.aria-invalid]="mostrarErroValidacao(sugestaoCtrl.invalid, sugestaoCtrl.dirty)"
+              [attr.aria-describedby]="mostrarErroValidacao(sugestaoCtrl.invalid, sugestaoCtrl.dirty) ? 'erroSugestaoFooter' : 'dicaSugestaoFooter'"
+              placeholder="Ex: Adicionar sessões no Cine Belas Artes ou indicar um filme..."
+              aria-label="Campo para enviar opinião ou sugestão">
+            </textarea>
+
+            <div class="sugestao-rodape">
+              <div id="dicaSugestaoFooter" class="sugestao-meta">
+                <span
+                  class="sugestao-contador"
+                  [class.sugestao-contador-alerta]="sugestaoTexto.length > 450">
+                  {{ sugestaoTexto.length }}/{{ limiteCaracteres }}
+                </span>
+                <span class="sugestao-atalho" aria-hidden="true">Ctrl + Enter</span>
+              </div>
+
+              <button
+                type="submit"
+                class="btn-enviar-sugestao"
+                [class.btn-sugestao-enviada]="sugestaoEnviada"
+                [disabled]="!textoPronto || enviando"
+                [attr.aria-label]="sugestaoEnviada ? 'Sugestão enviada' : (enviando ? 'Enviando sugestão' : 'Enviar sugestão')"
+                [title]="sugestaoEnviada ? 'Sugestão enviada' : (enviando ? 'Enviando sugestão...' : 'Enviar sugestão (Ctrl + Enter)')">
+                <img
+                  [src]="sugestaoEnviada ? 'img/assets/sent.svg' : 'img/icone-enviar.svg'"
+                  [alt]="sugestaoEnviada ? 'Enviada' : 'Enviar'"
+                  class="icone-envio-footer"
+                  width="28"
+                  height="28">
+              </button>
+            </div>
+          </form>
+
+          @if (mostrarErroValidacao(sugestaoCtrl.invalid, sugestaoCtrl.dirty)) {
+            <p id="erroSugestaoFooter" class="msg-validacao-erro mt-2 mb-0" role="alert">
+              @if (sugestaoCtrl.errors?.['required'] || sugestaoCtrl.errors?.['textoVazio']) {
+                Escreva pelo menos 3 caracteres válidos antes de enviar.
+              } @else if (sugestaoCtrl.errors?.['minlength']) {
+                Sua sugestão deve ter ao menos 3 caracteres.
+              } @else {
+                A sugestão deve ter no máximo 500 caracteres.
+              }
+            </p>
+          }
+
+          @if (sugestaoEnviada) {
+            <p class="aviso-sugestao mt-2 mb-0" role="status">
+              <span class="aviso-sugestao-ponto" aria-hidden="true">✓</span>
+              Sugestão registrada! Obrigado por contribuir com o altCine.
+            </p>
+          }
+
+          @if (erroEnvio) {
+            <p class="erro-sugestao mt-2 mb-0" role="alert">{{ erroEnvio }}</p>
+          }
+        </div>
+      </div>
+
+      <div class="bloco-copyright">
+        <span class="texto-copyright">© 2026 altCine</span>
+      </div>
+    </div>
+  </div>
+</footer>

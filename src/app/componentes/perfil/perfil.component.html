@@ -1,0 +1,726 @@
+<main class="container-xxl py-4 px-3 px-md-5 perfil-pagina">
+  @if (!usuarioLogado) {
+    <section class="perfil-vazio-wrap mx-auto text-center">
+      <a routerLink="/" aria-label="Página inicial altCine" class="d-inline-block mb-4">
+        <img src="img/assets/logo--simple-bw.svg" alt="altCine" class="perfil-vazio-logo logo-bw">
+      </a>
+
+      <div class="perfil-caderno-wrap text-start">
+        <div class="perfil-caderno-sombra" aria-hidden="true"></div>
+        <div class="perfil-credencial-papel text-center">
+          <span class="perfil-eyebrow-ink d-block mb-2">ACESSO RESTRITO</span>
+          <h1 class="perfil-titulo-ink mb-2">Sua Sessão Não Está Ativa</h1>
+          <p class="perfil-vazio-texto mx-auto mb-4">
+            Entre na sua conta altCine para editar seus dados, acompanhar seus reviews e gerenciar sua credencial cinéfila.
+          </p>
+
+          <div class="d-flex flex-wrap justify-content-center align-items-end gap-5 mb-4">
+            <a routerLink="/login" class="link-auth-secundario text-dark">
+              <span>Entrar</span>
+              <div class="sublinhado-duplo sublinhado-duplo-compacto"></div>
+            </a>
+            <a routerLink="/cadastro" class="link-auth-secundario text-dark">
+              <span>Criar Conta</span>
+              <div class="sublinhado-duplo-vazio sublinhado-duplo-compacto"></div>
+            </a>
+          </div>
+
+          <a routerLink="/planos" class="bloco-seja-membro text-dark">
+            <img src="img/assets/subscription.svg" alt="Seja Membro" class="perfil-cadeira-vazio icone-pb" width="82" height="82">
+            <span class="perfil-cadeira-vazio-texto">SEJA MEMBRO</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  } @else {
+    <header class="perfil-palco-wrap mb-5">
+      <div class="perfil-palco-fundo" aria-hidden="true"></div>
+      <div class="perfil-palco">
+        <div class="perfil-palco-grid">
+          <div class="perfil-identidade">
+            <div class="perfil-avatar-coluna">
+              <button
+                id="btnEditarAvatar"
+                type="button"
+                class="perfil-avatar-moldura perfil-avatar-btn"
+                (click)="editandoAvatar ? fecharEditorAvatar() : abrirEditorAvatar()"
+                [attr.aria-expanded]="editandoAvatar"
+                aria-controls="painelEditorAvatar"
+                aria-label="Alterar foto de perfil"
+              >
+                <img
+                  [src]="avatarAtual()"
+                  [alt]="'Avatar de ' + usuarioLogado.nomeCompleto"
+                  class="perfil-avatar"
+                  (error)="aoErrarAvatarExibido($event)"
+                />
+                <span class="perfil-avatar-overlay" aria-hidden="true">Alterar</span>
+              </button>
+
+              <button
+                type="button"
+                class="perfil-avatar-trigger"
+                (click)="editandoAvatar ? fecharEditorAvatar() : abrirEditorAvatar()"
+              >
+                {{ editandoAvatar ? 'Fechar foto' : (temAvatarCustomizado() ? 'Mudar foto' : 'Adicionar foto') }}
+              </button>
+            </div>
+
+            <div class="min-w-0">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <span class="perfil-eyebrow">
+                  @if (usuarioLogado.planoId === 'apreciador' || usuarioLogado.planoId === 'cinefilo') {
+                    MEMBRO ALTCINE
+                  } @else {
+                    PERFIL ALTCINE
+                  }
+                </span>
+                @if (carregando) {
+                  <span class="perfil-sync-pill">Sincronizando...</span>
+                }
+              </div>
+
+              <h1 class="perfil-nome mb-2">{{ usuarioLogado.nomeCompleto }}</h1>
+
+              <div class="perfil-meta-linha d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="perfil-handle">&#64;{{ usuarioLogado.nomeUsuario }}</span>
+                <span class="perfil-email-meta">{{ usuarioLogado.email }}</span>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <a routerLink="/filmes" class="detalhe-salto-link">Catálogo</a>
+                @if (ehAdmin) {
+                  <a routerLink="/gerenciar" class="detalhe-salto-link">Gerenciar Acervo</a>
+                }
+                <button type="button" class="perfil-btn-sair" (click)="sair()">
+                  Sair
+                </button>
+              </div>
+
+              @if (!editandoAvatar && mensagemAvatar) {
+                <p class="perfil-avatar-ok mt-2 mb-0" role="status">{{ mensagemAvatar }}</p>
+              }
+            </div>
+          </div>
+
+          <div class="perfil-faixa-stats">
+            <div class="perfil-stat-item">
+              <span class="perfil-eyebrow">REVIEWS</span>
+              <span class="perfil-stat-num">{{ minhasReviews.length }}</span>
+            </div>
+
+            <div class="perfil-stat-divisor" aria-hidden="true"></div>
+
+            <div class="perfil-stat-tomate">
+              <img
+                [src]="tomateDestaqueMedia()"
+                [alt]="'Média pessoal: ' + mediaNotas() + ' de 5'"
+                width="44"
+                height="44"
+                class="flex-shrink-0"
+              />
+              <div>
+                <span class="perfil-eyebrow d-block">MÉDIA PESSOAL</span>
+                <div class="d-flex align-items-baseline gap-1">
+                  <span class="perfil-stat-num perfil-stat-amarelo">{{ mediaNotas() }}</span>
+                  <span class="perfil-stat-escala">/ 5</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="perfil-stat-divisor" aria-hidden="true"></div>
+
+            <div class="perfil-stat-item">
+              <span class="perfil-eyebrow">ASSINATURA</span>
+              <span
+                class="perfil-stat-plano-nome"
+                [class.fonte-medula]="obterPlanoAtual()?.fonteMedula"
+                [class.perfil-plano-medula]="obterPlanoAtual()?.fonteMedula"
+              >
+                {{ obterNomePlano(usuarioLogado.planoId) }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        @if (editandoAvatar) {
+          <div id="painelEditorAvatar" class="perfil-avatar-editor mt-4 pt-4" role="region" aria-label="Gerenciar foto de perfil">
+            <div class="d-flex flex-wrap align-items-center gap-4">
+              <div class="perfil-avatar-preview-coluna">
+                <div class="perfil-avatar-preview-moldura">
+                  <img
+                    [src]="avatarPreview || avatarPadrao"
+                    alt="Prévia da foto de perfil"
+                    class="perfil-avatar"
+                    (error)="aoErrarPreviewAvatar()"
+                  />
+                </div>
+                <span class="perfil-avatar-status">
+                  {{ avatarPreview && avatarPreview !== avatarPadrao ? 'Foto personalizada' : 'Avatar padrão' }}
+                </span>
+              </div>
+
+              <div class="flex-grow-1 min-w-0">
+                <span class="perfil-eyebrow d-block mb-1">FOTO DE PERFIL</span>
+                <p class="perfil-avatar-instrucao mb-3">
+                  Envie uma imagem do seu dispositivo (PNG, JPG, WebP ou GIF até 5 MB) ou informe uma URL pública.
+                </p>
+
+                <input
+                  #inputAvatarFile
+                  id="perfilAvatarArquivo"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/gif"
+                  class="visually-hidden"
+                  (change)="aoSelecionarArquivoAvatar($event)"
+                />
+
+                <div class="d-flex flex-wrap align-items-stretch gap-2 mb-3">
+                  <button
+                    id="btnEnviarAvatarArquivo"
+                    type="button"
+                    class="rev-btn-editar"
+                    [disabled]="salvandoAvatar"
+                    (click)="inputAvatarFile.click()"
+                  >
+                    Enviar imagem
+                  </button>
+
+                  <div class="perfil-avatar-url-grupo flex-grow-1">
+                    <label for="perfilAvatarUrl" class="visually-hidden">URL da imagem de perfil</label>
+                    <input
+                      id="perfilAvatarUrl"
+                      type="url"
+                      name="avatarUrl"
+                      [(ngModel)]="avatarUrlInput"
+                      placeholder="Ou cole a URL de uma imagem (https://...)"
+                      class="campo-pill-preto perfil-avatar-url-input"
+                      (keydown.enter)="$event.preventDefault(); aplicarUrlAvatar()"
+                    />
+                    <button
+                      id="btnAplicarUrlAvatar"
+                      type="button"
+                      class="rev-btn-editar"
+                      [disabled]="salvandoAvatar || !avatarUrlInput.trim()"
+                      (click)="aplicarUrlAvatar()"
+                    >
+                      Aplicar URL
+                    </button>
+                  </div>
+                </div>
+
+                @if (erroAvatar) {
+                  <p class="perfil-alerta-inline-erro mb-3" role="alert">{{ erroAvatar }}</p>
+                }
+
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <button
+                    id="btnSalvarAvatar"
+                    type="button"
+                    class="crud-btn-primario"
+                    [disabled]="!avatarAlterado() || avatarPreviewErro || salvandoAvatar"
+                    (click)="salvarAvatar()"
+                  >
+                    {{ salvandoAvatar ? 'Salvando...' : 'Salvar foto' }}
+                  </button>
+
+                  @if (temAvatarCustomizado() || (avatarPreview && avatarPreview !== avatarPadrao)) {
+                    <button
+                      id="btnRemoverAvatar"
+                      type="button"
+                      class="perfil-rev-btn-excluir"
+                      [disabled]="salvandoAvatar"
+                      (click)="removerAvatar()"
+                    >
+                      Remover foto
+                    </button>
+                  }
+
+                  <button
+                    type="button"
+                    class="rev-btn-editar"
+                    [disabled]="salvandoAvatar"
+                    (click)="fecharEditorAvatar()"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </header>
+
+    <div class="row g-4 g-lg-5 align-items-stretch mb-5">
+      <section class="col-12 col-lg-7 d-flex" aria-labelledby="tituloEditarConta">
+        <div class="perfil-caderno-wrap w-100 d-flex">
+          <div class="perfil-caderno-sombra" aria-hidden="true"></div>
+          <div class="perfil-conta-card w-100 d-flex flex-column">
+            <div class="pb-3 mb-4 perfil-card-topo">
+              <h2 id="tituloEditarConta" class="perfil-secao-titulo mb-0">Editar Conta</h2>
+            </div>
+
+            <form #perfilForm="ngForm" (ngSubmit)="salvarPerfil(perfilForm)" class="d-flex flex-column" novalidate>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="perfilNome" class="perfil-campo-label">Nome Completo</label>
+                  <input
+                    id="perfilNome"
+                    type="text"
+                    name="nomeCompleto"
+                    required
+                    appNomeCompleto
+                    maxlength="80"
+                    [(ngModel)]="nomeCompleto"
+                    #nomeCtrl="ngModel"
+                    class="campo-pill-preto perfil-input"
+                    [class.campo-invalido]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || perfilForm.submitted)"
+                    [class.campo-valido]="nomeCtrl.valid && nomeCtrl.dirty"
+                    [attr.aria-invalid]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || perfilForm.submitted) ? 'true' : 'false'"
+                    aria-describedby="erroPerfilNome"
+                  />
+                  @if (nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || perfilForm.submitted)) {
+                    <p id="erroPerfilNome" class="msg-validacao-erro" role="alert">
+                      Use apenas letras e espaços (mín. 2 caracteres).
+                    </p>
+                  }
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label for="perfilUsuario" class="perfil-campo-label">Nome de Usuário</label>
+                  <input
+                    id="perfilUsuario"
+                    type="text"
+                    name="nomeUsuario"
+                    required
+                    appNomeUsuario
+                    maxlength="30"
+                    [(ngModel)]="nomeUsuario"
+                    #usuarioCtrl="ngModel"
+                    class="campo-pill-preto perfil-input"
+                    [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || perfilForm.submitted)"
+                    [class.campo-valido]="usuarioCtrl.valid && usuarioCtrl.dirty"
+                    [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || perfilForm.submitted) ? 'true' : 'false'"
+                    aria-describedby="erroPerfilUsuario"
+                  />
+                  @if (usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || perfilForm.submitted)) {
+                    <p id="erroPerfilUsuario" class="msg-validacao-erro" role="alert">
+                      Use 3 a 30 caracteres (letras, números, ponto, traço ou sublinhado).
+                    </p>
+                  }
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label for="perfilEmail" class="perfil-campo-label">E-Mail</label>
+                  <input
+                    id="perfilEmail"
+                    type="email"
+                    name="email"
+                    required
+                    appEmailRobusto
+                    [(ngModel)]="email"
+                    #emailCtrl="ngModel"
+                    class="campo-pill-preto perfil-input"
+                    [class.campo-invalido]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || perfilForm.submitted)"
+                    [class.campo-valido]="emailCtrl.valid && emailCtrl.dirty"
+                    [attr.aria-invalid]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || perfilForm.submitted) ? 'true' : 'false'"
+                    aria-describedby="erroPerfilEmail"
+                  />
+                  @if (emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || perfilForm.submitted)) {
+                    <p id="erroPerfilEmail" class="msg-validacao-erro" role="alert">
+                      Informe um endereço de e-mail válido (ex: nome@dominio.com).
+                    </p>
+                  }
+                </div>
+              </div>
+
+              @if (erro) {
+                <p class="perfil-alerta-inline-erro mt-3 mb-0" role="alert">{{ erro }}</p>
+              }
+
+              @if (mensagem) {
+                <p class="perfil-alerta-inline-ok mt-3 mb-0" role="status">{{ mensagem }}</p>
+              }
+
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-4">
+                <button
+                  type="submit"
+                  class="btn-publicar-zine perfil-btn-salvar-zine"
+                  [disabled]="perfilForm.invalid || salvando"
+                >
+                  <span>{{ salvando ? 'Salvando...' : 'Salvar Alterações' }}</span>
+                </button>
+
+                <span class="perfil-form-nota">Alterações salvas imediatamente na sua sessão</span>
+              </div>
+            </form>
+
+            <div class="perfil-seguranca-bloco mt-4 pt-4">
+              @if (!alterandoSenha) {
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                  <div>
+                    <h3 class="perfil-seguranca-titulo mb-1">Senha da conta</h3>
+                    <p class="perfil-seguranca-sub mb-0">Protegida. Altere apenas quando necessário.</p>
+                  </div>
+
+                  <button
+                    id="btnAbrirAlterarSenha"
+                    type="button"
+                    class="perfil-btn-seguranca"
+                    (click)="abrirAlterarSenha()"
+                  >
+                    Alterar senha
+                  </button>
+                </div>
+
+                @if (mensagemSenha) {
+                  <p class="perfil-alerta-inline-ok mt-3 mb-0" role="status">{{ mensagemSenha }}</p>
+                }
+              } @else {
+                <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+                  <div>
+                    <h3 class="perfil-seguranca-titulo mb-0">Alterar senha</h3>
+                  </div>
+                </div>
+
+                <form #senhaForm="ngForm" (ngSubmit)="alterarSenha(senhaForm)" novalidate>
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label for="perfilSenhaAtual" class="perfil-campo-label">Senha atual</label>
+                      <input
+                        id="perfilSenhaAtual"
+                        type="password"
+                        name="senhaAtual"
+                        required
+                        autocomplete="current-password"
+                        [(ngModel)]="senhaAtual"
+                        #senhaAtualCtrl="ngModel"
+                        class="campo-pill-preto perfil-input"
+                        [class.campo-invalido]="senhaAtualCtrl.invalid && (senhaAtualCtrl.dirty || senhaAtualCtrl.touched || senhaForm.submitted)"
+                        [class.campo-valido]="senhaAtualCtrl.valid && senhaAtualCtrl.dirty"
+                        [attr.aria-invalid]="senhaAtualCtrl.invalid && (senhaAtualCtrl.dirty || senhaAtualCtrl.touched || senhaForm.submitted) ? 'true' : 'false'"
+                        aria-describedby="erroPerfilSenhaAtual"
+                      />
+                      @if (senhaAtualCtrl.invalid && (senhaAtualCtrl.dirty || senhaAtualCtrl.touched || senhaForm.submitted)) {
+                        <p id="erroPerfilSenhaAtual" class="msg-validacao-erro" role="alert">
+                          Informe sua senha atual.
+                        </p>
+                      }
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <label for="perfilSenha" class="perfil-campo-label">Nova senha</label>
+                      <div class="perfil-senha-wrap">
+                        <input
+                          id="perfilSenha"
+                          [type]="mostrarSenha ? 'text' : 'password'"
+                          name="novaSenha"
+                          required
+                          appSenhaForte
+                          maxlength="64"
+                          autocomplete="new-password"
+                          [(ngModel)]="novaSenha"
+                          #novaSenhaCtrl="ngModel"
+                          class="campo-pill-preto perfil-input perfil-input-senha"
+                          [class.campo-invalido]="novaSenhaCtrl.invalid && (novaSenhaCtrl.dirty || novaSenhaCtrl.touched || senhaForm.submitted)"
+                          [class.campo-valido]="novaSenhaCtrl.valid && novaSenhaCtrl.dirty"
+                          [attr.aria-invalid]="novaSenhaCtrl.invalid && (novaSenhaCtrl.dirty || novaSenhaCtrl.touched || senhaForm.submitted) ? 'true' : 'false'"
+                          aria-describedby="erroPerfilNovaSenha reqPerfilNovaSenha"
+                        />
+                        <button
+                          type="button"
+                          class="perfil-btn-ver"
+                          (click)="alternarMostrarSenha()"
+                          [attr.aria-label]="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'">
+                          {{ mostrarSenha ? 'OCULTAR' : 'VER' }}
+                        </button>
+                      </div>
+                      <ul id="reqPerfilNovaSenha" class="senha-requisitos" aria-live="polite">
+                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.min8">
+                          {{ requisitosNovaSenha.min8 ? '✓' : '•' }} 8+ chars
+                        </li>
+                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.maiuscula">
+                          {{ requisitosNovaSenha.maiuscula ? '✓' : '•' }} Maiúscula
+                        </li>
+                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.minuscula">
+                          {{ requisitosNovaSenha.minuscula ? '✓' : '•' }} Minúscula
+                        </li>
+                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.numero">
+                          {{ requisitosNovaSenha.numero ? '✓' : '•' }} Número
+                        </li>
+                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.simbolo">
+                          {{ requisitosNovaSenha.simbolo ? '✓' : '•' }} Símbolo
+                        </li>
+                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.semEspacos">
+                          {{ requisitosNovaSenha.semEspacos ? '✓' : '•' }} Sem espaços
+                        </li>
+                      </ul>
+                      @if (novaSenhaCtrl.invalid && (novaSenhaCtrl.dirty || novaSenhaCtrl.touched || senhaForm.submitted)) {
+                        <p id="erroPerfilNovaSenha" class="msg-validacao-erro" role="alert">
+                          A nova senha precisa cumprir todos os requisitos acima.
+                        </p>
+                      }
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <label for="perfilConfirmarSenha" class="perfil-campo-label">Confirmar nova senha</label>
+                      <input
+                        id="perfilConfirmarSenha"
+                        [type]="mostrarSenha ? 'text' : 'password'"
+                        name="confirmarNovaSenha"
+                        required
+                        [appConfirmarSenha]="novaSenha"
+                        maxlength="64"
+                        autocomplete="new-password"
+                        [(ngModel)]="confirmarNovaSenha"
+                        #confirmarSenhaCtrl="ngModel"
+                        class="campo-pill-preto perfil-input"
+                        [class.campo-invalido]="confirmarSenhaCtrl.invalid && (confirmarSenhaCtrl.dirty || confirmarSenhaCtrl.touched || senhaForm.submitted)"
+                        [class.campo-valido]="confirmarSenhaCtrl.valid && confirmarSenhaCtrl.dirty"
+                        [attr.aria-invalid]="confirmarSenhaCtrl.invalid && (confirmarSenhaCtrl.dirty || confirmarSenhaCtrl.touched || senhaForm.submitted) ? 'true' : 'false'"
+                        aria-describedby="erroPerfilConfirmarSenha"
+                      />
+                      @if (confirmarSenhaCtrl.invalid && (confirmarSenhaCtrl.dirty || confirmarSenhaCtrl.touched || senhaForm.submitted)) {
+                        <p id="erroPerfilConfirmarSenha" class="msg-validacao-erro" role="alert">
+                          @if (confirmarSenhaCtrl.errors?.['required']) {
+                            Confirme a nova senha.
+                          } @else {
+                            As senhas não conferem.
+                          }
+                        </p>
+                      }
+                    </div>
+                  </div>
+
+                  @if (erroSenha) {
+                    <p class="perfil-alerta-inline-erro mt-3 mb-0" role="alert">{{ erroSenha }}</p>
+                  }
+
+                  <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button
+                      type="submit"
+                      class="crud-btn-primario"
+                      [disabled]="salvandoSenha"
+                    >
+                      {{ salvandoSenha ? 'Atualizando...' : 'Atualizar senha' }}
+                    </button>
+                    <button
+                      type="button"
+                      class="crud-btn-secundario"
+                      [disabled]="salvandoSenha"
+                      (click)="cancelarAlterarSenha()"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                </form>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="col-12 col-lg-5 d-flex flex-column gap-4" aria-label="Credencial e gerenciamento da conta">
+        <div class="perfil-caderno-wrap">
+          <div class="perfil-caderno-sombra" aria-hidden="true"></div>
+          <div class="perfil-credencial-papel">
+            <div class="d-flex flex-wrap align-items-start justify-content-between gap-2 pb-2 mb-2 perfil-credencial-topo">
+              <div>
+                <h2 class="perfil-titulo-ink mb-0">Credencial {{ obterNomePlano(usuarioLogado.planoId) }}</h2>
+              </div>
+              <span class="perfil-preco-selo">{{ obterPlanoAtual()?.preco || 'ATIVO' }}</span>
+            </div>
+
+            @if (beneficiosAtivos().length > 0) {
+              <ul class="perfil-beneficios mb-3">
+                @for (beneficio of beneficiosAtivos(); track beneficio) {
+                  <li class="perfil-beneficio-item">
+                    <span class="perfil-check" aria-hidden="true">✓</span>
+                    <span>{{ beneficio }}</span>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="perfil-vazio-texto papel-pautado mb-3">
+                Sua credencial cinéfila dá acesso ao catálogo curado, sessões especiais e reviews da comunidade altCine.
+              </p>
+            }
+
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2">
+              <a routerLink="/planos" class="perfil-link-ink">Alterar plano</a>
+              <a routerLink="/filmes" class="perfil-btn-pill-mini">
+                <span>Explorar catálogo</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="perfil-perigo-wrap mt-auto">
+          <div class="perfil-perigo-sombra" aria-hidden="true"></div>
+          <div class="perfil-perigo-card">
+            <h2 class="perfil-perigo-titulo mb-2">Zona de Perigo</h2>
+            <p class="perfil-perigo-desc mb-3">
+              A exclusão remove permanentemente seu cadastro e encerra sua sessão.
+            </p>
+
+            @if (erroExclusaoConta) {
+              <p class="msg-validacao-erro mb-3" role="alert">{{ erroExclusaoConta }}</p>
+            }
+
+            @if (!confirmandoExclusaoConta) {
+              <button
+                type="button"
+                class="perfil-btn-perigo-outline"
+                (click)="solicitarExclusaoConta()"
+              >
+                Excluir minha conta
+              </button>
+            } @else {
+              <div class="perfil-confirm-box" role="region" aria-label="Confirmação de exclusão de conta">
+                <p class="fw-bold mb-3 small">
+                  Tem certeza? Essa ação não pode ser desfeita.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    class="crud-btn-perigo"
+                    [disabled]="excluindoConta"
+                    (click)="confirmarExclusaoConta()"
+                  >
+                    {{ excluindoConta ? 'Excluindo...' : 'Confirmar exclusão definitiva' }}
+                  </button>
+                  <button
+                    type="button"
+                    class="crud-btn-secundario"
+                    [disabled]="excluindoConta"
+                    (click)="cancelarExclusaoConta()"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="perfil-mural-wrap mb-4" aria-labelledby="tituloMinhasReviews">
+      <img src="img/assets/scribble-left-top.svg" alt="" class="detalhe-rabisco detalhe-rabisco-topo icone-tema-invertido" aria-hidden="true">
+      <img src="img/assets/scribbleright.svg" alt="" class="detalhe-rabisco detalhe-rabisco-dir icone-tema-invertido" aria-hidden="true">
+
+      <div class="perfil-mural-stack">
+        <div class="perfil-mural-sombra" aria-hidden="true"></div>
+        <div class="perfil-mural-roxo">
+          <div class="detalhe-mural-topo perfil-mural-topo d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div class="d-flex align-items-center gap-3">
+              <div class="perfil-mural-avatar">
+                <img [src]="avatarAtual()" alt="" (error)="aoErrarAvatarExibido($event)">
+              </div>
+              <h2 id="tituloMinhasReviews" class="detalhe-mural-titulo mb-0">
+                MEUS REVIEWS ({{ minhasReviews.length }})
+              </h2>
+            </div>
+
+            <a routerLink="/filmes" class="perfil-mural-cta">Avaliar outro filme</a>
+          </div>
+
+          @if (erroReview) {
+            <p class="detalhe-alerta-erro mb-3" role="alert">{{ erroReview }}</p>
+          }
+
+          @if (mensagemReview) {
+            <p class="detalhe-alerta-ok mb-3" role="status">{{ mensagemReview }}</p>
+          }
+
+          @if (minhasReviews.length === 0) {
+            <div class="perfil-vazio-reviews">
+              <p class="perfil-vazio-reviews-titulo mb-2">Você ainda não publicou nenhum review.</p>
+              <p class="perfil-vazio-reviews-sub mb-4">
+                Escolha um título do acervo e registre sua nota no Tomatômetro altCine.
+              </p>
+              <a routerLink="/filmes" class="btn-onde-assistir perfil-btn-ingresso">
+                <img src="img/assets/ticket-left.svg" alt="" class="ingresso-esq" width="44" height="54">
+                <span>Explorar Filmes</span>
+                <img src="img/assets/ticket-right.svg" alt="" class="ingresso-dir" width="58" height="52">
+              </a>
+            </div>
+          } @else {
+            <div class="perfil-reviews-grid">
+              @for (rev of minhasReviews; track rev.id ?? $index) {
+                <article class="rev-slip perfil-rev-slip d-flex flex-column">
+                  <div class="mb-2">
+                    <a [routerLink]="['/filmes', rev.filmeId]" class="perfil-review-link">
+                      {{ rev.tituloFilme }}
+                    </a>
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2">
+                      <span class="rev-meta">Publicado em {{ rev.data }}</span>
+                      <div class="tomate-nota-badge flex-shrink-0" [attr.aria-label]="'Nota ' + rev.nota + ' de 5'">
+                        <img
+                          [src]="iconeTomate(rev.nota)"
+                          [alt]="rotuloNota(rev.nota)"
+                          class="tomate-mini"
+                          width="22"
+                          height="22"
+                        />
+                        <span [class]="'tomate-badge-texto ' + classeNivelTomate(rev.nota)">
+                          {{ rev.nota }}/5, {{ rotuloNota(rev.nota) }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rev-divisor my-2" aria-hidden="true"></div>
+
+                  <p class="rev-texto mb-3 flex-grow-1">"{{ rev.texto }}"</p>
+
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2">
+                    <a [routerLink]="['/filmes', rev.filmeId]" class="rev-btn-editar text-decoration-none">
+                      Ver filme
+                    </a>
+
+                    @if (rev.id) {
+                      @if (reviewConfirmandoId !== rev.id) {
+                        <button
+                          type="button"
+                          class="perfil-rev-btn-excluir"
+                          (click)="solicitarExclusaoReview(rev.id!)"
+                        >
+                          Excluir
+                        </button>
+                      } @else {
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                          <button
+                            type="button"
+                            class="crud-btn-perigo"
+                            [disabled]="excluindoReviewId === rev.id"
+                            (click)="confirmarExclusaoReview(rev.id!)"
+                          >
+                            {{ excluindoReviewId === rev.id ? 'Excluindo...' : 'Confirmar Exclusão' }}
+                          </button>
+                          <button
+                            type="button"
+                            class="rev-btn-editar"
+                            [disabled]="excluindoReviewId === rev.id"
+                            (click)="cancelarExclusaoReview()"
+                          >
+                            Cancelar
+                          </button>
+                        </div>
+                      }
+                    }
+                  </div>
+                </article>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="text-center mt-3" aria-hidden="true">
+        <img src="img/assets/scribble-name.svg" alt="" class="detalhe-assinatura-img icone-tema-invertido">
+      </div>
+    </section>
+  }
+</main>

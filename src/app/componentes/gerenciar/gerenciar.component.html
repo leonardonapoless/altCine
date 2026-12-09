@@ -1,0 +1,898 @@
+<main class="container-xxl py-4 px-3 px-md-5 gerenciar-pagina">
+  <header class="gerenciar-cabecalho mb-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+      <div>
+        <span class="badge-creme mb-2">PAINEL DE CURADORIA</span>
+        <h1 class="titulo-zine-claro mb-1">Gerenciar Acervo altCine</h1>
+        <p class="cabecalho-subtitulo mb-0">
+          Cadastre, edite e organize filmes, sessões em cartaz e sugestões enviadas pelo público.
+        </p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <span class="badge-contador">Filmes: {{ filmes.length }}</span>
+        <span class="badge-contador">Sessões: {{ sessoes.length }}</span>
+        <span class="badge-contador">Sugestões: {{ sugestoes.length }}</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="crud-abas mb-4" role="tablist" aria-label="Seções de gerenciamento">
+    <button
+      id="tab-filmes"
+      type="button"
+      role="tab"
+      class="crud-aba"
+      [class.crud-aba-ativa]="abaAtiva === 'filmes'"
+      [attr.aria-selected]="abaAtiva === 'filmes'"
+      aria-controls="painel-filmes"
+      [attr.tabindex]="abaAtiva === 'filmes' ? 0 : -1"
+      (click)="selecionarAba('filmes')"
+      (keydown)="aoTeclarAba($event, 'filmes')"
+    >
+      Filmes ({{ filmes.length }})
+    </button>
+    <button
+      id="tab-sessoes"
+      type="button"
+      role="tab"
+      class="crud-aba"
+      [class.crud-aba-ativa]="abaAtiva === 'sessoes'"
+      [attr.aria-selected]="abaAtiva === 'sessoes'"
+      aria-controls="painel-sessoes"
+      [attr.tabindex]="abaAtiva === 'sessoes' ? 0 : -1"
+      (click)="selecionarAba('sessoes')"
+      (keydown)="aoTeclarAba($event, 'sessoes')"
+    >
+      Sessões ({{ sessoes.length }})
+    </button>
+    <button
+      id="tab-sugestoes"
+      type="button"
+      role="tab"
+      class="crud-aba"
+      [class.crud-aba-ativa]="abaAtiva === 'sugestoes'"
+      [attr.aria-selected]="abaAtiva === 'sugestoes'"
+      aria-controls="painel-sugestoes"
+      [attr.tabindex]="abaAtiva === 'sugestoes' ? 0 : -1"
+      (click)="selecionarAba('sugestoes')"
+      (keydown)="aoTeclarAba($event, 'sugestoes')"
+    >
+      Sugestões ({{ sugestoes.length }})
+    </button>
+  </nav>
+
+  @if (abaAtiva === 'filmes') {
+    <section
+      id="painel-filmes"
+      role="tabpanel"
+      aria-labelledby="tab-filmes"
+      class="row g-4 align-items-start"
+    >
+      <div class="col-12 col-lg-5">
+        <div class="crud-painel">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+            <h2 class="subtitulo-zine mb-0">
+              {{ editandoFilmeId ? 'Editar Filme' : 'Novo Filme' }}
+            </h2>
+            @if (editandoFilmeId) {
+              <button
+                type="button"
+                class="crud-btn-secundario"
+                (click)="cancelarEdicaoFilme(filmeForm)"
+              >
+                Cancelar Edição
+              </button>
+            }
+          </div>
+
+          <form #filmeForm="ngForm" (ngSubmit)="salvarFilme(filmeForm)" novalidate>
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="filmeTitulo" class="campo-label">Título</label>
+                <input
+                  id="filmeTitulo"
+                  type="text"
+                  name="titulo"
+                  required
+                  minlength="2"
+                  [appTextoNaoVazio]="2"
+                  [(ngModel)]="filmeModelo.titulo"
+                  #tituloCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="tituloCtrl.invalid && (tituloCtrl.dirty || tituloCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="tituloCtrl.valid && (tituloCtrl.dirty || tituloCtrl.touched)"
+                  [attr.aria-invalid]="tituloCtrl.invalid && (tituloCtrl.dirty || tituloCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroFilmeTitulo"
+                />
+                @if (tituloCtrl.invalid && (tituloCtrl.dirty || tituloCtrl.touched || filmeForm.submitted)) {
+                  <p id="erroFilmeTitulo" class="msg-validacao-erro" role="alert">
+                    Informe o título com pelo menos 2 caracteres.
+                  </p>
+                }
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <label for="filmeDiretor" class="campo-label">Direção</label>
+                <input
+                  id="filmeDiretor"
+                  type="text"
+                  name="diretor"
+                  required
+                  minlength="2"
+                  [appTextoNaoVazio]="2"
+                  [(ngModel)]="filmeModelo.diretor"
+                  #diretorCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="diretorCtrl.invalid && (diretorCtrl.dirty || diretorCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="diretorCtrl.valid && (diretorCtrl.dirty || diretorCtrl.touched)"
+                  [attr.aria-invalid]="diretorCtrl.invalid && (diretorCtrl.dirty || diretorCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroFilmeDiretor"
+                />
+                @if (diretorCtrl.invalid && (diretorCtrl.dirty || diretorCtrl.touched || filmeForm.submitted)) {
+                  <p id="erroFilmeDiretor" class="msg-validacao-erro" role="alert">
+                    Informe a direção (mín. 2 caracteres).
+                  </p>
+                }
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <label for="filmePais" class="campo-label">País</label>
+                <input
+                  id="filmePais"
+                  type="text"
+                  name="pais"
+                  required
+                  minlength="2"
+                  [appTextoNaoVazio]="2"
+                  [(ngModel)]="filmeModelo.pais"
+                  #paisCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="paisCtrl.invalid && (paisCtrl.dirty || paisCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="paisCtrl.valid && (paisCtrl.dirty || paisCtrl.touched)"
+                  [attr.aria-invalid]="paisCtrl.invalid && (paisCtrl.dirty || paisCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroFilmePais"
+                />
+                @if (paisCtrl.invalid && (paisCtrl.dirty || paisCtrl.touched || filmeForm.submitted)) {
+                  <p id="erroFilmePais" class="msg-validacao-erro" role="alert">
+                    Informe o país (mín. 2 caracteres).
+                  </p>
+                }
+              </div>
+
+              <div class="col-6 col-sm-4">
+                <label for="filmeDuracao" class="campo-label">Duração (min)</label>
+                <input
+                  id="filmeDuracao"
+                  type="number"
+                  name="duracaoMin"
+                  required
+                  min="1"
+                  max="600"
+                  [(ngModel)]="filmeModelo.duracaoMin"
+                  #duracaoCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="duracaoCtrl.invalid && (duracaoCtrl.dirty || duracaoCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="duracaoCtrl.valid && (duracaoCtrl.dirty || duracaoCtrl.touched)"
+                  [attr.aria-invalid]="duracaoCtrl.invalid && (duracaoCtrl.dirty || duracaoCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroFilmeDuracao"
+                />
+                @if (duracaoCtrl.invalid && (duracaoCtrl.dirty || duracaoCtrl.touched || filmeForm.submitted)) {
+                  <p id="erroFilmeDuracao" class="msg-validacao-erro" role="alert">
+                    Entre 1 e 600 min.
+                  </p>
+                }
+              </div>
+
+              <div class="col-6 col-sm-4">
+                <label for="filmeClassificacao" class="campo-label">Classificação</label>
+                <select
+                  id="filmeClassificacao"
+                  name="classificacao"
+                  required
+                  [(ngModel)]="filmeModelo.classificacao"
+                  #classifCtrl="ngModel"
+                  class="crud-select"
+                  [class.campo-invalido]="classifCtrl.invalid && (classifCtrl.dirty || classifCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="classifCtrl.valid && (classifCtrl.dirty || classifCtrl.touched)"
+                >
+                  <option value="L">L</option>
+                  <option value="10">10</option>
+                  <option value="12">12</option>
+                  <option value="14">14</option>
+                  <option value="16">16</option>
+                  <option value="18">18</option>
+                </select>
+              </div>
+
+              <div class="col-12 col-sm-4">
+                <label for="filmeCategoria" class="campo-label">Categoria</label>
+                <select
+                  id="filmeCategoria"
+                  name="categoria"
+                  required
+                  [(ngModel)]="filmeModelo.categoria"
+                  #catCtrl="ngModel"
+                  class="crud-select"
+                  [class.campo-invalido]="catCtrl.invalid && (catCtrl.dirty || catCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="catCtrl.valid && (catCtrl.dirty || catCtrl.touched)"
+                >
+                  <option value="NACIONAL">NACIONAL</option>
+                  <option value="INTERNACIONAL">INTERNACIONAL</option>
+                  <option value="THROWBACKS">THROWBACKS</option>
+                </select>
+              </div>
+
+              <div class="col-4">
+                <label for="filmeDia" class="campo-label">Dia</label>
+                <input
+                  id="filmeDia"
+                  type="text"
+                  name="dataDia"
+                  required
+                  pattern="^(0[1-9]|[12][0-9]|3[01])$"
+                  placeholder="01"
+                  [(ngModel)]="filmeModelo.dataDia"
+                  #diaCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="diaCtrl.invalid && (diaCtrl.dirty || diaCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="diaCtrl.valid && (diaCtrl.dirty || diaCtrl.touched)"
+                  [attr.aria-invalid]="diaCtrl.invalid && (diaCtrl.dirty || diaCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroFilmeDia"
+                />
+                @if (diaCtrl.invalid && (diaCtrl.dirty || diaCtrl.touched || filmeForm.submitted)) {
+                  <p id="erroFilmeDia" class="msg-validacao-erro" role="alert">
+                    01 a 31.
+                  </p>
+                }
+              </div>
+
+              <div class="col-4">
+                <label for="filmeMes" class="campo-label">Mês</label>
+                <input
+                  id="filmeMes"
+                  type="text"
+                  name="dataMes"
+                  required
+                  pattern="^(0[1-9]|1[0-2])$"
+                  placeholder="05"
+                  [(ngModel)]="filmeModelo.dataMes"
+                  #mesCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="mesCtrl.invalid && (mesCtrl.dirty || mesCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="mesCtrl.valid && (mesCtrl.dirty || mesCtrl.touched)"
+                  [attr.aria-invalid]="mesCtrl.invalid && (mesCtrl.dirty || mesCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroFilmeMes"
+                />
+                @if (mesCtrl.invalid && (mesCtrl.dirty || mesCtrl.touched || filmeForm.submitted)) {
+                  <p id="erroFilmeMes" class="msg-validacao-erro" role="alert">
+                    01 a 12.
+                  </p>
+                }
+              </div>
+
+              <div class="col-4">
+                <label for="filmeAno" class="campo-label">Ano</label>
+                <input
+                  id="filmeAno"
+                  type="text"
+                  name="dataAno"
+                  required
+                  pattern="^(19|20)[0-9]{2}$"
+                  placeholder="2024"
+                  [(ngModel)]="filmeModelo.dataAno"
+                  #anoCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="anoCtrl.invalid && (anoCtrl.dirty || anoCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="anoCtrl.valid && (anoCtrl.dirty || anoCtrl.touched)"
+                  [attr.aria-invalid]="anoCtrl.invalid && (anoCtrl.dirty || anoCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroFilmeAno"
+                />
+                @if (anoCtrl.invalid && (anoCtrl.dirty || anoCtrl.touched || filmeForm.submitted)) {
+                  <p id="erroFilmeAno" class="msg-validacao-erro" role="alert">
+                    Ano 19xx/20xx.
+                  </p>
+                }
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <label for="filmeCapa" class="campo-label">Imagem Capa</label>
+                <input
+                  id="filmeCapa"
+                  type="text"
+                  name="capa"
+                  required
+                  appImagemFonte
+                  [(ngModel)]="filmeModelo.capa"
+                  #capaCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="capaCtrl.invalid && (capaCtrl.dirty || capaCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="capaCtrl.valid && (capaCtrl.dirty || capaCtrl.touched)"
+                  [attr.aria-invalid]="capaCtrl.invalid && (capaCtrl.dirty || capaCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroFilmeCapa"
+                />
+                @if (capaCtrl.invalid && (capaCtrl.dirty || capaCtrl.touched || filmeForm.submitted)) {
+                  <p id="erroFilmeCapa" class="msg-validacao-erro" role="alert">
+                    Informe uma URL http(s) ou caminho local (img/...).
+                  </p>
+                }
+                <button
+                  type="button"
+                  class="crud-btn-secundario mt-2"
+                  [disabled]="buscandoCapa || filmeModelo.titulo.trim().length < 2"
+                  (click)="buscarCapaHD()"
+                >
+                  {{ buscandoCapa ? 'Buscando...' : 'Buscar Capa HD' }}
+                </button>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <label for="filmeTrailerImg" class="campo-label">Imagem Trailer</label>
+                <input
+                  id="filmeTrailerImg"
+                  type="text"
+                  name="trailerImg"
+                  required
+                  appImagemFonte
+                  [(ngModel)]="filmeModelo.trailerImg"
+                  #trailerCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="trailerCtrl.invalid && (trailerCtrl.dirty || trailerCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="trailerCtrl.valid && (trailerCtrl.dirty || trailerCtrl.touched)"
+                  [attr.aria-invalid]="trailerCtrl.invalid && (trailerCtrl.dirty || trailerCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroFilmeTrailerImg"
+                />
+                @if (trailerCtrl.invalid && (trailerCtrl.dirty || trailerCtrl.touched || filmeForm.submitted)) {
+                  <p id="erroFilmeTrailerImg" class="msg-validacao-erro" role="alert">
+                    Informe uma URL http(s) ou caminho local (img/...).
+                  </p>
+                }
+              </div>
+
+              <div class="col-12">
+                <label for="filmeYoutube" class="campo-label">YouTube ID ou URL (opcional)</label>
+                <input
+                  id="filmeYoutube"
+                  type="text"
+                  name="youtubeId"
+                  appYoutubeId
+                  placeholder="Ex: z9gIOmX1G-s ou link do YouTube"
+                  [ngModel]="filmeModelo.youtubeId"
+                  (ngModelChange)="aoMudarYoutubeId($event)"
+                  #youtubeCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="youtubeCtrl.invalid && (youtubeCtrl.dirty || youtubeCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="youtubeCtrl.valid && filmeModelo.youtubeId.trim().length > 0 && (youtubeCtrl.dirty || youtubeCtrl.touched)"
+                  [attr.aria-invalid]="youtubeCtrl.invalid && (youtubeCtrl.dirty || youtubeCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroFilmeYoutube"
+                />
+                @if (youtubeCtrl.invalid && (youtubeCtrl.dirty || youtubeCtrl.touched || filmeForm.submitted)) {
+                  <p id="erroFilmeYoutube" class="msg-validacao-erro" role="alert">
+                    ID do YouTube inválido (11 caracteres ou link válido).
+                  </p>
+                }
+              </div>
+
+              <div class="col-12">
+                <label for="filmeResenha" class="campo-label">Resenha</label>
+                <textarea
+                  id="filmeResenha"
+                  name="resenha"
+                  rows="4"
+                  required
+                  minlength="15"
+                  [appTextoNaoVazio]="15"
+                  [(ngModel)]="filmeModelo.resenha"
+                  #resenhaCtrl="ngModel"
+                  class="crud-textarea"
+                  [class.campo-invalido]="resenhaCtrl.invalid && (resenhaCtrl.dirty || resenhaCtrl.touched || filmeForm.submitted)"
+                  [class.campo-valido]="resenhaCtrl.valid && (resenhaCtrl.dirty || resenhaCtrl.touched)"
+                  [attr.aria-invalid]="resenhaCtrl.invalid && (resenhaCtrl.dirty || resenhaCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroFilmeResenha"
+                ></textarea>
+                @if (resenhaCtrl.invalid && (resenhaCtrl.dirty || resenhaCtrl.touched || filmeForm.submitted)) {
+                  <p id="erroFilmeResenha" class="msg-validacao-erro" role="alert">
+                    A resenha precisa ter pelo menos 15 caracteres.
+                  </p>
+                }
+              </div>
+
+              <div class="col-12">
+                <label class="checkbox-destaque">
+                  <input
+                    type="checkbox"
+                    name="destaqueHome"
+                    [(ngModel)]="filmeModelo.destaqueHome"
+                  />
+                  <span>Exibir em destaque na Home</span>
+                </label>
+              </div>
+            </div>
+
+            @if (erroFilme) {
+              <p class="msg-validacao-erro mt-3" role="alert">{{ erroFilme }}</p>
+            }
+
+            @if (mensagemFilme) {
+              <p class="msg-validacao-ok mt-3" role="status">{{ mensagemFilme }}</p>
+            }
+
+            <div class="mt-4 d-flex flex-wrap gap-2">
+              <button
+                type="submit"
+                class="crud-btn-primario"
+                [disabled]="filmeForm.invalid || salvandoFilme"
+              >
+                {{ salvandoFilme ? 'Salvando...' : (editandoFilmeId ? 'Atualizar Filme' : 'Cadastrar Filme') }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="crud-painel">
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-3">
+            <h2 class="subtitulo-zine mb-0">Filmes Cadastrados</h2>
+            <div class="busca-wrap">
+              <label for="buscaGerenciarFilmes" class="visually-hidden">Filtrar filmes</label>
+              <input
+                id="buscaGerenciarFilmes"
+                type="search"
+                [(ngModel)]="termoBusca"
+                placeholder="Filtrar por título, direção, categoria ou ano"
+                class="crud-input"
+              />
+            </div>
+          </div>
+
+          @if (filmesFiltrados.length === 0) {
+            <p class="mb-0">Nenhum filme encontrado para o filtro atual.</p>
+          } @else {
+            <div class="d-flex flex-column gap-3">
+              @for (filme of filmesFiltrados; track filme.id ?? filme.titulo) {
+                <article class="crud-card">
+                  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div>
+                      <span class="crud-badge mb-1">{{ filme.categoria }}</span>
+                      <h3 class="item-titulo mb-1">{{ filme.titulo }}</h3>
+                      <p class="small opacity-75 mb-0">
+                        {{ filme.diretor || 'Direção não informada' }} • {{ filme.dataAno }}
+                      </p>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                      @if (filme.id !== undefined) {
+                        <a [routerLink]="['/filmes', filme.id]" class="crud-btn-secundario">Ver</a>
+                      }
+                      <button
+                        type="button"
+                        class="crud-btn-secundario"
+                        (click)="editarFilme(filme)"
+                      >
+                        Editar
+                      </button>
+
+                      @if (filme.id !== undefined) {
+                        @if (filmeConfirmandoId !== '' + filme.id) {
+                          <button
+                            type="button"
+                            class="crud-btn-perigo"
+                            (click)="solicitarExclusaoFilme(filme.id)"
+                          >
+                            Excluir
+                          </button>
+                        } @else {
+                          <button
+                            type="button"
+                            class="crud-btn-perigo"
+                            [disabled]="excluindoFilmeId === '' + filme.id"
+                            (click)="confirmarExclusaoFilme(filme.id)"
+                          >
+                            {{ excluindoFilmeId === '' + filme.id ? 'Excluindo...' : 'Confirmar' }}
+                          </button>
+                          <button
+                            type="button"
+                            class="crud-btn-secundario"
+                            (click)="cancelarExclusaoFilme()"
+                          >
+                            Cancelar
+                          </button>
+                        }
+                      }
+                    </div>
+                  </div>
+                </article>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (abaAtiva === 'sessoes') {
+    <section
+      id="painel-sessoes"
+      role="tabpanel"
+      aria-labelledby="tab-sessoes"
+      class="row g-4 align-items-start"
+    >
+      <div class="col-12 col-lg-5">
+        <div class="crud-painel">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+            <h2 class="subtitulo-zine mb-0">
+              {{ editandoSessaoId ? 'Editar Sessão' : 'Nova Sessão' }}
+            </h2>
+            @if (editandoSessaoId) {
+              <button
+                type="button"
+                class="crud-btn-secundario"
+                (click)="cancelarEdicaoSessao(sessaoForm)"
+              >
+                Cancelar Edição
+              </button>
+            }
+          </div>
+
+          <form #sessaoForm="ngForm" (ngSubmit)="salvarSessao(sessaoForm)" novalidate>
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="sessaoFilmeId" class="campo-label">Filme</label>
+                <select
+                  id="sessaoFilmeId"
+                  name="filmeId"
+                  required
+                  [(ngModel)]="sessaoModelo.filmeId"
+                  #sessaoFilmeCtrl="ngModel"
+                  class="crud-select"
+                  [class.campo-invalido]="sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.dirty || sessaoFilmeCtrl.touched || sessaoForm.submitted)"
+                  [class.campo-valido]="sessaoFilmeCtrl.valid && (sessaoFilmeCtrl.dirty || sessaoFilmeCtrl.touched)"
+                  [attr.aria-invalid]="sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.dirty || sessaoFilmeCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroSessaoFilme"
+                >
+                  <option value="" disabled>Selecione um filme</option>
+                  @for (filme of filmes; track filme.id ?? filme.titulo) {
+                    <option [value]="filme.id">{{ filme.titulo }}</option>
+                  }
+                </select>
+                @if (sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.dirty || sessaoFilmeCtrl.touched || sessaoForm.submitted)) {
+                  <p id="erroSessaoFilme" class="msg-validacao-erro" role="alert">
+                    Selecione um filme.
+                  </p>
+                }
+              </div>
+
+              <div class="col-4">
+                <label for="sessaoEstado" class="campo-label">UF</label>
+                <input
+                  id="sessaoEstado"
+                  type="text"
+                  name="estado"
+                  required
+                  appUfBr
+                  maxlength="2"
+                  placeholder="MG"
+                  [(ngModel)]="sessaoModelo.estado"
+                  #estadoCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="estadoCtrl.invalid && (estadoCtrl.dirty || estadoCtrl.touched || sessaoForm.submitted)"
+                  [class.campo-valido]="estadoCtrl.valid && (estadoCtrl.dirty || estadoCtrl.touched)"
+                  [attr.aria-invalid]="estadoCtrl.invalid && (estadoCtrl.dirty || estadoCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroSessaoEstado"
+                />
+                @if (estadoCtrl.invalid && (estadoCtrl.dirty || estadoCtrl.touched || sessaoForm.submitted)) {
+                  <p id="erroSessaoEstado" class="msg-validacao-erro" role="alert">
+                    UF brasileira válida (ex: MG, SP).
+                  </p>
+                }
+              </div>
+
+              <div class="col-8">
+                <label for="sessaoCidade" class="campo-label">Cidade</label>
+                <input
+                  id="sessaoCidade"
+                  type="text"
+                  name="cidade"
+                  required
+                  minlength="2"
+                  [appTextoNaoVazio]="2"
+                  [(ngModel)]="sessaoModelo.cidade"
+                  #cidadeCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="cidadeCtrl.invalid && (cidadeCtrl.dirty || cidadeCtrl.touched || sessaoForm.submitted)"
+                  [class.campo-valido]="cidadeCtrl.valid && (cidadeCtrl.dirty || cidadeCtrl.touched)"
+                  [attr.aria-invalid]="cidadeCtrl.invalid && (cidadeCtrl.dirty || cidadeCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroSessaoCidade"
+                />
+                @if (cidadeCtrl.invalid && (cidadeCtrl.dirty || cidadeCtrl.touched || sessaoForm.submitted)) {
+                  <p id="erroSessaoCidade" class="msg-validacao-erro" role="alert">
+                    Informe a cidade.
+                  </p>
+                }
+              </div>
+
+              <div class="col-12">
+                <label for="sessaoCinema" class="campo-label">Cinema</label>
+                <input
+                  id="sessaoCinema"
+                  type="text"
+                  name="cinema"
+                  required
+                  minlength="2"
+                  [appTextoNaoVazio]="2"
+                  [(ngModel)]="sessaoModelo.cinema"
+                  #cinemaCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="cinemaCtrl.invalid && (cinemaCtrl.dirty || cinemaCtrl.touched || sessaoForm.submitted)"
+                  [class.campo-valido]="cinemaCtrl.valid && (cinemaCtrl.dirty || cinemaCtrl.touched)"
+                  [attr.aria-invalid]="cinemaCtrl.invalid && (cinemaCtrl.dirty || cinemaCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroSessaoCinema"
+                />
+                @if (cinemaCtrl.invalid && (cinemaCtrl.dirty || cinemaCtrl.touched || sessaoForm.submitted)) {
+                  <p id="erroSessaoCinema" class="msg-validacao-erro" role="alert">
+                    Informe o nome do cinema.
+                  </p>
+                }
+              </div>
+
+              <div class="col-12">
+                <label for="sessaoEndereco" class="campo-label">Endereço</label>
+                <input
+                  id="sessaoEndereco"
+                  type="text"
+                  name="endereco"
+                  required
+                  minlength="4"
+                  [appTextoNaoVazio]="4"
+                  [(ngModel)]="sessaoModelo.endereco"
+                  #enderecoCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="enderecoCtrl.invalid && (enderecoCtrl.dirty || enderecoCtrl.touched || sessaoForm.submitted)"
+                  [class.campo-valido]="enderecoCtrl.valid && (enderecoCtrl.dirty || enderecoCtrl.touched)"
+                  [attr.aria-invalid]="enderecoCtrl.invalid && (enderecoCtrl.dirty || enderecoCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroSessaoEndereco"
+                />
+                @if (enderecoCtrl.invalid && (enderecoCtrl.dirty || enderecoCtrl.touched || sessaoForm.submitted)) {
+                  <p id="erroSessaoEndereco" class="msg-validacao-erro" role="alert">
+                    Informe o endereço (mín. 4 caracteres).
+                  </p>
+                }
+              </div>
+
+              <div class="col-6 col-sm-4">
+                <label for="sessaoHorario" class="campo-label">Horário</label>
+                <input
+                  id="sessaoHorario"
+                  type="text"
+                  name="horario"
+                  required
+                  appHorarioSessao
+                  placeholder="19h30"
+                  [(ngModel)]="sessaoModelo.horario"
+                  #horarioCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="horarioCtrl.invalid && (horarioCtrl.dirty || horarioCtrl.touched || sessaoForm.submitted)"
+                  [class.campo-valido]="horarioCtrl.valid && (horarioCtrl.dirty || horarioCtrl.touched)"
+                  [attr.aria-invalid]="horarioCtrl.invalid && (horarioCtrl.dirty || horarioCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroSessaoHorario"
+                />
+                @if (horarioCtrl.invalid && (horarioCtrl.dirty || horarioCtrl.touched || sessaoForm.submitted)) {
+                  <p id="erroSessaoHorario" class="msg-validacao-erro" role="alert">
+                    Use HHhMM ou HH:MM (ex: 19h30).
+                  </p>
+                }
+              </div>
+
+              <div class="col-6 col-sm-4">
+                <label for="sessaoFormato" class="campo-label">Formato</label>
+                <input
+                  id="sessaoFormato"
+                  type="text"
+                  name="formato"
+                  required
+                  minlength="2"
+                  [appTextoNaoVazio]="2"
+                  placeholder="Legendado"
+                  [(ngModel)]="sessaoModelo.formato"
+                  #formatoCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="formatoCtrl.invalid && (formatoCtrl.dirty || formatoCtrl.touched || sessaoForm.submitted)"
+                  [class.campo-valido]="formatoCtrl.valid && (formatoCtrl.dirty || formatoCtrl.touched)"
+                  [attr.aria-invalid]="formatoCtrl.invalid && (formatoCtrl.dirty || formatoCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroSessaoFormato"
+                />
+                @if (formatoCtrl.invalid && (formatoCtrl.dirty || formatoCtrl.touched || sessaoForm.submitted)) {
+                  <p id="erroSessaoFormato" class="msg-validacao-erro" role="alert">
+                    Obrigatório.
+                  </p>
+                }
+              </div>
+
+              <div class="col-12 col-sm-4">
+                <label for="sessaoDistancia" class="campo-label">Distância (km)</label>
+                <input
+                  id="sessaoDistancia"
+                  type="number"
+                  name="distanciaKm"
+                  required
+                  min="1"
+                  max="500"
+                  [(ngModel)]="sessaoModelo.distanciaKm"
+                  #distanciaCtrl="ngModel"
+                  class="crud-input"
+                  [class.campo-invalido]="distanciaCtrl.invalid && (distanciaCtrl.dirty || distanciaCtrl.touched || sessaoForm.submitted)"
+                  [class.campo-valido]="distanciaCtrl.valid && (distanciaCtrl.dirty || distanciaCtrl.touched)"
+                  [attr.aria-invalid]="distanciaCtrl.invalid && (distanciaCtrl.dirty || distanciaCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  aria-describedby="erroSessaoDistancia"
+                />
+                @if (distanciaCtrl.invalid && (distanciaCtrl.dirty || distanciaCtrl.touched || sessaoForm.submitted)) {
+                  <p id="erroSessaoDistancia" class="msg-validacao-erro" role="alert">
+                    Entre 1 e 500 km.
+                  </p>
+                }
+              </div>
+            </div>
+
+            @if (erroSessao) {
+              <p class="msg-validacao-erro mt-3" role="alert">{{ erroSessao }}</p>
+            }
+
+            @if (mensagemSessao) {
+              <p class="msg-validacao-ok mt-3" role="status">{{ mensagemSessao }}</p>
+            }
+
+            <div class="mt-4">
+              <button
+                type="submit"
+                class="crud-btn-primario"
+                [disabled]="sessaoForm.invalid || salvandoSessao"
+              >
+                {{ salvandoSessao ? 'Salvando...' : (editandoSessaoId ? 'Atualizar Sessão' : 'Cadastrar Sessão') }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="crud-painel">
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+            <h2 class="subtitulo-zine mb-0">Sessões Cadastradas</h2>
+            <input
+              type="search"
+              class="crud-busca"
+              placeholder="Buscar por filme, cinema, cidade ou UF..."
+              [(ngModel)]="termoBuscaSessao"
+              aria-label="Buscar sessões cadastradas"
+            />
+          </div>
+
+          @if (sessoesFiltradas.length === 0) {
+            <p class="mb-0">Nenhuma sessão encontrada para a busca atual.</p>
+          } @else {
+            <div class="d-flex flex-column gap-3">
+              @for (sessao of sessoesFiltradas; track sessao.id) {
+                <article class="crud-card">
+                  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div>
+                      <span class="crud-badge mb-1">{{ obterTituloFilme(sessao.filmeId) }}</span>
+                      <h3 class="item-titulo mb-1">{{ sessao.cinema }}</h3>
+                      <p class="small opacity-75 mb-0">
+                        {{ sessao.cidade }}/{{ sessao.estado }} • {{ sessao.horario }} • {{ sessao.formato }} • {{ sessao.distanciaKm }} km
+                      </p>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        class="crud-btn-secundario"
+                        (click)="editarSessao(sessao)"
+                      >
+                        Editar
+                      </button>
+
+                      @if (sessaoConfirmandoId !== sessao.id) {
+                        <button
+                          type="button"
+                          class="crud-btn-perigo"
+                          (click)="solicitarExclusaoSessao(sessao.id)"
+                        >
+                          Excluir
+                        </button>
+                      } @else {
+                        <button
+                          type="button"
+                          class="crud-btn-perigo"
+                          [disabled]="excluindoSessaoId === sessao.id"
+                          (click)="confirmarExclusaoSessao(sessao.id)"
+                        >
+                          {{ excluindoSessaoId === sessao.id ? 'Excluindo...' : 'Confirmar' }}
+                        </button>
+                        <button
+                          type="button"
+                          class="crud-btn-secundario"
+                          (click)="cancelarExclusaoSessao()"
+                        >
+                          Cancelar
+                        </button>
+                      }
+                    </div>
+                  </div>
+                </article>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (abaAtiva === 'sugestoes') {
+    <section
+      id="painel-sugestoes"
+      role="tabpanel"
+      aria-labelledby="tab-sugestoes"
+      class="crud-painel"
+    >
+      <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="subtitulo-zine mb-0">Sugestões Recebidas</h2>
+        <span class="badge-creme">{{ sugestoes.length }}</span>
+      </div>
+
+      @if (erroSugestao) {
+        <p class="msg-validacao-erro mb-3" role="alert">{{ erroSugestao }}</p>
+      }
+
+      @if (mensagemSugestao) {
+        <p class="msg-validacao-ok mb-3" role="status">{{ mensagemSugestao }}</p>
+      }
+
+      @if (sugestoes.length === 0) {
+        <p class="mb-0">Nenhuma sugestão registrada até o momento.</p>
+      } @else {
+        <div class="d-flex flex-column gap-3">
+          @for (sug of sugestoes; track sug.id ?? sug.dataCriacao) {
+            <article class="crud-card">
+              <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                <div>
+                  <div class="small opacity-75 mb-1">{{ formatarDataSugestao(sug.dataCriacao) }}</div>
+                  <p class="mb-0">{{ sug.texto }}</p>
+                </div>
+
+                @if (sug.id) {
+                  <div class="d-flex flex-wrap gap-2">
+                    @if (sugestaoConfirmandoId !== sug.id) {
+                      <button
+                        type="button"
+                        class="crud-btn-perigo"
+                        (click)="solicitarExclusaoSugestao(sug.id!)"
+                      >
+                        Excluir
+                      </button>
+                    } @else {
+                      <button
+                        type="button"
+                        class="crud-btn-perigo"
+                        [disabled]="excluindoSugestaoId === sug.id"
+                        (click)="confirmarExclusaoSugestao(sug.id!)"
+                      >
+                        {{ excluindoSugestaoId === sug.id ? 'Excluindo...' : 'Confirmar' }}
+                      </button>
+                      <button
+                        type="button"
+                        class="crud-btn-secundario"
+                        (click)="cancelarExclusaoSugestao()"
+                      >
+                        Cancelar
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  }
+</main>

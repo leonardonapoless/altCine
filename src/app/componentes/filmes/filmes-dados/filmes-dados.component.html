@@ -1,0 +1,452 @@
+<main class="detalhe-pagina-root">
+  @if (naoEncontrado) {
+    <div class="container-xxl py-4 px-3 px-md-5 detalhe-pagina">
+      <section class="card-detalhes p-4 p-md-5 text-center nao-encontrado-card" aria-labelledby="tituloNaoEncontrado">
+        <span class="badge-categoria fonte-kumbh">ACERVO ALTCINE: 404</span>
+        <h1 id="tituloNaoEncontrado" class="titulo-detalhe mt-3 mb-2">Filme não encontrado</h1>
+        <p class="nao-encontrado-texto mx-auto mb-4">
+          O título solicitado não está disponível no catálogo ou foi removido da programação.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
+          <a routerLink="/filmes" class="btn-onde-assistir">EXPLORAR FILMES</a>
+          <a routerLink="/" class="link-retorno">Voltar para a página inicial</a>
+        </div>
+      </section>
+    </div>
+  } @else {
+    <div class="container-xxl pt-4 pb-2 px-3 px-md-5 detalhe-pagina">
+
+      <section class="detalhe-palco-wrap mb-5">
+        <div class="detalhe-palco-fundo"></div>
+        <div class="card-detalhes detalhe-palco">
+          <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-12 col-lg-4 d-flex flex-column align-items-center">
+              <div class="poster-detalhe-wrap">
+                <div class="poster-detalhe-fundo"></div>
+                <div class="poster-detalhe-frente">
+                  @if (filme.capa) {
+                    <img [src]="filme.capa" [alt]="filme.titulo" class="poster-detalhe-img" (error)="aoErrarCapa($event)" />
+                  } @else {
+                    <div class="poster-detalhe-vazio">
+                      <span>{{ filme.titulo }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <dl class="detalhe-ficha-ledger mt-4 mb-0">
+                @if (filme.diretor) {
+                  <div class="ficha-linha">
+                    <dt>DIREÇÃO</dt>
+                    <dd>{{ filme.diretor }}</dd>
+                  </div>
+                }
+                @if (filme.pais) {
+                  <div class="ficha-linha">
+                    <dt>PAÍS</dt>
+                    <dd>{{ filme.pais }}</dd>
+                  </div>
+                }
+                @if (filme.duracaoMin) {
+                  <div class="ficha-linha">
+                    <dt>DURAÇÃO</dt>
+                    <dd>{{ filme.duracaoMin }} min</dd>
+                  </div>
+                }
+                @if (filme.classificacao) {
+                  <div class="ficha-linha">
+                    <dt>INDICATIVA</dt>
+                    <dd>{{ filme.classificacao === 'L' ? 'Livre' : filme.classificacao + ' anos' }}</dd>
+                  </div>
+                }
+              </dl>
+            </div>
+
+            <div class="col-12 col-lg-8 d-flex flex-column justify-content-between">
+              <div>
+                <div class="detalhe-palco-topo d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <a
+                    routerLink="/filmes"
+                    [queryParams]="{ categoria: filme.categoria }"
+                    class="detalhe-categoria-icone"
+                    [attr.aria-label]="filme.categoria"
+                    [title]="filme.categoria">
+                    <img
+                      [src]="iconeCategoria(filme.categoria)"
+                      [alt]="filme.categoria"
+                      [attr.width]="filme.categoria === 'INTERNACIONAL' ? 48 : 44"
+                      [attr.height]="filme.categoria === 'INTERNACIONAL' ? 40 : 44"
+                      [class.icone-branco-fixo]="filme.categoria === 'THROWBACKS'" />
+                  </a>
+                  <a
+                    routerLink="/"
+                    class="detalhe-link-voltar"
+                    aria-label="Voltar para a página inicial"
+                    title="Voltar para a página inicial">
+                    <img src="img/assets/icone-home.svg" alt="Início" width="44" height="44" class="icone-branco-fixo" />
+                  </a>
+                </div>
+
+                <h1 class="titulo-detalhe mb-3">{{ filme.titulo }}</h1>
+
+                <div class="detalhe-faixa-meta my-4">
+                  <div>
+                    <div class="detalhe-data-rotulo">DATA DE LANÇAMENTO</div>
+                    <div class="data-estreia-linha">
+                      <span>{{ filme.dataDia }}</span>
+                      <img src="img/assets/film-roll-separator-left.svg" alt="/" class="rolo-sep" />
+                      <span>{{ filme.dataMes }}</span>
+                      <img src="img/assets/film-roll-separator-right.svg" alt="/" class="rolo-sep-dir" />
+                      <span>{{ filme.dataAno }}</span>
+                    </div>
+                  </div>
+
+                  <div class="detalhe-faixa-divisor" aria-hidden="true"></div>
+
+                  @if (usuarioLogado) {
+                  <div class="detalhe-tomatometro-compacto">
+                    <img
+                      [src]="tomateDestaqueMedia()"
+                      [alt]="'Média da comunidade: ' + mediaTomatesTexto() + ' de 5'"
+                      class="tomate-medidor-icone"
+                      width="52"
+                      height="52" />
+                    <div>
+                      <div class="tomatometro-rotulo">TOMATÔMETRO ALTCINE</div>
+                      <div class="d-flex align-items-baseline gap-2">
+                        <span class="tomatometro-valor">{{ mediaTomatesTexto() }}</span>
+                        <span class="tomatometro-escala">/ 5</span>
+                        <span class="tomatometro-contagem">
+                          ({{ reviews.length === 0 ? 'Sem avaliações' : (reviews.length === 1 ? '1 avaliação' : reviews.length + ' avaliações') }})
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  }
+                </div>
+
+                <div class="detalhe-curadoria-label mb-2">RESENHA DA CURADORIA</div>
+                <div class="detalhe-sinopse-wrap mb-4">
+                  <div class="detalhe-sinopse-sombra"></div>
+                  <div class="sinopse-caixa papel-pautado papel-pautado-adaptavel">
+                    <p class="mb-0">{{ filme.resenha }}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-2 d-flex flex-wrap gap-4 align-items-center">
+                <a
+                  routerLink="/filmes"
+                  [queryParams]="filme.id && filme.id !== 'f1' ? { filme: filme.id } : null"
+                  class="btn-onde-assistir detalhe-btn-sessoes">
+                  <img src="img/assets/ticket-left.svg" alt="" class="ingresso-esq" width="44" height="54">
+                  <span>VER SESSÕES</span>
+                  <img src="img/assets/ticket-right.svg" alt="" class="ingresso-dir" width="58" height="52">
+                </a>
+
+                <a href="#secaoTrailer" class="detalhe-salto-link">Assistir Trailer</a>
+                <a href="#tituloReviewsComunidade" class="detalhe-salto-link">Avaliar Filme</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="secaoTrailer" class="detalhe-trailer-banda mb-5" aria-labelledby="tituloTrailerSecao">
+      <div class="container-xxl px-3 px-md-5 detalhe-pagina">
+        <div class="detalhe-trailer-secao mx-auto">
+          <div class="detalhe-trailer-cabecalho mb-4">
+            <span class="detalhe-player-tag">SALA DE PROJEÇÃO</span>
+            <h2 id="tituloTrailerSecao" class="detalhe-trailer-titulo mb-0">TRAILER E CENAS</h2>
+          </div>
+
+          <div class="detalhe-player-janela">
+            <div class="trailer-quadro">
+              <app-youtube-player
+                [youtubeId]="filme.youtubeId || 'z9gIOmX1G-s'"
+                [cardRef]="filme.id || 'f1'"
+                [titulo]="'Trailer de ' + filme.titulo"
+                iframeClass="trailer-iframe">
+              </app-youtube-player>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-xxl pb-5 px-3 px-md-5 detalhe-pagina">
+      <section class="reviews-comunidade-wrap mx-auto mb-5" aria-labelledby="tituloReviewsComunidade">
+        <div class="detalhe-mesa-wrap mb-5">
+          <div class="detalhe-notas-badge" aria-hidden="true">
+            <div class="detalhe-notas-roxo"></div>
+            <div class="detalhe-notas-frente">
+              <img src="img/assets/noun_Notepad_7719698.svg" alt="" width="44" height="44">
+            </div>
+          </div>
+          <div class="detalhe-mesa-sombra" aria-hidden="true"></div>
+          <div class="detalhe-mesa-papel papel-pautado">
+            @if (usuarioLogado) {
+              <div class="detalhe-mesa-cabecalho d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-4">
+                <h3 class="detalhe-mesa-titulo mb-0">
+                  {{ editandoReviewId ? 'Editar seu review' : 'Publicar um review' }}
+                </h3>
+                <span class="detalhe-mesa-sub">Compartilhe sua leitura crítica com a comunidade altCine</span>
+              </div>
+
+              <form #reviewForm="ngForm" (ngSubmit)="salvarReview(reviewForm)" novalidate>
+                <div class="mb-4">
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                    <span class="detalhe-mesa-label mb-0">Sua nota em tomates</span>
+                  </div>
+                  <input type="hidden" name="nota" [(ngModel)]="notaReview" required>
+                  <div
+                    id="reviewNota"
+                    role="radiogroup"
+                    aria-label="Nota em tomates de 1 a 5"
+                    class="tomate-palco">
+                    <div class="tomate-opcoes-grid">
+                      @for (n of niveisTomate; track n) {
+                        <button
+                          type="button"
+                          class="tomate-btn"
+                          role="radio"
+                          [attr.data-nota]="n"
+                          [attr.aria-checked]="notaReview === n"
+                          [attr.aria-label]="n + ' de 5 — ' + rotuloNota(n)"
+                          [class.tomate-selecionado]="n === notaReview"
+                          [class.tomate-hover]="n === notaHover && n !== notaReview"
+                          (click)="selecionarNota(n)"
+                          (mouseenter)="definirHoverNota(n)"
+                          (mouseleave)="limparHoverNota()">
+                          <img
+                            [src]="iconeTomate(n)"
+                            [alt]="rotuloNota(n)"
+                            class="tomate-icone-picker"
+                            width="38"
+                            height="38" />
+                          <span class="tomate-btn-num">{{ n }}/5</span>
+                          <span class="tomate-btn-rotulo">{{ rotuloCurtoTomate(n) }}</span>
+                        </button>
+                      }
+                    </div>
+                    <div class="tomate-palco-rodape d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-2">
+                      <span [class]="'tomate-veredito visually-hidden ' + classeNivelTomate(notaExibida())" aria-live="polite">
+                        {{ notaExibida() }}/5, {{ rotuloNota(notaExibida()) }}
+                      </span>
+                      <span class="tomate-legenda">Selecione 1 tomate</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="reviewTexto" class="detalhe-mesa-label">Sua crítica</label>
+                  <textarea
+                    id="reviewTexto"
+                    name="texto"
+                    rows="4"
+                    required
+                    minlength="10"
+                    [appTextoNaoVazio]="10"
+                    maxlength="400"
+                    [(ngModel)]="textoReview"
+                    #textoCtrl="ngModel"
+                    class="detalhe-textarea-editorial"
+                    placeholder="Conte o que achou da direção, fotografia ou ritmo (mínimo 10 caracteres)..."
+                    [class.campo-invalido]="(textoCtrl.invalid || textoCurto()) && (textoCtrl.dirty || textoCtrl.touched || reviewForm.submitted)"
+                    [class.campo-valido]="textoCtrl.valid && !textoCurto() && (textoCtrl.dirty || textoCtrl.touched)"
+                    [attr.aria-invalid]="(textoCtrl.invalid || textoCurto()) && (textoCtrl.dirty || textoCtrl.touched || reviewForm.submitted) ? 'true' : 'false'"
+                    aria-describedby="erroReviewTexto contadorReviewTexto"></textarea>
+                  @if ((textoCtrl.invalid || textoCurto()) && (textoCtrl.dirty || textoCtrl.touched || reviewForm.submitted)) {
+                    <p id="erroReviewTexto" class="msg-validacao-erro" role="alert">
+                      O review precisa ter pelo menos 10 caracteres.
+                    </p>
+                  }
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2">
+                    <p id="contadorReviewTexto" class="detalhe-contador mb-0">
+                      {{ textoReview.trim().length }}/400 caracteres
+                    </p>
+                    <span class="detalhe-mesa-dica">Mínimo 10 caracteres</span>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+                  <button
+                    type="submit"
+                    class="btn-publicar-zine"
+                    [disabled]="reviewForm.invalid || textoReview.trim().length < 10 || salvandoReview">
+                    <span>{{ salvandoReview ? 'Salvando...' : (editandoReviewId ? 'Salvar alterações' : 'Publicar review') }}</span>
+                  </button>
+                  @if (editandoReviewId) {
+                    <button
+                      type="button"
+                      class="crud-btn-secundario"
+                      [disabled]="salvandoReview"
+                      (click)="cancelarEdicaoReview(reviewForm)">
+                      Cancelar edição
+                    </button>
+                  }
+                </div>
+              </form>
+            } @else {
+              <div class="detalhe-visitante-cta">
+                <div class="d-flex align-items-center gap-3">
+                  <img src="img/assets/subscription.svg" alt="Membro altCine" class="icone-pb" width="64" height="64">
+                  <div>
+                    <h3 class="detalhe-mesa-titulo mb-1">Sua crítica importa</h3>
+                    <p class="detalhe-visitante-texto mb-0">Entre na sua conta para publicar um review</p>
+                  </div>
+                </div>
+                <a
+                  routerLink="/login"
+                  [queryParams]="{ redirect: '/filmes/' + (filme.id || 'f1') }"
+                  class="btn-publicar-zine text-decoration-none">
+                  <span>Entrar para avaliar</span>
+                </a>
+              </div>
+            }
+          </div>
+        </div>
+
+        @if (usuarioLogado) {
+        <div class="detalhe-mural-wrap">
+          <img src="img/assets/scribble-left-top.svg" alt="" class="detalhe-rabisco detalhe-rabisco-topo icone-tema-invertido" aria-hidden="true">
+          <img src="img/assets/scribbleright.svg" alt="" class="detalhe-rabisco detalhe-rabisco-dir icone-tema-invertido" aria-hidden="true">
+          <div class="detalhe-mural-sombra" aria-hidden="true"></div>
+          <div class="detalhe-mural-roxo">
+            <div class="detalhe-mural-topo d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+              <h2 id="tituloReviewsComunidade" class="detalhe-mural-titulo mb-0">
+                REVIEWS DA COMUNIDADE ({{ reviews.length }})
+              </h2>
+              @if (carregandoReviews) {
+                <span class="crud-badge">Carregando...</span>
+              }
+            </div>
+
+            @if (erroReview) {
+              <p class="detalhe-alerta-erro mb-3" role="alert">{{ erroReview }}</p>
+            }
+
+            @if (mensagemReview) {
+              <p class="detalhe-alerta-ok mb-3" role="status">{{ mensagemReview }}</p>
+            }
+
+            @if (reviews.length === 0) {
+              <div class="detalhe-vazio-reviews">
+                <p class="mb-0 fw-bold">Nenhum review publicado para este filme ainda.</p>
+              </div>
+            } @else {
+              <div class="detalhe-reviews-grid">
+                @for (rev of reviews; track rev.id ?? $index) {
+                  <article class="crud-card rev-slip">
+                    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+                      <div class="d-flex align-items-center gap-3">
+                        <div class="rev-avatar-frame">
+                          <img
+                            [src]="rev.avatar || 'img/assets/boy.svg'"
+                            [alt]="'Avatar de ' + rev.autorNome"
+                            class="rev-avatar-img" />
+                        </div>
+                        <div>
+                          <div class="rev-autor-nome">{{ rev.autorNome }}</div>
+                          <div class="rev-meta">{{ rev.autorHandle }}, {{ rev.data }}</div>
+                        </div>
+                      </div>
+
+                      <div class="tomate-nota-badge" [attr.aria-label]="'Nota ' + rev.nota + ' de 5'">
+                        <img
+                          [src]="iconeTomate(rev.nota)"
+                          [alt]="rotuloNota(rev.nota)"
+                          class="tomate-mini tomate-mini-ativo"
+                          width="24"
+                          height="24" />
+                        <span [class]="'tomate-badge-texto ' + classeNivelTomate(rev.nota)">
+                          {{ rev.nota }}/5, {{ rotuloNota(rev.nota) }}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="rev-divisor my-2" aria-hidden="true"></div>
+
+                    <p class="rev-texto mb-0">"{{ rev.texto }}"</p>
+
+                    @if (usuarioLogado && usuarioLogado.id === rev.usuarioId && rev.id) {
+                      <div class="d-flex flex-wrap align-items-center gap-2 mt-3 pt-2">
+                        @if (confirmarExcluirReviewId !== rev.id) {
+                          <button
+                            type="button"
+                            class="rev-btn-editar"
+                            (click)="iniciarEdicaoReview(rev)">
+                            Editar
+                          </button>
+                          <button
+                            type="button"
+                            class="crud-btn-perigo"
+                            (click)="solicitarExclusaoReview(rev.id!)">
+                            Excluir
+                          </button>
+                        } @else {
+                          <button
+                            type="button"
+                            class="crud-btn-perigo"
+                            [disabled]="excluindoReviewId === rev.id"
+                            (click)="confirmarExclusaoReview(rev.id!)">
+                            {{ excluindoReviewId === rev.id ? 'Excluindo...' : 'Confirmar Exclusão' }}
+                          </button>
+                          <button
+                            type="button"
+                            class="rev-btn-editar"
+                            [disabled]="excluindoReviewId === rev.id"
+                            (click)="cancelarExclusaoReview()">
+                            Cancelar
+                          </button>
+                        }
+                      </div>
+                    }
+                  </article>
+                }
+              </div>
+            }
+          </div>
+          <div class="detalhe-assinatura-wrap text-center mt-3" aria-hidden="true">
+            <img src="img/assets/scribble-name.svg" alt="" class="detalhe-assinatura-img icone-tema-invertido">
+          </div>
+        </div>
+        } @else {
+          <section class="detalhe-visitante-card text-center mb-5" aria-label="Reviews disponíveis para membros">
+            <h2 class="detalhe-secao-titulo">Reviews da comunidade</h2>
+            <p class="detalhe-visitante-texto">Entre para ler e publicar reviews.</p>
+            <a routerLink="/login" class="btn-onde-assistir">Entrar</a>
+          </section>
+        }
+      </section>
+
+      <section class="detalhe-relacionados" aria-labelledby="tituloRelacionados">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+          <h2 id="tituloRelacionados" class="detalhe-secao-titulo mb-0">MAIS EM {{ filme.categoria }}</h2>
+          <a
+            routerLink="/filmes"
+            [queryParams]="{ categoria: filme.categoria }"
+            class="detalhe-ver-todos">
+            <span>ver tudo em</span>
+            <img
+              [src]="iconeCategoria(filme.categoria)"
+              [alt]="filme.categoria"
+              [attr.width]="filme.categoria === 'INTERNACIONAL' ? 26 : 24"
+              [attr.height]="filme.categoria === 'INTERNACIONAL' ? 22 : 24"
+              [class.icone-tema-invertido]="filme.categoria === 'THROWBACKS'" />
+          </a>
+        </div>
+
+        <div class="row row-cols-2 row-cols-md-3 g-4 justify-content-center">
+          @for (item of filmesRelacionados(); track item.id) {
+            <div class="col">
+              <app-filmes-item [filme]="item" />
+            </div>
+          }
+        </div>
+      </section>
+
+    </div>
+  }
+</main>

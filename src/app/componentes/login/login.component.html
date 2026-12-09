@@ -1,0 +1,128 @@
+<main class="container-xxl px-3 px-md-5 auth-container">
+  <div class="row w-100 g-4 auth-row">
+    <div class="col-12 col-lg-4 auth-col-logo">
+      <a routerLink="/" aria-label="Página inicial altCine">
+        <img
+          src="img/assets/logo--simple-bw.svg"
+          alt="altCine"
+          class="logo-auth logo-bw"
+        />
+      </a>
+    </div>
+
+    <div class="col-12 col-lg-5 auth-col-form">
+      <form #loginForm="ngForm" (ngSubmit)="entrar(loginForm)" class="auth-form mx-auto" novalidate>
+        <div class="d-flex flex-column gap-3">
+          <div>
+            <label for="loginUsuario" class="label-auth">Nome de Usuário</label>
+            <input
+              id="loginUsuario"
+              type="text"
+              class="campo-pill-preto"
+              placeholder=""
+              name="nomeUsuario"
+              #usuarioCtrl="ngModel"
+              required
+              appNomeUsuario
+              maxlength="30"
+              autocomplete="username"
+              [(ngModel)]="nomeUsuario"
+              [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || loginForm.submitted)"
+              [class.campo-valido]="usuarioCtrl.valid && usuarioCtrl.dirty"
+              [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || loginForm.submitted)"
+              [attr.aria-describedby]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || loginForm.submitted) ? 'erroLoginUsuario' : null"
+            />
+            @if (usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || loginForm.submitted)) {
+              <p id="erroLoginUsuario" class="msg-validacao-erro" role="alert">
+                @if (usuarioCtrl.errors?.['required']) {
+                  Informe seu nome de usuário.
+                } @else {
+                  Usuário inválido (3–30 caracteres: letras, números, ponto, traço ou sublinhado).
+                }
+              </p>
+            }
+          </div>
+          <div>
+            <label for="loginSenha" class="label-auth">Senha</label>
+            <div class="auth-senha-wrap">
+              <input
+                id="loginSenha"
+                [type]="mostrarSenha ? 'text' : 'password'"
+                class="campo-pill-preto auth-input-senha"
+                placeholder=""
+                name="senha"
+                #senhaCtrl="ngModel"
+                required
+                minlength="4"
+                [appTextoNaoVazio]="4"
+                maxlength="64"
+                autocomplete="current-password"
+                [(ngModel)]="senha"
+                [class.campo-invalido]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || loginForm.submitted)"
+                [class.campo-valido]="senhaCtrl.valid && senhaCtrl.dirty"
+                [attr.aria-invalid]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || loginForm.submitted)"
+                [attr.aria-describedby]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || loginForm.submitted) ? 'erroLoginSenha' : null"
+              />
+              <button
+                type="button"
+                class="auth-btn-ver"
+                (click)="alternarMostrarSenha()"
+                [attr.aria-label]="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'">
+                {{ mostrarSenha ? 'OCULTAR' : 'VER' }}
+              </button>
+            </div>
+            @if (senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || loginForm.submitted)) {
+              <p id="erroLoginSenha" class="msg-validacao-erro" role="alert">
+                @if (senhaCtrl.errors?.['required']) {
+                  Informe sua senha.
+                } @else {
+                  A senha deve ter ao menos 4 caracteres válidos.
+                }
+              </p>
+            }
+          </div>
+        </div>
+
+        @if (erro) {
+          <p class="auth-erro mt-3 mb-0 text-center">{{ erro }}</p>
+        }
+
+        @if (mensagem) {
+          <div class="auth-sucesso mt-3 text-center">
+            <p class="mb-1">{{ mensagem }}</p>
+            <a routerLink="/" class="auth-sucesso-link">Ir para a página inicial</a>
+          </div>
+        }
+
+        <div class="text-center mt-4">
+          <button
+            type="submit"
+            class="btn-auth-principal"
+            [disabled]="loginForm.invalid || !nomeUsuario.trim() || !senha.trim() || enviando"
+          >
+            Entrar
+          </button>
+          <div class="sublinhado-duplo"></div>
+        </div>
+
+        <div class="mt-5">
+          <a routerLink="/cadastro" class="link-auth-secundario">
+            <span>Criar Conta</span>
+            <div class="sublinhado-duplo-vazio"></div>
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <div class="col-12 col-lg-3 auth-col-membro">
+      <a routerLink="/planos" class="bloco-seja-membro">
+        <img
+          src="img/assets/subscription.svg"
+          alt="Seja Membro"
+          class="cadeira-auth icone-pb icone-tema-invertido"
+        />
+        <span class="texto-seja-membro">SEJA MEMBRO</span>
+      </a>
+    </div>
+  </div>
+</main>

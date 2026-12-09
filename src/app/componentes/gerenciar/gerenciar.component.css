@@ -1,0 +1,95 @@
+.gerenciar-pagina {
+  max-width: 1400px;
+}
+
+.gerenciar-cabecalho {
+  background-color: var(--cor-cartao-filme);
+  color: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: -6px 7px 0 var(--cor-roxo-barra);
+}
+
+:host-context(body.tema-escuro) .gerenciar-cabecalho {
+  border-color: var(--cor-roxo);
+}
+
+.titulo-zine-claro,
+.subtitulo-zine,
+.item-titulo {
+  font-family: var(--fonte-condensada);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.titulo-zine-claro {
+  font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.subtitulo-zine {
+  font-size: 1.65rem;
+  line-height: 1.1;
+}
+
+.item-titulo {
+  font-size: 1.38rem;
+}
+
+.cabecalho-subtitulo {
+  color: #e4e2ec;
+  font-size: 0.96rem;
+}
+
+.badge-creme,
+.badge-contador {
+  display: inline-block;
+  font-family: var(--fonte-kumbh);
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid #000000;
+  color: #111111;
+}
+
+.badge-creme {
+  background-color: #f7f6e6;
+}
+
+.badge-contador {
+  background-color: var(--cor-roxo);
+}
+
+.campo-label {
+  display: block;
+  font-family: var(--fonte-kumbh);
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.checkbox-destaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.checkbox-destaque input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cor-roxo);
+}
+
+.busca-wrap {
+  min-width: 240px;
+  flex: 1;
+  max-width: 340px;
+}

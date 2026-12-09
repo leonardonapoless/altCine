@@ -1,0 +1,76 @@
+.historia-conteudo {
+  max-width: 550px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.titulo-historia {
+  font-family: var(--fonte-condensada);
+  font-size: clamp(1.6rem, 2.3vw, 2.55rem);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.04;
+  white-space: nowrap;
+  color: var(--cor-texto-principal);
+}
+
+.bloco-papel-wrap {
+  position: relative;
+  padding-left: 16px;
+  padding-bottom: 16px;
+}
+
+.papel-camada-preta {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 16px;
+  bottom: 0;
+  background-color: var(--cor-preto);
+  border-radius: 16px;
+}
+
+.papel-principal {
+  position: relative;
+  background-color: var(--cor-amarelo-bloco);
+  border: 2.5px solid var(--cor-preto);
+  border-radius: 16px;
+  padding: 30px 34px 26px;
+  background-size: 100% 35px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.28);
+}
+
+.texto-historia {
+  font-family: var(--fonte-condensada);
+  font-size: clamp(1.42rem, 1.65vw, 1.76rem);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 35px;
+  color: var(--cor-preto);
+}
+
+.btn-veja-mais {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 90%;
+  min-width: 220px;
+  max-width: 440px;
+  background-color: var(--cor-preto);
+  color: var(--cor-branco);
+  font-family: var(--fonte-condensada);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.5rem;
+  padding: 12px 32px;
+  border-radius: 99px;
+  border: 2px solid var(--cor-preto);
+  cursor: pointer;
+}
+
+.icone-mao {
+  width: 28px;
+  height: 24px;
+}

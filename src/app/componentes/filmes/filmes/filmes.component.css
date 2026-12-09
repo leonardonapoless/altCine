@@ -1,0 +1,7 @@
+.destaque-busca-link { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; }
+.destaque-poster-wrap { position: relative; width: 244px; max-width: 100%; padding: 12px 12px 0 0; }
+.destaque-poster-fundo { position: absolute; inset: 0 0 12px 12px; background: var(--cor-roxo-capa); border-radius: 12px; }
+.destaque-poster-img { position: relative; width: 100%; aspect-ratio: 307 / 453; object-fit: cover; border: 0; border-radius: 12px; display: block; box-shadow: -8px 12px 24px rgba(0,0,0,.42); }
+.busca-ficha-cta { margin-top: 10px; font-family: var(--fonte-condensada); font-style: italic; font-weight: 800; font-size: 1.05rem; color: #fdfba9; border-bottom: 1.5px solid rgba(253,251,169,.45); }
+.busca-ficha-ledger, .busca-seletor-bloco, .busca-circuito-bloco { max-width: 244px; }
+.secao-sugestoes, .busca-sugestoes-topo { max-width: 980px; margin-left: auto; margin-right: auto; }

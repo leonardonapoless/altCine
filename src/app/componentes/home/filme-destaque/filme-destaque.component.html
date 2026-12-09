@@ -1,0 +1,92 @@
+<article class="cartao-filme-wrap">
+  @if (filme.mostrarSeloJornal) {
+    <div class="selo-jornal-wrap" aria-hidden="true">
+      <div class="selo-camada-roxa"></div>
+      <div class="selo-camada-creme">
+        <img src="img/selo-jornal.svg" alt="" width="104" height="80">
+      </div>
+    </div>
+  }
+
+  <div class="cartao-filme" [class.cartao-com-selo]="filme.mostrarSeloJornal">
+    <a [routerLink]="['/filmes', filme.id || 'f1']" class="link-capa-destaque">
+      <div class="capa-filme-stack mx-auto">
+        <div class="capa-fundo-roxo"></div>
+        @if (filme.capa) {
+          <img [src]="filme.capa" [alt]="filme.titulo" class="capa-imagem" (error)="aoErrarCapa($event)">
+        } @else {
+          <div class="capa-vazia"></div>
+        }
+      </div>
+
+      <h2 class="titulo-filme mt-3 mb-2">{{ filme.titulo }}</h2>
+    </a>
+
+    <div class="bloco-data mb-3">
+      <div class="label-data">DATA DE LANÇAMENTO</div>
+      <div class="valor-data">
+        <span>{{ filme.dataDia }}</span>
+        <img src="img/assets/film-roll-separator-left.svg" alt="" class="separador-filme">
+        <span>{{ filme.dataMes }}</span>
+        <img src="img/assets/film-roll-separator-right.svg" alt="" class="separador-filme-dir">
+        <span>{{ filme.dataAno }}</span>
+      </div>
+    </div>
+
+    <div class="resenha-wrap mb-4">
+      <div class="resenha-fundo"></div>
+      <div class="resenha-papel resenha-pautada-ativa">
+        <p class="resenha-texto mb-0">{{ filme.resenha }}</p>
+      </div>
+    </div>
+
+    <div class="bloco-trailer mb-4">
+      <div class="label-trailer mb-2">Trailer</div>
+
+      <div class="mini-player-ancora mx-auto">
+        <app-trailer-popup
+          [filme]="trailerAberto ? filme : null"
+          (aoFechar)="fecharTrailer()">
+        </app-trailer-popup>
+
+        <div class="mini-player-card" (click)="abrirTrailer()">
+          <div class="mini-player-topo">
+            <img src="img/assets/player-window-close.svg" alt="" width="24" height="24">
+            <img src="img/assets/player-window-maximize.svg" alt="" width="26" height="26">
+          </div>
+
+          <button type="button" class="mini-player-btn" title="Abrir janela do trailer">
+            <div class="mini-player-tela">
+              <div class="mini-player-frame">
+                <img
+                  [src]="urlThumbAtiva()"
+                  [alt]="'Trailer de ' + filme.titulo"
+                  class="img-fluid"
+                  [class.thumb-4x3-crop]="isThumb4x3()"
+                  (load)="aoCarregarThumb($event)"
+                  (error)="aoErrarThumb()">
+              </div>
+              <img src="img/assets/play.svg" alt="" class="play-overlay">
+            </div>
+
+            <div class="mini-player-barra">
+              <span class="trilha-progresso"></span>
+              <span class="progresso-roxo"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-2">
+      <a
+        routerLink="/filmes"
+        [queryParams]="filme.id && filme.id !== 'f1' ? { filme: filme.id } : null"
+        class="btn-onde-assistir btn-onde-assistir-card">
+        <img src="img/assets/ticket-left.svg" alt="" class="ingresso-esq" width="52" height="64">
+        <span class="texto-onde-assistir">ONDE ASSISTIR</span>
+        <img src="img/assets/ticket-right.svg" alt="" class="ingresso-dir" width="74" height="66">
+      </a>
+    </div>
+  </div>
+</article>

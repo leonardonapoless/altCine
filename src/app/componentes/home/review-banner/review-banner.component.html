@@ -1,0 +1,189 @@
+@if (somenteTeaser()) {
+  <section class="cartao-membro-wrap" aria-label="Comunidade e assinatura altCine">
+    <img src="img/assets/scribble-left-top.svg" alt="" aria-hidden="true" class="rabisco-membro rabisco-esq-topo">
+    <img src="img/assets/scribble-left-middle.svg" alt="" aria-hidden="true" class="rabisco-membro rabisco-esq-meio">
+    <img src="img/assets/scribble-left-bottom.svg" alt="" aria-hidden="true" class="rabisco-membro rabisco-esq-baixo">
+    <img src="img/assets/scribbleright.svg" alt="" aria-hidden="true" class="rabisco-membro rabisco-dir">
+
+    <div class="cartao-membro-palco">
+      <div class="cartao-membro-fundo" aria-hidden="true"></div>
+
+      <div class="selo-bloco-notas" aria-hidden="true">
+        <span class="selo-camada-amarela"></span>
+        <span class="selo-camada-roxa"></span>
+        <span class="selo-camada-branca">
+          <img src="img/assets/noun_Notepad_7719698.svg" alt="" width="52" height="52" class="selo-notepad-icone">
+        </span>
+      </div>
+
+      <div class="cartao-membro-roxo">
+        <div class="teaser-topo" aria-hidden="true">
+          <div class="teaser-autor">
+            <div class="teaser-avatar-stack">
+              <span class="teaser-avatar-fundo"></span>
+              <span class="teaser-avatar-moldura">
+                <img src="img/assets/boy.svg" alt="" width="68" height="68" class="teaser-avatar-img">
+              </span>
+            </div>
+
+            <span class="teaser-pill-usuario"></span>
+          </div>
+
+          <div class="teaser-caixa-moldura">
+            <div class="teaser-papel"></div>
+            <span class="icone-expandir-teaser">
+              <img src="img/assets/btn-expand-review.svg" alt="" width="68" height="46">
+            </span>
+          </div>
+
+          <div class="teaser-barras-rodape">
+            <span class="teaser-barra-clara"></span>
+            <span class="teaser-barra-roxa"></span>
+          </div>
+        </div>
+
+        <a routerLink="/planos" class="cta-seja-membro-banner" title="Conheça os planos altCine">
+          <img src="img/assets/btn-assinatura.svg" alt="Seja Membro" class="img-seja-membro">
+        </a>
+
+        <div class="linhas-inferiores-roxo" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="assinatura-membro-wrap" aria-hidden="true">
+      <img src="img/assets/scribble-name.svg" alt="" class="assinatura-membro-img">
+    </div>
+  </section>
+} @else {
+  <section #feedTopo class="feed-reviews-secao" aria-labelledby="feedReviewsTitulo">
+    <header class="feed-cabecalho">
+      <h2 id="feedReviewsTitulo" class="feed-titulo mb-0">Reviews Recentes</h2>
+    </header>
+
+    <div class="feed-reviews-lista">
+      @for (review of reviewsVisiveis(); track reviewKey(review); let i = $index) {
+        <article class="cartao-membro-wrap cartao-review-feed">
+          @if (i % 3 === 0) {
+            <img src="img/assets/scribble-left-middle.svg" alt="" aria-hidden="true" class="rabisco-membro rabisco-feed-esq">
+          } @else if (i % 3 === 1) {
+            <img src="img/assets/scribbleright.svg" alt="" aria-hidden="true" class="rabisco-membro rabisco-feed-dir">
+          }
+
+          <div class="cartao-membro-palco">
+            <div class="cartao-membro-fundo" aria-hidden="true"></div>
+
+            <div class="cartao-membro-roxo cartao-review-roxo">
+              <div class="feed-autor-linha">
+                <div class="feed-autor-esq">
+                  <div class="teaser-avatar-stack feed-avatar-stack">
+                    <span class="teaser-avatar-fundo feed-avatar-fundo"></span>
+                    <span class="teaser-avatar-moldura feed-avatar-moldura">
+                      <img
+                        [src]="review.avatar || 'img/assets/boy.svg'"
+                        [alt]="'Avatar de ' + review.autorNome"
+                        width="58"
+                        height="58"
+                        class="feed-avatar-img"
+                        (error)="aoErrarAvatar($event)">
+                    </span>
+                  </div>
+
+                  <div class="teaser-pill-usuario feed-pill-usuario" [title]="review.autorNome">
+                    <span class="feed-handle">{{ review.autorHandle }}</span>
+                  </div>
+                </div>
+
+                <div class="feed-nota-badge" [attr.aria-label]="'Nota ' + review.nota + ' de 5'">
+                  <img [src]="iconeTomate(review.nota)" alt="" width="22" height="22" class="feed-tomate-img">
+                  <span>{{ review.nota }}/5</span>
+                </div>
+              </div>
+
+              @let aberto = estaExpandido(review);
+              <div class="teaser-caixa-moldura feed-caixa-moldura">
+                <div class="teaser-papel feed-papel" [class.feed-papel-aberto]="aberto">
+                  <div #janelaTexto class="feed-texto-janela" [class.feed-texto-aberto]="aberto">
+                    <p class="feed-texto mb-0">{{ review.texto }}</p>
+                    <div
+                      class="feed-assinatura-expandida"
+                      [class.feed-assinatura-visivel]="aberto"
+                      [attr.aria-hidden]="!aberto">
+                      <span>— {{ review.autorNome }}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn-expandir-feed"
+                  [class.btn-expandir-aberto]="aberto"
+                  [attr.aria-expanded]="aberto"
+                  [title]="aberto ? 'Recolher review' : 'Ler review completo'"
+                  [attr.aria-label]="aberto ? 'Recolher review' : 'Ler review completo'"
+                  (click)="alternarExpandido(review, janelaTexto)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="teaser-barras-rodape feed-barras-rodape">
+                <a
+                  [routerLink]="['/filmes', review.filmeId]"
+                  class="feed-pill-filme"
+                  [title]="'Abrir ficha de ' + review.tituloFilme">
+                  <img src="img/assets/film-roll-separator-left.svg" alt="" width="16" height="16" class="feed-filme-rolo" aria-hidden="true">
+                  <span class="feed-filme-nome">{{ review.tituloFilme }}</span>
+                </a>
+
+                <time class="feed-pill-data">{{ review.data || 'Recente' }}</time>
+              </div>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="cartao-membro-wrap cartao-review-feed">
+          <div class="cartao-membro-palco">
+            <div class="cartao-membro-fundo" aria-hidden="true"></div>
+            <div class="cartao-membro-roxo cartao-review-roxo text-center">
+              <p class="feed-vazio mb-0">Ainda não há reviews de outros membros.</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (totalPaginas() > 1) {
+      <nav class="feed-paginacao" aria-label="Paginação de reviews">
+        <button
+          type="button"
+          class="feed-pag-btn"
+          [disabled]="paginaAtual() === 1"
+          (click)="irParaPagina(paginaAtual() - 1)">
+          Anterior
+        </button>
+
+        <div class="feed-pag-numeros">
+          @for (num of paginasLista(); track num) {
+            <button
+              type="button"
+              class="feed-pag-num"
+              [class.feed-pag-num-ativo]="paginaAtual() === num"
+              [attr.aria-current]="paginaAtual() === num ? 'page' : null"
+              (click)="irParaPagina(num)">
+              {{ num }}
+            </button>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="feed-pag-btn"
+          [disabled]="paginaAtual() === totalPaginas()"
+          (click)="irParaPagina(paginaAtual() + 1)">
+          Próxima
+        </button>
+      </nav>
+    }
+  </section>
+}

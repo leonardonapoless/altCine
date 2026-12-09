@@ -1,0 +1,67 @@
+<div
+  #playerWrap
+  class="yt-player-wrap"
+  [class.yt-pausado]="pronto && !reproduzindo"
+  [class.yt-tela-cheia]="telaCheia">
+  @if (urlSeguraTrailer) {
+    <iframe
+      #playerIframe
+      [src]="urlSeguraTrailer"
+      [title]="titulo"
+      [class]="'yt-iframe ' + iframeClass"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+      (load)="aoCarregarIframe()">
+    </iframe>
+  }
+
+  <div class="yt-veu" [class.yt-veu-oculto]="pronto" aria-hidden="true"></div>
+
+  <div
+    class="yt-escudo"
+    (click)="alternarPlay()"
+    (dblclick)="alternarTelaCheia()">
+  </div>
+
+  <div class="yt-controles" (click)="$event.stopPropagation()">
+    <button
+      type="button"
+      class="yt-ctrl-btn"
+      (click)="alternarPlay()"
+      [attr.aria-label]="reproduzindo ? 'Pausar trailer' : 'Reproduzir trailer'">
+      {{ reproduzindo ? '❚❚' : '▶' }}
+    </button>
+
+    <button
+      type="button"
+      class="yt-ctrl-btn yt-ctrl-som"
+      [class.yt-ctrl-som-mudo]="mutado"
+      (click)="alternarMudo()"
+      [attr.aria-label]="mutado ? 'Ativar som' : 'Silenciar'">
+      {{ mutado ? 'MUDO' : 'SOM' }}
+    </button>
+
+    <input
+      type="range"
+      class="yt-progresso"
+      min="0"
+      [max]="duracao > 0 ? duracao : 100"
+      step="0.5"
+      [value]="tempoAtual"
+      (input)="aoBuscar($event)"
+      aria-label="Progresso do trailer">
+
+    <span class="yt-tempo">
+      {{ formatarTempo(tempoAtual) }} / {{ formatarTempo(duracao) }}
+    </span>
+
+    <button
+      type="button"
+      class="yt-ctrl-btn"
+      (click)="alternarTelaCheia()"
+      [attr.aria-label]="telaCheia ? 'Sair da tela cheia' : 'Tela cheia'">
+      {{ telaCheia ? '⤢' : '⛶' }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,223 @@
+.cartao-filme-wrap {
+  position: relative;
+  padding-top: 24px;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.cartao-filme {
+  background: var(--cor-cartao-filme);
+  border: 2px solid var(--cor-borda-cartao-filme);
+  border-radius: 40px;
+  padding: 58px 8% 42px;
+  color: var(--cor-branco);
+}
+
+.capa-filme-stack {
+  position: relative;
+  width: 64%;
+  max-width: 332px;
+  padding: 10px 10px 0 0;
+}
+
+.capa-fundo-roxo {
+  position: absolute;
+  inset: 0 0 10px 10px;
+  background: var(--cor-roxo-capa);
+  border-radius: 14px;
+  transition: transform .22s ease;
+}
+
+.capa-imagem,
+.capa-vazia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 307 / 453;
+  border: 0;
+  border-radius: 14px;
+  object-fit: cover;
+  display: block;
+  box-shadow: -6px 10px 22px rgba(15, 10, 26, .34);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.link-capa-destaque:hover .capa-imagem {
+  transform: translate(-2px, -3px);
+  box-shadow: -8px 14px 28px rgba(15, 10, 26, .44);
+}
+
+.link-capa-destaque:hover .capa-fundo-roxo {
+  transform: translate(1px, -1px);
+}
+
+.capa-vazia { background: var(--cor-roxo-capa); }
+
+.titulo-filme, .valor-data, .resenha-texto, .label-trailer { font-family: var(--fonte-condensada); font-style: italic; }
+
+.titulo-filme { font-size: 1.5rem; font-weight: 800; text-align: center; }
+
+.bloco-data, .bloco-trailer { text-align: center; }
+
+.label-data {
+  font-family: var(--fonte-kumbh);
+  font-size: 0.95rem;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.valor-data {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 1.85rem;
+  font-weight: 800;
+}
+
+.separador-filme { width: 24px; height: auto; }
+
+.separador-filme-dir {
+  width: 44px;
+  height: auto;
+  margin: 0 -6px -12px -4px;
+}
+
+.resenha-wrap {
+  position: relative;
+  width: 92%;
+  max-width: 470px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-right: 14px;
+  padding-top: 12px;
+}
+
+.resenha-fundo {
+  position: absolute;
+  inset: 0 0 10px 12px;
+  background: var(--cor-papel-resenha-fundo);
+  border-radius: 10px;
+}
+
+.resenha-papel {
+  position: relative;
+  background-color: var(--cor-papel-resenha);
+  color: var(--cor-texto-papel);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.resenha-texto {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: pre-line;
+}
+
+.linhas-resenha {
+  min-height: 192px;
+  cursor: pointer;
+}
+
+.label-trailer {
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.mini-player-ancora {
+  position: relative;
+  width: 92%;
+  max-width: 470px;
+}
+
+.mini-player-card {
+  width: 100%;
+  background: #f4f3ea;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 220ms var(--ease-apple), box-shadow 220ms ease;
+}
+
+.mini-player-card:hover {
+  transform: scale(1.01);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.52);
+}
+
+.mini-player-card:active {
+  transform: scale(0.99);
+}
+
+.mini-player-btn {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0 0 16px 16px;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+}
+
+.mini-player-topo {
+  background: var(--cor-roxo-barra);
+  padding: 9px 14px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  border-radius: 16px 16px 0 0;
+}
+
+.mini-player-tela {
+  position: relative;
+  padding: 12px 12px 8px;
+}
+
+.mini-player-tela img.img-fluid {
+  border-radius: 6px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44%;
+  max-width: 152px;
+  height: auto;
+  pointer-events: none;
+}
+
+.mini-player-barra {
+  position: relative;
+  padding: 4px 16px 12px;
+  display: flex;
+  align-items: center;
+}
+
+.trilha-progresso {
+  width: 100%;
+  height: 3px;
+  background: rgba(82, 24, 126, 0.25);
+  border-radius: 2px;
+}
+
+.progresso-roxo {
+  position: absolute;
+  right: 36px;
+  width: 20px;
+  height: 18px;
+  background: var(--cor-roxo-barra);
+  border-radius: 2px;
+}
+
+@media (max-width: 575px) {
+  .cartao-filme { padding: 48px 6% 32px; }
+  .btn-onde-assistir-card { width: 100%; padding: 12px 46px; }
+  .btn-onde-assistir-card .ingresso-esq { left: 6px; width: 40px; height: auto; }
+  .btn-onde-assistir-card .ingresso-dir { right: 6px; width: 52px; height: auto; }
+}

@@ -1,0 +1,223 @@
+<section class="pagina-categoria-exclusiva">
+  <header class="banner-categoria-exclusiva mb-5">
+    <div class="banner-cat-sombra" aria-hidden="true"></div>
+    <div class="banner-cat-frente">
+      <div class="cat-nav-topo">
+        <nav class="abas-categoria" aria-label="Navegação entre categorias">
+          <a
+            routerLink="/filmes"
+            [queryParams]="{ categoria: 'NACIONAL' }"
+            class="aba-cat"
+            [class.aba-cat-ativa]="categoria() === 'NACIONAL'"
+            [attr.aria-current]="categoria() === 'NACIONAL' ? 'page' : null">
+            <img src="img/assets/flag-brazil.svg" alt="" width="22" height="22" class="aba-cat-icone">
+            <span>NACIONAL</span>
+          </a>
+
+          <a
+            routerLink="/filmes"
+            [queryParams]="{ categoria: 'INTERNACIONAL' }"
+            class="aba-cat"
+            [class.aba-cat-ativa]="categoria() === 'INTERNACIONAL'"
+            [attr.aria-current]="categoria() === 'INTERNACIONAL' ? 'page' : null">
+            <img src="img/assets/world.svg" alt="" width="22" height="19" class="aba-cat-icone">
+            <span>INTERNACIONAL</span>
+          </a>
+
+          <a
+            routerLink="/filmes"
+            [queryParams]="{ categoria: 'THROWBACKS' }"
+            class="aba-cat"
+            [class.aba-cat-ativa]="categoria() === 'THROWBACKS'"
+            [attr.aria-current]="categoria() === 'THROWBACKS' ? 'page' : null">
+            <img
+              src="img/assets/throwback.svg"
+              alt=""
+              width="22"
+              height="22"
+              class="aba-cat-icone"
+              [class.icone-branco-fixo]="categoria() !== 'THROWBACKS'">
+            <span>THROWBACKS</span>
+          </a>
+        </nav>
+
+        <a routerLink="/filmes" class="aba-cat aba-cat-busca">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>BUSCA DE SESSÕES</span>
+        </a>
+      </div>
+
+      <div class="cat-hero-linha">
+        <div class="cat-identidade">
+          <div class="icone-dossie-caixa" aria-hidden="true">
+            <img
+              [src]="infoAtual().icone"
+              alt=""
+              class="icone-dossie-img">
+          </div>
+
+          <div class="min-w-0">
+            <span class="subtitulo-dossie fonte-kumbh">{{ infoAtual().subtitulo }}</span>
+            <h1 class="titulo-pagina-cat mb-2">{{ infoAtual().titulo }}</h1>
+            <p class="desc-pagina-cat mb-0">{{ infoAtual().descricao }}</p>
+          </div>
+        </div>
+
+        <div class="cat-stats-faixa" aria-label="Resumo da curadoria">
+          <div class="cat-stat-item">
+            <span class="cat-stat-num">{{ totalFilmesCategoria() }}</span>
+            <span class="cat-stat-label">{{ totalFilmesCategoria() === 1 ? 'TÍTULO' : 'TÍTULOS' }}</span>
+          </div>
+          <div class="cat-stat-divisor" aria-hidden="true"></div>
+          <div class="cat-stat-item">
+            <span class="cat-stat-num cat-stat-amarelo">{{ totalSessoesCategoria() }}</span>
+            <span class="cat-stat-label">{{ totalSessoesCategoria() === 1 ? 'SESSÃO' : 'SESSÕES' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-busca-deck">
+        <div class="cat-busca-grid">
+          <div class="cat-busca-col">
+            <label for="buscaCategoriaInput" class="cat-campo-label">Buscar nesta curadoria</label>
+            <div class="busca-cat-exclusiva-wrap">
+              <span class="cat-busca-icone" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+
+              <input
+                #campoBuscaInput
+                id="buscaCategoriaInput"
+                type="search"
+                class="busca-cat-input"
+                [ngModel]="termoBusca()"
+                (ngModelChange)="atualizarTermoBusca($event)"
+                (keydown)="aoPressionarTeclaBusca($event)"
+                autocomplete="off"
+                spellcheck="false"
+                [placeholder]="infoAtual().placeholderBusca">
+
+              @if (termoBusca()) {
+                <button
+                  type="button"
+                  class="cat-btn-limpar-input"
+                  (click)="limparBusca()"
+                  aria-label="Limpar busca">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              } @else {
+                <kbd class="cat-kbd-dica" aria-hidden="true" title="Pressione / para buscar">/</kbd>
+              }
+            </div>
+          </div>
+
+          <div class="cat-ord-col">
+            <span class="cat-campo-label" id="labelOrdenacaoCat">Ordenar por</span>
+            <div class="cat-ordenacao-grupo" role="group" aria-labelledby="labelOrdenacaoCat">
+              @for (opcao of opcoesOrdenacao; track opcao.valor) {
+                <button
+                  type="button"
+                  class="cat-btn-ord"
+                  [class.cat-btn-ord-ativo]="ordenacao() === opcao.valor"
+                  [attr.aria-pressed]="ordenacao() === opcao.valor"
+                  (click)="selecionarOrdenacao(opcao.valor)">
+                  {{ opcao.rotulo }}
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="cat-filtros-rodape">
+          @if (filtrosRapidos().length > 1) {
+            <div class="cat-chips-grupo" role="group" aria-label="Filtros rápidos">
+              @for (chip of filtrosRapidos(); track chip.id) {
+                <button
+                  type="button"
+                  class="cat-chip"
+                  [class.cat-chip-ativo]="filtroRapido() === chip.id"
+                  [attr.aria-pressed]="filtroRapido() === chip.id"
+                  (click)="selecionarFiltroRapido(chip.id)">
+                  <span>{{ chip.rotulo }}</span>
+                  <span class="cat-chip-qtd">{{ chip.quantidade }}</span>
+                </button>
+              }
+            </div>
+          }
+
+          <div class="cat-status-linha" role="status" aria-live="polite">
+            @if (temFiltroAtivo()) {
+              <span class="cat-status-texto">
+                Mostrando <strong>{{ filmesExibidos().length }}</strong> de {{ totalFilmesCategoria() }}
+                {{ totalFilmesCategoria() === 1 ? 'filme' : 'filmes' }}
+                @if (termoBusca().trim()) {
+                  para &ldquo;{{ termoBusca().trim() }}&rdquo;
+                }
+                @if (rotuloFiltroAtivo()) {
+                  · {{ rotuloFiltroAtivo() }}
+                }
+              </span>
+              <button
+                type="button"
+                class="cat-btn-limpar-filtros"
+                (click)="limparFiltros()">
+                Limpar filtros
+              </button>
+            } @else {
+              <span class="cat-status-texto cat-status-suave">
+                Exibindo todos os {{ totalFilmesCategoria() }}
+                {{ totalFilmesCategoria() === 1 ? 'filme' : 'filmes' }} da curadoria
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  @if (filmesExibidos().length > 0) {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 g-xl-5 align-items-stretch">
+      @for (item of filmesExibidos(); track item.id) {
+        <div class="col">
+          <app-filme-destaque
+            [filme]="item"
+            [trailerAberto]="filmeTrailerAtivo()?.id === item.id"
+            (aoAbrirTrailer)="abrirTrailer($event)"
+            (aoFecharTrailer)="fecharTrailer()">
+          </app-filme-destaque>
+        </div>
+      }
+    </div>
+  } @else {
+    <section class="cat-vazio-wrap my-4" aria-live="polite">
+      <div class="caixa-sessoes papel-pautado papel-pautado-adaptavel cat-vazio-card">
+        <span class="cat-vazio-eyebrow">NENHUM RESULTADO NESTA CURADORIA</span>
+        <h2 class="cat-vazio-titulo mt-1 mb-2">
+          @if (termoBusca().trim()) {
+            Nenhum filme encontrado para &ldquo;{{ termoBusca().trim() }}&rdquo;
+          } @else {
+            Nenhum filme combina com os filtros selecionados
+          }
+        </h2>
+        <p class="cat-vazio-texto mb-4">
+          Tente buscar por outro diretor, ano ou país, limpe os filtros atuais ou consulte a busca geral de sessões.
+        </p>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <button type="button" class="btn-atalho-sessao" (click)="limparFiltros()">
+            Limpar filtros e ver todos
+          </button>
+          <a routerLink="/filmes" class="busca-link-home">Ir para Busca de Sessões</a>
+        </div>
+      </div>
+    </section>
+  }
+</section>

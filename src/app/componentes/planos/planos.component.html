@@ -1,0 +1,98 @@
+<main class="planos-container py-3 px-3 px-md-5 pagina-planos">
+  <section class="grade-planos" aria-label="Planos de assinatura">
+    @for (plano of planos; track plano.id) {
+      <div class="coluna-plano" [class]="'coluna-' + plano.id">
+        <div class="plano-camada-wrap">
+          <div class="plano-camada-fundo" [class]="plano.classeFundo"></div>
+          <article
+            class="plano-card d-flex flex-column"
+            [class]="plano.classeCard + ' ' + plano.classeAltura"
+            [class.plano-selecionado]="isPlanoAtivo(plano)"
+            role="button"
+            tabindex="0"
+            [attr.aria-pressed]="isPlanoAtivo(plano)"
+            (click)="selecionarPlano(plano)"
+            (keydown.enter)="selecionarPlano(plano)"
+            (keydown.space)="$event.preventDefault(); selecionarPlano(plano)"
+          >
+            <header class="text-center plano-topo">
+              @if (plano.bordaTopoTitulo) {
+                <hr class="divisor-tracejado mb-2" />
+              }
+
+              <h2
+                class="plano-nome mb-1"
+                [class.fonte-medula]="plano.fonteMedula"
+                [class.plano-nome-medula]="plano.fonteMedula"
+                [class.plano-nome-apreciador]="plano.id === 'apreciador'"
+              >
+                {{ plano.nome }}
+              </h2>
+
+              @if (plano.bordaTopoTitulo) {
+                <hr class="divisor-tracejado my-2" />
+              }
+
+              <p
+                class="plano-preco mb-0"
+                [class.plano-preco-gratuito]="plano.id === 'normie'"
+                [class.plano-preco-contorno]="plano.precoContorno"
+                [class.plano-preco-grande]="plano.id === 'cinefilo'"
+              >
+                {{ plano.preco }}
+              </p>
+              @if (plano.id !== 'normie') {
+                <span class="plano-periodicidade">por mês</span>
+              }
+            </header>
+
+            <ul class="lista-beneficios list-unstyled d-flex flex-column mt-3 mb-0">
+              @for (item of plano.beneficios; track item.texto) {
+                <li
+                  class="linha-beneficio d-flex align-items-center gap-3"
+                  [class.linha-sem-marcador]="plano.semMarcadores"
+                  [class.linha-cinefilo]="plano.id === 'cinefilo'"
+                >
+                  @if (!plano.semMarcadores) {
+                    @if (item.incluido) {
+                      <span class="marcador-beneficio marcador-sim" aria-label="Incluído"></span>
+                    } @else {
+                      <span class="marcador-beneficio marcador-nao" aria-label="Não incluído"></span>
+                    }
+                  }
+                  <span class="beneficio-texto" [class.beneficio-inativo]="!item.incluido">
+                    {{ item.texto }}
+                  </span>
+                </li>
+              }
+            </ul>
+
+            <div class="plano-rodape-cta mt-auto pt-3 px-4">
+              <span class="plano-cta" [class.plano-cta-ativo]="isPlanoAtivo(plano)">
+                {{ rotuloBotaoPlano(plano) }}
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    }
+  </section>
+
+  @if (planoSelecionado) {
+    <div class="aviso-plano text-center mt-4">
+      @if (usuarioLogado) {
+        <span>Assinatura <strong>{{ planoSelecionado }}</strong> ativa para &#64;{{ usuarioLogado.nomeUsuario }}. </span>
+        <a routerLink="/perfil" class="aviso-plano-link">Ir para meu perfil</a>
+      } @else {
+        <span>Plano <strong>{{ planoSelecionado }}</strong> selecionado. </span>
+        <a
+          routerLink="/cadastro"
+          [queryParams]="{ plano: planoIdSelecionado }"
+          class="aviso-plano-link"
+        >
+          Criar conta para continuar
+        </a>
+      }
+    </div>
+  }
+</main>

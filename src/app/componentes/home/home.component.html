@@ -1,0 +1,55 @@
+<div class="home-container py-4 px-3 px-md-5">
+  <div class="home-grid" [class.home-grid-logado]="usuarioLogado">
+    <div class="coluna-esquerda d-flex flex-column gap-5">
+      @for (filme of filmesTopo; track filme.id) {
+        <app-filme-destaque
+          [filme]="filme"
+          [trailerAberto]="filmeTrailerAtivo?.id === filme.id"
+          (aoAbrirTrailer)="abrirTrailer($event)"
+          (aoFecharTrailer)="fecharTrailer()">
+        </app-filme-destaque>
+      }
+    </div>
+
+    <div class="coluna-direita d-flex flex-column gap-5" [class.coluna-direita-assinante]="assinante">
+      @if (!assinante) {
+        <app-historia-card></app-historia-card>
+        <app-review-banner [somenteTeaser]="true"></app-review-banner>
+      } @else {
+        <app-review-banner [somenteTeaser]="false"></app-review-banner>
+      }
+
+      @if (exibirAnuncios) {
+        <div class="d-flex flex-column gap-4">
+          @for (ad of anuncios; track ad) {
+            <div class="caixa-ad-wrap">
+              <div class="caixa-ad-fundo"></div>
+              <div class="caixa-ad">
+                <span>ADS</span>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (usuarioLogado && filmesExtras.length > 0) {
+    <div class="grade-filmes-extras mt-5">
+      @for (filme of filmesExtras; track filme.id) {
+        <app-filme-destaque
+          [filme]="filme"
+          [trailerAberto]="filmeTrailerAtivo?.id === filme.id"
+          (aoAbrirTrailer)="abrirTrailer($event)"
+          (aoFecharTrailer)="fecharTrailer()">
+        </app-filme-destaque>
+      }
+    </div>
+  }
+
+  @if (usuarioLogado && limiteFilmes < filmesDestaque.length) {
+    <div class="text-center mt-5">
+      <button type="button" class="btn-ver-mais-filmes" (click)="verMaisFilmes()">Ver mais filmes</button>
+    </div>
+  }
+</div>

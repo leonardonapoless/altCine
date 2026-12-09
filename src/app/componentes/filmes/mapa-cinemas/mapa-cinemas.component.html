@@ -1,0 +1,88 @@
+<div class="mapa-zine-wrap">
+  <div class="mapa-zine-sombra" aria-hidden="true"></div>
+
+  <div class="mapa-zine-moldura">
+    <div class="mapa-barra-topo">
+      <div>
+        <span class="mapa-eyebrow">CARTOGRAFIA ALTCINE</span>
+        <p class="mapa-sub-topo mb-0">
+          Clique em um marcador para destacar o cinema na lista.
+        </p>
+      </div>
+
+      <div class="mapa-controles-grupo" role="group" aria-label="Controles do mapa">
+        <button
+          type="button"
+          class="btn-mapa-ctrl"
+          aria-label="Aproximar mapa"
+          (click)="aproximar()"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          class="btn-mapa-ctrl"
+          aria-label="Afastar mapa"
+          (click)="afastar()"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          class="btn-mapa-ctrl btn-mapa-ajustar"
+          (click)="ajustarTodos()"
+        >
+          Ajustar todos
+        </button>
+      </div>
+    </div>
+
+    <div
+      #mapaPalco
+      class="mapa-palco"
+      [class.mapa-arrastando]="arrastando()"
+      (wheel)="aoRodaMouse($event)"
+      (pointerdown)="aoPressionarPonteiro($event)"
+      (pointermove)="aoMoverPonteiro($event)"
+      (pointerup)="aoSoltarPonteiro()"
+      (pointerleave)="aoSoltarPonteiro()"
+    >
+      <canvas #mapaCanvas class="mapa-canvas" aria-label="Mapa interativo dos cinemas"></canvas>
+
+      @if (origemProjetada(); as orig) {
+        @if (orig.visivel) {
+          <div
+            class="mapa-origem-marcador"
+            [style.left.px]="orig.x"
+            [style.top.px]="orig.y"
+            [title]="orig.rotulo"
+          >
+            <span class="mapa-origem-ponto"></span>
+            <span class="mapa-origem-tag">{{ orig.rotulo }}</span>
+          </div>
+        }
+      }
+
+      @for (pino of pinosProjetados(); track pino.grupo.id) {
+        @if (pino.visivel) {
+          <button
+            type="button"
+            class="mapa-pin-marcador"
+            [class.mapa-pin-ativo]="grupoSelecionado()?.id === pino.grupo.id"
+            [style.left.px]="pino.x"
+            [style.top.px]="pino.y"
+            [attr.aria-pressed]="grupoSelecionado()?.id === pino.grupo.id"
+            [attr.aria-label]="pino.grupo.cinema + ' - ' + pino.grupo.distanciaTexto"
+            (click)="focarCinema(pino.grupo)"
+          >
+            <span class="pin-numero">{{ pino.indice < 10 ? '0' + pino.indice : pino.indice }}</span>
+            <span class="pin-nome">{{ rotuloPinoCurto(pino.grupo.cinema) }}</span>
+          </button>
+        }
+      }
+
+      <div class="mapa-atribuicao">© OpenStreetMap</div>
+    </div>
+
+  </div>
+</div>

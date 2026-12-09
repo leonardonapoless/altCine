@@ -1,0 +1,115 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.yt-player-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.yt-iframe {
+  position: absolute;
+  left: 0;
+  top: -90px;
+  width: 100%;
+  height: calc(100% + 180px);
+  border: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.yt-player-wrap:fullscreen .yt-iframe,
+.yt-player-wrap.yt-tela-cheia .yt-iframe {
+  top: 0;
+  height: 100%;
+}
+
+.yt-veu {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-color: #000000;
+  opacity: 1;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.yt-veu.yt-veu-oculto {
+  opacity: 0;
+}
+
+.yt-escudo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: pointer;
+  background: transparent;
+}
+
+.yt-controles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background-color: rgba(14, 10, 20, 0.86);
+  border-top: 1px solid rgba(177, 151, 252, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.yt-player-wrap:hover .yt-controles,
+.yt-player-wrap:focus-within .yt-controles,
+.yt-player-wrap.yt-pausado .yt-controles {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.yt-ctrl-btn {
+  background-color: rgba(82, 24, 126, 0.9);
+  color: #ffffff;
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.yt-ctrl-btn:hover {
+  background-color: #6f2dbd;
+}
+
+.yt-ctrl-som-mudo {
+  background-color: #c92a2a;
+}
+
+.yt-progresso {
+  flex: 1;
+  min-width: 60px;
+  height: 5px;
+  accent-color: #b197fc;
+  cursor: pointer;
+}
+
+.yt-tempo {
+  color: #f1f0f5;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}

@@ -1,0 +1,180 @@
+<section id="palcoCinemasMapa" class="resultados-zine-banda" aria-label="Verificação de cinemas e mapa interativo">
+  <div class="container-xxl px-3 px-md-5">
+    <div class="linha-roxa-decorativa mb-4"></div>
+
+    <div class="resultados-cabecalho d-flex flex-wrap align-items-end justify-content-between gap-3 pb-3 mb-4">
+      <div>
+        <h2 class="resultados-titulo mt-1 mb-1">
+          @if (escopoFilme() === 'ativo' && filmePrincipal()) {
+            {{ filmePrincipal()!.titulo }} em {{ resumoRegiao() }}
+          } @else {
+            Todos os filmes em cartaz em {{ resumoRegiao() }}
+          }
+        </h2>
+        <p class="resultados-sub mb-0">
+          Horários, ingressos e rotas estão listados em cada cinema.
+        </p>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="resultados-carimbo-total">
+          {{ gruposConfirmados().length }}
+          {{ gruposConfirmados().length === 1 ? 'cinema' : 'cinemas' }},
+          {{ totalSessoesConfirmadas() }}
+          {{ totalSessoesConfirmadas() === 1 ? 'sessão' : 'sessões' }}
+        </span>
+
+        @if (escopoFilme() === 'ativo' && salasOutrasExibicoes().length > 0) {
+          <button
+            type="button"
+            class="btn-resultados-escopo"
+            (click)="verTodosNaRegiao.emit()"
+          >
+            Ver todos em cartaz (+{{ salasOutrasExibicoes().length }})
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-5">
+        <ul class="resultados-lista mb-0">
+          @for (grupo of gruposConfirmados(); track grupo.id; let idx = $index) {
+            <li
+              class="sala-zine-card"
+              [class.sala-zine-card-ativa]="cinemaSelecionadoId() === grupo.id"
+            >
+              <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                <div class="d-flex align-items-baseline gap-2 min-w-0">
+                  <span class="sala-indice">{{ idx + 1 < 10 ? '0' + (idx + 1) : idx + 1 }}</span>
+                  <h3 class="sala-nome mb-0">{{ grupo.cinema }}</h3>
+                </div>
+                <span class="sala-dist-selo">{{ grupo.distanciaTexto }}</span>
+              </div>
+
+              <p class="sala-endereco mb-2">
+                {{ grupo.endereco }}, {{ grupo.cidade }}/{{ grupo.estado }}
+              </p>
+
+              <ul class="sala-horarios-lista mb-3">
+                @for (sessao of grupo.sessoes; track sessao.id) {
+                  <li class="sala-horario-linha">
+                    <div class="sala-horario-info">
+                      <span class="sala-hora">{{ sessao.horario }}</span>
+                      <span class="sala-formato">{{ sessao.formato }}</span>
+                      @if (escopoFilme() === 'todos') {
+                        <a [routerLink]="['/filmes', sessao.filmeId]" class="sala-filme-link">
+                          {{ sessao.tituloFilme }}
+                        </a>
+                      }
+                      @if (sessao.ingressoGratuito) {
+                        <span class="sala-gratis-tag">Entrada gratuita</span>
+                      }
+                    </div>
+
+                    <a
+                      [href]="sessao.linkIngresso"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-sala-ingresso"
+                    >
+                      {{ sessao.ingressoGratuito ? 'Retirar ingresso' : 'Comprar ingresso' }}
+                    </a>
+                  </li>
+                }
+              </ul>
+
+              <div class="sala-acoes-rodape">
+                <a
+                  [href]="grupo.siteCinema"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-sala-secundario"
+                >
+                  Site do cinema
+                </a>
+                <a
+                  [href]="grupo.rotaUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-sala-secundario"
+                >
+                  Traçar rota
+                </a>
+                <button
+                  type="button"
+                  class="btn-sala-mapa"
+                  [class.btn-sala-mapa-ativo]="cinemaSelecionadoId() === grupo.id"
+                  (click)="aoSelecionarCinema(grupo.id)"
+                >
+                  {{ cinemaSelecionadoId() === grupo.id ? 'No mapa ✓' : 'Ver no mapa' }}
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+
+        @if (escopoFilme() === 'ativo' && salasOutrasExibicoes().length > 0) {
+          <aside class="verificacao-bloco-wrap mt-4" aria-label="Outras salas abertas neste raio">
+            <div class="verificacao-bloco-sombra" aria-hidden="true"></div>
+            <div class="verificacao-bloco-papel papel-pautado papel-pautado-adaptavel">
+              <span class="verificacao-eyebrow">VERIFICAÇÃO REGIONAL, OUTRAS SALAS ABERTAS NESTE RAIO</span>
+              <h3 class="verificacao-titulo mt-1 mb-2">
+                Exibindo outros títulos dentro do raio escolhido
+              </h3>
+              <ul class="verificacao-lista mb-3">
+                @for (sala of salasOutrasExibicoes(); track sala.id) {
+                  <li class="verificacao-item">
+                    <div class="d-flex justify-content-between align-items-baseline gap-2">
+                      <strong>{{ sala.cinema }}</strong>
+                      <span class="verificacao-dist">{{ sala.distanciaTexto }}</span>
+                    </div>
+                    <div class="verificacao-filmes mt-1">
+                      Em cartaz:
+                      @for (s of sala.sessoes; track s.id; let ultimo = $last) {
+                        <button
+                          type="button"
+                          class="btn-trocar-filme-inline"
+                          (click)="trocarFilme.emit(s.filmeId)"
+                        >
+                          {{ s.tituloFilme }} ({{ s.horario }})
+                        </button>
+                        @if (!ultimo) {
+                          <span>, </span>
+                        }
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+              <button
+                type="button"
+                class="btn-ver-todos-bloco"
+                (click)="verTodosNaRegiao.emit()"
+              >
+                Abrir todos os filmes no mapa
+              </button>
+            </div>
+          </aside>
+        }
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="resultados-mapa-sticky">
+          <app-mapa-cinemas
+            [grupos]="gruposConfirmados()"
+            [cinemaSelecionadoId]="cinemaSelecionadoId()"
+            [origem]="origem()"
+            [raioKm]="raioKm()"
+            [temaEscuro]="temaEscuro()"
+            [rotuloBusca]="resumoRegiao()"
+            [escopoFilme]="escopoFilme()"
+            (selecionarCinema)="aoSelecionarCinema($event)"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="linha-roxa-decorativa mt-5"></div>
+  </div>
+</section>

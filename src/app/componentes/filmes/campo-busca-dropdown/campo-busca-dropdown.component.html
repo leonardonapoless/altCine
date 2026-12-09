@@ -1,0 +1,42 @@
+<div class="combo-busca-wrap">
+  <input
+    [id]="idCampo"
+    type="text"
+    class="campo-pill-preto campo-combo-input"
+    autocomplete="off"
+    [placeholder]="placeholder"
+    [ngModel]="valor"
+    (ngModelChange)="aoDigitar($event)"
+    (focus)="abrir()"
+    (click)="abrir()"
+    (blur)="fechar()"
+  />
+  <button
+    type="button"
+    class="btn-combo-seta"
+    aria-label="Abrir opções"
+    [attr.aria-expanded]="aberto"
+    (mousedown)="alternar($event)"
+  >
+    ▾
+  </button>
+
+  @if (aberto) {
+    <ul class="lista-combo-opcoes" role="listbox">
+      @for (opcao of opcoesFiltradas(); track opcao) {
+        <li role="option" [attr.aria-selected]="opcao === valor">
+          <button
+            type="button"
+            class="item-combo-opcao"
+            [class.item-combo-ativo]="opcao === valor"
+            (mousedown)="selecionar(opcao, $event)"
+          >
+            {{ opcao }}
+          </button>
+        </li>
+      } @empty {
+        <li class="item-combo-vazio">Nenhuma opção encontrada</li>
+      }
+    </ul>
+  }
+</div>
