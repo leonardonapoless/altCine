@@ -1,0 +1,44 @@
+:host {
+  display: inline-block;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.logo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  --logo-cine-texto: #191717;
+  --logo-cine-linha: #110923;
+}
+
+:host-context(body.tema-escuro) .logo-svg[data-tema='auto'],
+.logo-svg[data-tema='escuro'] {
+  --logo-cine-texto: #ffffff;
+  --logo-cine-linha: #ffffff;
+}
+
+.logo-svg[data-tema='claro'] {
+  --logo-cine-texto: #191717;
+  --logo-cine-linha: #110923;
+}
+
+.logo-svg path {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+
+.logo-svg .mascara-overflow {
+  pointer-events: none;
+}
+
+.logo-svg .logo-texto-cine {
+  fill: var(--logo-cine-texto);
+  transition: fill 180ms ease;
+}
+
+.logo-svg .logo-linha-cine {
+  stroke: var(--logo-cine-linha);
+  transition: stroke 180ms ease;
+}

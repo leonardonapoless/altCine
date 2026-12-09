@@ -5,10 +5,11 @@ import { Sugestao } from '../../Sugestao';
 import { SugestaoService } from '../../servicos/sugestao.service';
 import { UsuarioService } from '../../servicos/usuario.service';
 import { TextoNaoVazioDirective } from '../../validadores/validacao.directives';
+import { LogoAltcineComponent } from '../header/logo-altcine/logo-altcine.component';
 
 @Component({
   selector: 'app-footer',
-  imports: [FormsModule, RouterLink, TextoNaoVazioDirective],
+  imports: [FormsModule, RouterLink, TextoNaoVazioDirective, LogoAltcineComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css'
 })

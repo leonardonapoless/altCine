@@ -22,6 +22,7 @@
 
 .footer-logo-link {
   display: inline-block;
+  pointer-events: none;
 }
 
 .footer-logo {

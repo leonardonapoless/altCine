@@ -23,18 +23,17 @@
         </div>
 
         <div class="col-7 col-lg-4 order-1 order-lg-2 text-lg-center">
-          <a routerLink="/" class="logo-link d-inline-block" title="altCine - Pagina Inicial">
-            <img
-              src="img/assets/logo-main.svg"
-              alt="Logo altCine"
+          <a routerLink="/" class="logo-link d-inline-block" title="altCine - Pagina Inicial" aria-label="Logo altCine - Página Inicial">
+            <app-logo-altcine
               class="logo-altcine"
               [class.icone-pb]="modo === 'detalhe'">
+            </app-logo-altcine>
           </a>
         </div>
       } @else if (modo === 'planos') {
         <div class="col-6 col-lg-3 order-1">
-          <a routerLink="/" class="logo-link d-inline-block" title="altCine - Pagina Inicial">
-            <img src="img/assets/logo-main.svg" alt="Logo altCine" class="logo-altcine logo-planos">
+          <a routerLink="/" class="logo-link d-inline-block" title="altCine - Pagina Inicial" aria-label="Logo altCine - Página Inicial">
+            <app-logo-altcine tema="escuro" class="logo-altcine logo-planos"></app-logo-altcine>
           </a>
         </div>
 
@@ -46,8 +45,8 @@
         </div>
       } @else if (modo === 'busca') {
         <div class="col-7 col-lg-6">
-          <a routerLink="/" class="logo-link d-inline-block" title="altCine - Pagina Inicial">
-            <img src="img/assets/logo-main.svg" alt="Logo altCine" class="logo-altcine logo-busca icone-pb">
+          <a routerLink="/" class="logo-link d-inline-block" title="altCine - Pagina Inicial" aria-label="Logo altCine - Página Inicial">
+            <app-logo-altcine class="logo-altcine logo-busca icone-pb"></app-logo-altcine>
           </a>
         </div>
       } @else {
