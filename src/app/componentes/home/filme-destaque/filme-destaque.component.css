@@ -186,10 +186,15 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 44%;
-  max-width: 152px;
+  width: 30%;
+  max-width: 96px;
   height: auto;
   pointer-events: none;
+  transition: transform 140ms ease;
+}
+
+.mini-player-btn:hover .play-overlay {
+  transform: translate(-50%, -50%) scale(1.06);
 }
 
 .mini-player-barra {
