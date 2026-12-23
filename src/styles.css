@@ -1262,7 +1262,7 @@ body.tema-escuro .msg-validacao-ok {
 }
 
 .auth-input-senha {
-  padding-right: 78px !important;
+  padding-right: 52px !important;
 }
 
 .auth-btn-ver {
@@ -1271,12 +1271,12 @@ body.tema-escuro .msg-validacao-ok {
   border: 0;
   background: transparent;
   color: #f7f6e6;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   opacity: 0.85;
-  padding: 4px 6px;
+  padding: 6px;
 }
 
 .auth-btn-ver:hover {
@@ -1607,8 +1607,8 @@ body.tema-escuro .perfil-input { background-color: #111018; border-color: #4b456
 body.tema-escuro .perfil-input:focus { border-color: var(--cor-roxo); }
 
 .perfil-senha-wrap { position: relative; }
-.perfil-input-senha { padding-right: 88px; }
-.perfil-btn-ver { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); border: 1.5px solid var(--cor-roxo); border-radius: 8px; background-color: #241938; color: #ffffff; font-family: var(--fonte-kumbh); font-weight: 800; font-size: 0.7rem; letter-spacing: 0.04em; padding: 6px 10px; cursor: pointer; transition: background-color 0.15s ease; }
+.perfil-input-senha { padding-right: 56px; }
+.perfil-btn-ver { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--cor-roxo); border-radius: 8px; background-color: #241938; color: #ffffff; padding: 6px 8px; cursor: pointer; transition: background-color 0.15s ease; }
 .perfil-btn-ver:hover { background-color: var(--cor-roxo-barra); }
 
 .perfil-alerta-inline-erro, .perfil-alerta-inline-ok { border: 2px solid #000000; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 0.9rem; }
