@@ -62,7 +62,7 @@
                 class="perfil-avatar-trigger"
                 (click)="editandoAvatar ? fecharEditorAvatar() : abrirEditorAvatar()"
               >
-                {{ editandoAvatar ? 'Fechar foto' : (temAvatarCustomizado() ? 'Mudar foto' : 'Adicionar foto') }}
+                {{ editandoAvatar ? 'Fechar foto' : (hasCustomAvatar() ? 'Mudar foto' : 'Adicionar foto') }}
               </button>
             </div>
 
@@ -89,7 +89,7 @@
 
               <div class="d-flex flex-wrap align-items-center gap-3">
                 <a routerLink="/filmes" class="detalhe-salto-link">Catálogo</a>
-                @if (ehAdmin) {
+                @if (isAdmin) {
                   <a routerLink="/gerenciar" class="detalhe-salto-link">Gerenciar Acervo</a>
                 }
                 <button type="button" class="perfil-btn-sair" (click)="sair()">
@@ -218,13 +218,13 @@
                     id="btnSalvarAvatar"
                     type="button"
                     class="crud-btn-primario"
-                    [disabled]="!avatarAlterado() || avatarPreviewErro || salvandoAvatar"
+                    [disabled]="!hasAvatarChanged() || avatarPreviewErro || salvandoAvatar"
                     (click)="salvarAvatar()"
                   >
                     {{ salvandoAvatar ? 'Salvando...' : 'Salvar foto' }}
                   </button>
 
-                  @if (temAvatarCustomizado() || (avatarPreview && avatarPreview !== avatarPadrao)) {
+                  @if (hasCustomAvatar() || (avatarPreview && avatarPreview !== avatarPadrao)) {
                     <button
                       id="btnRemoverAvatar"
                       type="button"
@@ -318,7 +318,7 @@
                     type="email"
                     name="email"
                     required
-                    appEmailRobusto
+                    appValidEmail
                     [(ngModel)]="email"
                     #emailCtrl="ngModel"
                     class="campo-pill-preto perfil-input"
@@ -437,23 +437,23 @@
                         </button>
                       </div>
                       <ul id="reqPerfilNovaSenha" class="senha-requisitos" aria-live="polite">
-                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.min8">
-                          {{ requisitosNovaSenha.min8 ? '✓' : '•' }} 8+ chars
+                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.hasMinLength">
+                          {{ requisitosNovaSenha.hasMinLength ? '✓' : '•' }} 8+ chars
                         </li>
-                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.maiuscula">
-                          {{ requisitosNovaSenha.maiuscula ? '✓' : '•' }} Maiúscula
+                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.hasUppercase">
+                          {{ requisitosNovaSenha.hasUppercase ? '✓' : '•' }} Maiúscula
                         </li>
-                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.minuscula">
-                          {{ requisitosNovaSenha.minuscula ? '✓' : '•' }} Minúscula
+                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.hasLowercase">
+                          {{ requisitosNovaSenha.hasLowercase ? '✓' : '•' }} Minúscula
                         </li>
-                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.numero">
-                          {{ requisitosNovaSenha.numero ? '✓' : '•' }} Número
+                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.hasNumber">
+                          {{ requisitosNovaSenha.hasNumber ? '✓' : '•' }} Número
                         </li>
-                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.simbolo">
-                          {{ requisitosNovaSenha.simbolo ? '✓' : '•' }} Símbolo
+                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.hasSymbol">
+                          {{ requisitosNovaSenha.hasSymbol ? '✓' : '•' }} Símbolo
                         </li>
-                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.semEspacos">
-                          {{ requisitosNovaSenha.semEspacos ? '✓' : '•' }} Sem espaços
+                        <li class="senha-req-item" [class.senha-req-ok]="requisitosNovaSenha.hasNoSpaces">
+                          {{ requisitosNovaSenha.hasNoSpaces ? '✓' : '•' }} Sem espaços
                         </li>
                       </ul>
                       @if (novaSenhaCtrl.invalid && (novaSenhaCtrl.dirty || novaSenhaCtrl.touched || senhaForm.submitted)) {

@@ -17,7 +17,7 @@ interface EnvelopeStorage {
   dados: BancoEstatico;
 }
 
-export function deveUsarFallbackEstatico(): boolean {
+export function shouldUseStaticFallback(): boolean {
   if (!isDevMode()) {
     return true;
   }
@@ -36,7 +36,7 @@ export function deveUsarFallbackEstatico(): boolean {
 
 export const USAR_API_ESTATICA = new InjectionToken<boolean>('USAR_API_ESTATICA', {
   providedIn: 'root',
-  factory: deveUsarFallbackEstatico
+  factory: shouldUseStaticFallback
 });
 
 export const CARREGAR_SEED_DB = new InjectionToken<() => Promise<string>>('CARREGAR_SEED_DB', {

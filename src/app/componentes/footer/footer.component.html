@@ -36,8 +36,8 @@
           <form
             #sugestaoForm="ngForm"
             class="caixa-sugestao-pill"
-            [class.caixa-sugestao-invalida]="mostrarErroValidacao(sugestaoCtrl.invalid, sugestaoCtrl.dirty)"
-            [class.caixa-sugestao-valida]="textoPronto && !sugestaoEnviada"
+            [class.caixa-sugestao-invalida]="shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.dirty)"
+            [class.caixa-sugestao-valida]="isReadyToSend && !sugestaoEnviada"
             [class.caixa-sugestao-enviada]="sugestaoEnviada"
             (ngSubmit)="enviarSugestao(sugestaoForm)"
             novalidate>
@@ -54,8 +54,8 @@
               [(ngModel)]="sugestaoTexto"
               (input)="aoDigitar()"
               (keydown)="aoTeclar($event, sugestaoForm)"
-              [attr.aria-invalid]="mostrarErroValidacao(sugestaoCtrl.invalid, sugestaoCtrl.dirty)"
-              [attr.aria-describedby]="mostrarErroValidacao(sugestaoCtrl.invalid, sugestaoCtrl.dirty) ? 'erroSugestaoFooter' : 'dicaSugestaoFooter'"
+              [attr.aria-invalid]="shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.dirty)"
+              [attr.aria-describedby]="shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.dirty) ? 'erroSugestaoFooter' : 'dicaSugestaoFooter'"
               placeholder="Ex: Adicionar sessões no Cine Belas Artes ou indicar um filme..."
               aria-label="Campo para enviar opinião ou sugestão">
             </textarea>
@@ -67,16 +67,15 @@
                   [class.sugestao-contador-alerta]="sugestaoTexto.length > 450">
                   {{ sugestaoTexto.length }}/{{ limiteCaracteres }}
                 </span>
-                <span class="sugestao-atalho" aria-hidden="true">Ctrl + Enter</span>
               </div>
 
               <button
                 type="submit"
                 class="btn-enviar-sugestao"
                 [class.btn-sugestao-enviada]="sugestaoEnviada"
-                [disabled]="!textoPronto || enviando"
+                [disabled]="!isReadyToSend || enviando"
                 [attr.aria-label]="sugestaoEnviada ? 'Sugestão enviada' : (enviando ? 'Enviando sugestão' : 'Enviar sugestão')"
-                [title]="sugestaoEnviada ? 'Sugestão enviada' : (enviando ? 'Enviando sugestão...' : 'Enviar sugestão (Ctrl + Enter)')">
+                [title]="sugestaoEnviada ? 'Sugestão enviada' : (enviando ? 'Enviando sugestão...' : 'Enviar sugestão')">
                 <img
                   [src]="sugestaoEnviada ? 'img/assets/sent.svg' : 'img/icone-enviar.svg'"
                   [alt]="sugestaoEnviada ? 'Enviada' : 'Enviar'"
@@ -87,7 +86,7 @@
             </div>
           </form>
 
-          @if (mostrarErroValidacao(sugestaoCtrl.invalid, sugestaoCtrl.dirty)) {
+          @if (shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.dirty)) {
             <p id="erroSugestaoFooter" class="msg-validacao-erro mt-2 mb-0" role="alert">
               @if (sugestaoCtrl.errors?.['required'] || sugestaoCtrl.errors?.['textoVazio']) {
                 Escreva pelo menos 3 caracteres válidos antes de enviar.

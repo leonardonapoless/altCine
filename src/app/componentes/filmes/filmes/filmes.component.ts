@@ -19,8 +19,8 @@ import { FILMES_FALLBACK } from './filmes-fallback.data';
 import { CepOuEnderecoDirective } from '../../../validadores/validacao.directives';
 import {
   expandirAliasBusca,
-  normalizarBusca,
-  validarCepOuEndereco
+  isValidPostalOrAddress,
+  normalizarBusca
 } from '../../../validadores/validacao.util';
 
 export type { CinemaPinGrupo, CircuitoCidadeView, SessaoEncontradaView } from '../filmes.types';
@@ -235,7 +235,7 @@ export class FilmesComponent implements OnInit {
     return this.temaService.temaEscuro;
   }
 
-  isModoCategoria(): boolean {
+  isCategoryMode(): boolean {
     return ['NACIONAL', 'INTERNACIONAL', 'THROWBACKS'].includes(this.categoriaAtiva);
   }
 
@@ -463,7 +463,7 @@ export class FilmesComponent implements OnInit {
     if (this.buscandoCep) {
       return;
     }
-    if (form?.invalid || !validarCepOuEndereco(this.termoCepEndereco)) {
+    if (form?.invalid || !isValidPostalOrAddress(this.termoCepEndereco)) {
       form?.control.markAllAsTouched();
       this.erroCep = 'Informe um CEP válido (ex: 30130-010) ou endereço com ao menos 3 caracteres.';
       this.cdr.detectChanges();
@@ -685,14 +685,14 @@ export class FilmesComponent implements OnInit {
     }
 
     const ufPrefixo = this.estado.trim().slice(0, 2).toUpperCase();
-    const temUfValida = Boolean(this.cidadesPorEstado[ufPrefixo]);
+    const hasValidState = Boolean(this.cidadesPorEstado[ufPrefixo]);
 
     const origem: OrigemLocalizacao = this.coordenadaGps
       ? { tipo: 'gps', lat: this.coordenadaGps.lat, lng: this.coordenadaGps.lng, rotulo: 'GPS' }
       : this.origemCep
         ? this.origemCep
         : cidadeTexto
-          ? { tipo: 'cidade', uf: temUfValida ? ufPrefixo : '', cidade: this.cidade }
+          ? { tipo: 'cidade', uf: hasValidState ? ufPrefixo : '', cidade: this.cidade }
           : null;
 
     this.origemAtiva = origem;
@@ -710,10 +710,10 @@ export class FilmesComponent implements OnInit {
         continue;
       }
 
-      if (temUfValida && s.estado.toUpperCase() !== ufPrefixo) {
+      if (hasValidState && s.estado.toUpperCase() !== ufPrefixo) {
         continue;
       }
-      if (!temUfValida && estadoTexto) {
+      if (!hasValidState && estadoTexto) {
         const ufSessao = this.normalizar(s.estado);
         const matchMinas = estadoTexto.includes('minas gerais') && ufSessao === 'mg';
         if (ufSessao !== estadoTexto && !matchMinas) {

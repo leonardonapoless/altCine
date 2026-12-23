@@ -45,7 +45,7 @@ describe('authGuard', () => {
 
     const usuarioService = TestBed.inject(UsuarioService);
     const router = TestBed.inject(Router);
-    expect(usuarioService.estaLogado()).toBe(false);
+    expect(usuarioService.isAuthenticated()).toBe(false);
 
     const route = {} as ActivatedRouteSnapshot;
     const state = { url: '/perfil' } as RouterStateSnapshot;

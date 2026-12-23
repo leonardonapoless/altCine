@@ -26,17 +26,6 @@ export class TemaService {
     this.aplicarTema();
   }
 
-  private lerTemaSalvo(): string | null {
-    try {
-      if (typeof localStorage === 'undefined') {
-        return null;
-      }
-      return localStorage.getItem(this.chaveTema);
-    } catch {
-      return null;
-    }
-  }
-
   private salvarTema(escuro: boolean): void {
     try {
       if (typeof localStorage === 'undefined') {

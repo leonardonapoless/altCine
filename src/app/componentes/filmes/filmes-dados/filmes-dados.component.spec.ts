@@ -96,7 +96,7 @@ describe('FilmesDadosComponent', () => {
     localStorage.clear();
   });
 
-  it('deve normalizar id numerico, carregar filme e reviews e exibir CTA de login para visitante', async () => {
+  it('deve normalizar id numerico, exibir poster do trailer e CTA de login para visitante sem buscar reviews', async () => {
     const fixture = TestBed.createComponent(FilmesDadosComponent);
     fixture.detectChanges();
 
@@ -104,22 +104,27 @@ describe('FilmesDadosComponent', () => {
     expect(reqFilme.request.method).toBe('GET');
     reqFilme.flush(filmeMock);
 
-    const reqReviews = httpMock.expectOne(
+    httpMock.expectNone(
       (r) => r.url === 'http://localhost:3000/reviews' && r.params.get('filmeId') === 'f2'
     );
-    expect(reqReviews.request.method).toBe('GET');
-    reqReviews.flush(reviewsMock);
 
     await fixture.whenStable();
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('h1')?.textContent).toContain('O Farol');
+
+    const posterBtn = el.querySelector('.yt-poster-btn') as HTMLButtonElement;
+    expect(posterBtn).not.toBeNull();
+    expect(el.querySelector('.trailer-iframe')).toBeNull();
+
+    posterBtn.click();
+    fixture.detectChanges();
     expect(el.querySelector('.trailer-iframe')).not.toBeNull();
-    expect(el.textContent).toContain('REVIEWS DA COMUNIDADE (2)');
-    expect(el.textContent).toContain('Fotografia hipnotizante em 1.19:1.');
+
     expect(el.textContent).toContain('Entre na sua conta para publicar um review');
     expect(el.textContent).toContain('Entrar para avaliar');
+    expect(el.textContent).toContain('Entre para ler e publicar reviews.');
     expect(el.querySelector('form')).toBeNull();
   });
 
@@ -133,10 +138,7 @@ describe('FilmesDadosComponent', () => {
     const reqFilme = httpMock.expectOne('http://localhost:3000/filmes/inexistente');
     reqFilme.flush('Not Found', { status: 404, statusText: 'Not Found' });
 
-    const reqReviews = httpMock.expectOne(
-      (r) => r.url === 'http://localhost:3000/reviews' && r.params.get('filmeId') === 'inexistente'
-    );
-    reqReviews.flush([]);
+    httpMock.expectNone((r) => r.url === 'http://localhost:3000/reviews');
 
     await fixture.whenStable();
     fixture.detectChanges();

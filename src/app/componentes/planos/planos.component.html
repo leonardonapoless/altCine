@@ -7,10 +7,10 @@
           <article
             class="plano-card d-flex flex-column"
             [class]="plano.classeCard + ' ' + plano.classeAltura"
-            [class.plano-selecionado]="isPlanoAtivo(plano)"
+            [class.plano-selecionado]="isActivePlan(plano)"
             role="button"
             tabindex="0"
-            [attr.aria-pressed]="isPlanoAtivo(plano)"
+            [attr.aria-pressed]="isActivePlan(plano)"
             (click)="selecionarPlano(plano)"
             (keydown.enter)="selecionarPlano(plano)"
             (keydown.space)="$event.preventDefault(); selecionarPlano(plano)"
@@ -68,7 +68,7 @@
             </ul>
 
             <div class="plano-rodape-cta mt-auto pt-3 px-4">
-              <span class="plano-cta" [class.plano-cta-ativo]="isPlanoAtivo(plano)">
+              <span class="plano-cta" [class.plano-cta-ativo]="isActivePlan(plano)">
                 {{ rotuloBotaoPlano(plano) }}
               </span>
             </div>

@@ -274,7 +274,7 @@ describe('PerfilComponent', () => {
 
     expect(comp.mediaNotas()).toBe('5.0');
     comp.minhasReviews = [];
-    expect(comp.mediaNotas()).toBe('—');
+    expect(comp.mediaNotas()).toBe('-');
 
     expect(el.querySelector('#perfilSenha')).toBeNull();
     expect(el.querySelector('#perfilPlano')).toBeNull();

@@ -113,3 +113,43 @@
   white-space: nowrap;
   flex-shrink: 0;
 }
+
+.yt-poster-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background-color: #000000;
+  cursor: pointer;
+}
+
+.yt-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.yt-poster-btn:hover .yt-poster-img {
+  transform: scale(1.02);
+  opacity: 0.88;
+}
+
+.yt-poster-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 82px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.55));
+  transition: transform 0.2s ease;
+}
+
+.yt-poster-btn:hover .yt-poster-play {
+  transform: translate(-50%, -50%) scale(1.08);
+}

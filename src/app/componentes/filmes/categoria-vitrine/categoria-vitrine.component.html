@@ -60,21 +60,8 @@
           </div>
 
           <div class="min-w-0">
-            <span class="subtitulo-dossie fonte-kumbh">{{ infoAtual().subtitulo }}</span>
             <h1 class="titulo-pagina-cat mb-2">{{ infoAtual().titulo }}</h1>
             <p class="desc-pagina-cat mb-0">{{ infoAtual().descricao }}</p>
-          </div>
-        </div>
-
-        <div class="cat-stats-faixa" aria-label="Resumo da curadoria">
-          <div class="cat-stat-item">
-            <span class="cat-stat-num">{{ totalFilmesCategoria() }}</span>
-            <span class="cat-stat-label">{{ totalFilmesCategoria() === 1 ? 'TÍTULO' : 'TÍTULOS' }}</span>
-          </div>
-          <div class="cat-stat-divisor" aria-hidden="true"></div>
-          <div class="cat-stat-item">
-            <span class="cat-stat-num cat-stat-amarelo">{{ totalSessoesCategoria() }}</span>
-            <span class="cat-stat-label">{{ totalSessoesCategoria() === 1 ? 'SESSÃO' : 'SESSÕES' }}</span>
           </div>
         </div>
       </div>
@@ -114,8 +101,6 @@
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
                 </button>
-              } @else {
-                <kbd class="cat-kbd-dica" aria-hidden="true" title="Pressione / para buscar">/</kbd>
               }
             </div>
           </div>
@@ -148,14 +133,13 @@
                   [attr.aria-pressed]="filtroRapido() === chip.id"
                   (click)="selecionarFiltroRapido(chip.id)">
                   <span>{{ chip.rotulo }}</span>
-                  <span class="cat-chip-qtd">{{ chip.quantidade }}</span>
                 </button>
               }
             </div>
           }
 
           <div class="cat-status-linha" role="status" aria-live="polite">
-            @if (temFiltroAtivo()) {
+            @if (hasActiveFilter()) {
               <span class="cat-status-texto">
                 Mostrando <strong>{{ filmesExibidos().length }}</strong> de {{ totalFilmesCategoria() }}
                 {{ totalFilmesCategoria() === 1 ? 'filme' : 'filmes' }}

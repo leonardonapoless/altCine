@@ -36,11 +36,10 @@ export class PlanosComponent implements OnInit {
       bordaTopoTitulo: false,
       semMarcadores: true,
       beneficios: [
-        { texto: 'Notícias e resenhas da semana', incluido: true },
+        { texto: 'Resenhas e lançamentos da semana', incluido: true },
         { texto: 'Busca de cinemas e horários', incluido: true },
-        { texto: 'Lista de sugestões do catálogo', incluido: true },
-        { texto: 'Envio de sugestões no rodapé', incluido: true },
-        { texto: 'Acesso com anúncios padrão', incluido: true }
+        { texto: 'Acesso ao catálogo por categoria', incluido: true },
+        { texto: 'Navegação com anúncios', incluido: true }
       ]
     },
     {
@@ -76,7 +75,7 @@ export class PlanosComponent implements OnInit {
       semMarcadores: false,
       beneficios: [
         { texto: 'Benefícios completos sem anúncios', incluido: true },
-        { texto: 'Acesso a dossiês e análises raras', incluido: true },
+        { texto: 'Acesso a listas e análises especiais', incluido: true },
         { texto: 'Voto nas curadorias do mês', incluido: true },
         { texto: 'Pré-estreias e clube de debates', incluido: true }
       ]
@@ -102,7 +101,7 @@ export class PlanosComponent implements OnInit {
     });
   }
 
-  isPlanoAtivo(plano: Plano): boolean {
+  isActivePlan(plano: Plano): boolean {
     return (
       this.planoSelecionado === plano.nome ||
       (!this.planoSelecionado && this.usuarioLogado?.planoId === plano.id)

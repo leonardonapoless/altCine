@@ -72,11 +72,11 @@ export class UsuarioService {
 
   readonly adminUsuario = 'admin';
 
-  estaLogado(): boolean {
+  isAuthenticated(): boolean {
     return this.getUsuarioLogado() !== null;
   }
 
-  ehAdmin(usuario: Usuario | null = this.getUsuarioLogado()): boolean {
+  isAdmin(usuario: Usuario | null = this.getUsuarioLogado()): boolean {
     return Boolean(usuario?.nomeUsuario?.trim().toLowerCase() === this.adminUsuario);
   }
 

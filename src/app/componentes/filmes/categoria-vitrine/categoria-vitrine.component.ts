@@ -16,7 +16,6 @@ import { correspondeBusca, normalizarBusca } from '../../../validadores/validaca
 
 interface InfoPaginaCategoria {
   titulo: string;
-  subtitulo: string;
   descricao: string;
   icone: string;
   iconeInvertido: boolean;
@@ -28,7 +27,6 @@ export type OrdenacaoCategoria = 'curadoria' | 'recentes' | 'classicos' | 'az';
 export interface FiltroRapidoCategoria {
   id: string;
   rotulo: string;
-  quantidade: number;
   predicado: (filme: Filme) => boolean;
 }
 
@@ -38,10 +36,7 @@ export interface FiltroRapidoCategoria {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, RouterLink, FilmeDestaqueComponent],
   templateUrl: './categoria-vitrine.component.html',
-  styleUrl: './categoria-vitrine.component.css',
-  host: {
-    '(document:keydown)': 'aoPressionarTeclaGlobal($event)'
-  }
+  styleUrl: './categoria-vitrine.component.css'
 })
 export class CategoriaVitrineComponent {
   readonly categoria = input<string>('NACIONAL');
@@ -73,30 +68,24 @@ export class CategoriaVitrineComponent {
   private readonly paginas: Record<string, InfoPaginaCategoria> = {
     NACIONAL: {
       titulo: 'CINEMA NACIONAL',
-      subtitulo: 'MOSTRA BRASIL INDEPENDENTE',
-      descricao:
-        'Produções brasileiras autorais de Contagem, Recife, Ceará e São Paulo premiadas no circuito independente.',
+      descricao: 'Filmes brasileiros independentes fora do circuito comercial.',
       icone: 'img/assets/flag-brazil.svg',
       iconeInvertido: false,
-      placeholderBusca: 'Buscar por título, diretor (ex: Kleber, Gabriel), ano ou cidade...'
+      placeholderBusca: 'Buscar título, diretor ou ano...'
     },
     INTERNACIONAL: {
       titulo: 'CINEMA INTERNACIONAL',
-      subtitulo: 'CIRCUITO MUNDIAL INDEPENDENTE',
-      descricao:
-        'Obras autorais de Sundance, Cannes, Berlim e Veneza que desafiam a narrativa dos grandes estúdios.',
+      descricao: 'Produções independentes exibidas em festivais pelo mundo.',
       icone: 'img/assets/world.svg',
       iconeInvertido: false,
-      placeholderBusca: 'Buscar por título, diretor, país (ex: França, Japão) ou ano...'
+      placeholderBusca: 'Buscar título, diretor ou país...'
     },
     THROWBACKS: {
       titulo: 'THROWBACKS CULT',
-      subtitulo: 'CLÁSSICOS & RESTAURAÇÕES 35MM',
-      descricao:
-        'Marcos definitivos do cinema de arte mundial dos anos 80, 90 e 2000 de volta às salas em sessões especiais.',
+      descricao: 'Clássicos e cult dos anos 80, 90 e 2000 de volta às salas.',
       icone: 'img/assets/throwback.svg',
       iconeInvertido: true,
-      placeholderBusca: 'Buscar clássico por título, diretor (ex: Lynch, Wong Kar-wai) ou ano...'
+      placeholderBusca: 'Buscar clássico, diretor ou ano...'
     }
   };
 
@@ -104,7 +93,7 @@ export class CategoriaVitrineComponent {
     { valor: 'curadoria', rotulo: 'Curadoria' },
     { valor: 'recentes', rotulo: 'Mais recentes' },
     { valor: 'classicos', rotulo: 'Mais antigos' },
-    { valor: 'az', rotulo: 'A–Z' }
+    { valor: 'az', rotulo: 'A-Z' }
   ];
 
   readonly infoAtual = computed<InfoPaginaCategoria>(
@@ -137,15 +126,6 @@ export class CategoriaVitrineComponent {
     return mapa;
   });
 
-  readonly totalSessoesCategoria = computed(() => {
-    const ids = new Set(
-      (this.filmes() || [])
-        .filter((f) => f.id !== undefined && f.id !== null)
-        .map((f) => String(f.id))
-    );
-    return (this.sessoes() || []).filter((s) => ids.has(String(s.filmeId))).length;
-  });
-
   readonly filtrosRapidos = computed<FiltroRapidoCategoria[]>(() => {
     const base = this.filmesBase();
     const total = base.length;
@@ -153,7 +133,6 @@ export class CategoriaVitrineComponent {
       {
         id: 'todos',
         rotulo: 'Todos',
-        quantidade: total,
         predicado: () => true
       }
     ];
@@ -170,7 +149,6 @@ export class CategoriaVitrineComponent {
       candidatos.push({
         id: 'em-cartaz',
         rotulo: 'Em cartaz',
-        quantidade: comSessao,
         predicado: (f) => sessoesMap.has(String(f.id))
       });
     }
@@ -180,7 +158,6 @@ export class CategoriaVitrineComponent {
       candidatos.push({
         id: 'recentes-2022',
         rotulo: '2022+',
-        quantidade: recentes2022,
         predicado: (f) => Number(f.dataAno) >= 2022
       });
     }
@@ -192,8 +169,7 @@ export class CategoriaVitrineComponent {
     if (anos8090 > 0 && anos8090 < total) {
       candidatos.push({
         id: 'anos-80-90',
-        rotulo: 'Anos 80–90',
-        quantidade: anos8090,
+        rotulo: 'Anos 80-90',
         predicado: (f) => {
           const ano = Number(f.dataAno);
           return ano >= 1980 && ano <= 1999;
@@ -206,7 +182,6 @@ export class CategoriaVitrineComponent {
       candidatos.push({
         id: 'anos-2000',
         rotulo: anos8090 > 0 ? 'Anos 2000+' : 'Até 2021',
-        quantidade: anos2000,
         predicado: (f) => Number(f.dataAno) >= 2000 && Number(f.dataAno) <= 2021
       });
     }
@@ -226,23 +201,12 @@ export class CategoriaVitrineComponent {
       .filter(([, qtd]) => qtd >= 2 && qtd < total)
       .sort((a, b) => b[1] - a[1]);
 
-    for (const [pais, qtd] of paisesOrdenados) {
+    for (const [pais] of paisesOrdenados) {
       const paisNorm = this.normalizar(pais);
       candidatos.push({
         id: `pais-${paisNorm}`,
         rotulo: pais,
-        quantidade: qtd,
         predicado: (f) => this.normalizar(f.pais || '').includes(paisNorm)
-      });
-    }
-
-    const curtos = base.filter((f) => Boolean(f.duracaoMin && f.duracaoMin <= 105)).length;
-    if (curtos > 0 && curtos < total) {
-      candidatos.push({
-        id: 'ate-105',
-        rotulo: 'Até 105 min',
-        quantidade: curtos,
-        predicado: (f) => Boolean(f.duracaoMin && f.duracaoMin <= 105)
       });
     }
 
@@ -283,7 +247,7 @@ export class CategoriaVitrineComponent {
     return filtrados;
   });
 
-  readonly temFiltroAtivo = computed(
+  readonly hasActiveFilter = computed(
     () =>
       this.termoBusca().trim().length > 0 ||
       this.filtroRapido() !== 'todos' ||
@@ -327,28 +291,6 @@ export class CategoriaVitrineComponent {
       } else {
         this.campoBuscaInput()?.nativeElement.blur();
       }
-    }
-  }
-
-  aoPressionarTeclaGlobal(event: KeyboardEvent): void {
-    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) {
-      return;
-    }
-    const alvo = event.target as HTMLElement | null;
-    if (
-      alvo &&
-      (alvo.tagName === 'INPUT' ||
-        alvo.tagName === 'TEXTAREA' ||
-        alvo.tagName === 'SELECT' ||
-        alvo.isContentEditable)
-    ) {
-      return;
-    }
-    const inputEl = this.campoBuscaInput()?.nativeElement;
-    if (inputEl) {
-      event.preventDefault();
-      inputEl.focus();
-      inputEl.select();
     }
   }
 

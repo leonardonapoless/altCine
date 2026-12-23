@@ -1270,12 +1270,12 @@ body.tema-escuro .msg-validacao-ok {
   right: 12px;
   border: 0;
   background: transparent;
-  color: inherit;
+  color: #f7f6e6;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   cursor: pointer;
-  opacity: 0.78;
+  opacity: 0.85;
   padding: 4px 6px;
 }
 

@@ -81,7 +81,7 @@
               name="email"
               #emailCtrl="ngModel"
               required
-              appEmailRobusto
+              appValidEmail
               autocomplete="email"
               [(ngModel)]="email"
               [class.campo-invalido]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted)"
@@ -129,23 +129,23 @@
             </div>
             @if (senha.length > 0 || senhaCtrl.touched || cadastroForm.submitted) {
               <ul id="reqCadSenha" class="senha-requisitos" aria-live="polite">
-                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.min8">
-                  {{ requisitosSenha.min8 ? '✓' : '•' }} 8+ chars
+                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.hasMinLength">
+                  {{ requisitosSenha.hasMinLength ? '✓' : '•' }} 8+ chars
                 </li>
-                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.maiuscula">
-                  {{ requisitosSenha.maiuscula ? '✓' : '•' }} Maiúscula
+                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.hasUppercase">
+                  {{ requisitosSenha.hasUppercase ? '✓' : '•' }} Maiúscula
                 </li>
-                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.minuscula">
-                  {{ requisitosSenha.minuscula ? '✓' : '•' }} Minúscula
+                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.hasLowercase">
+                  {{ requisitosSenha.hasLowercase ? '✓' : '•' }} Minúscula
                 </li>
-                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.numero">
-                  {{ requisitosSenha.numero ? '✓' : '•' }} Número
+                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.hasNumber">
+                  {{ requisitosSenha.hasNumber ? '✓' : '•' }} Número
                 </li>
-                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.simbolo">
-                  {{ requisitosSenha.simbolo ? '✓' : '•' }} Símbolo
+                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.hasSymbol">
+                  {{ requisitosSenha.hasSymbol ? '✓' : '•' }} Símbolo
                 </li>
-                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.semEspacos">
-                  {{ requisitosSenha.semEspacos ? '✓' : '•' }} Sem espaços
+                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.hasNoSpaces">
+                  {{ requisitosSenha.hasNoSpaces ? '✓' : '•' }} Sem espaços
                 </li>
               </ul>
             }
@@ -198,7 +198,7 @@
           <button
             type="submit"
             class="btn-auth-principal"
-            [disabled]="cadastroForm.invalid || !dadosValidos() || enviando"
+            [disabled]="cadastroForm.invalid || !isFormValid() || enviando"
           >
             Criar Conta
           </button>

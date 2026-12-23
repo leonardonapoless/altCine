@@ -1,15 +1,15 @@
 import { Directive, Input, OnChanges, SimpleChanges, forwardRef } from '@angular/core';
 import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator } from '@angular/forms';
 import {
-  validarCepOuEndereco,
-  validarEmailRobusto,
-  validarFonteImagem,
-  validarHorarioSessao,
-  validarNomeCompleto,
-  validarNomeUsuario,
-  validarSenhaForte,
-  validarUfBr,
-  validarYoutubeId
+  isValidEmail,
+  isValidFullName,
+  isValidImageSource,
+  isValidPassword,
+  isValidPostalOrAddress,
+  isValidSessionTime,
+  isValidStateCode,
+  isValidUsername,
+  isValidYoutubeId
 } from './validacao.util';
 
 function provider(classe: unknown) {
@@ -21,17 +21,17 @@ function provider(classe: unknown) {
 }
 
 @Directive({
-  selector: '[appEmailRobusto]',
+  selector: '[appValidEmail]',
   standalone: true,
-  providers: [provider(EmailRobustoDirective)]
+  providers: [provider(EmailValidatorDirective)]
 })
-export class EmailRobustoDirective implements Validator {
+export class EmailValidatorDirective implements Validator {
   validate(control: AbstractControl): ValidationErrors | null {
     const valor = String(control.value ?? '');
     if (!valor.trim()) {
       return null;
     }
-    return validarEmailRobusto(valor) ? null : { emailRobusto: true };
+    return isValidEmail(valor) ? null : { invalidEmail: true };
   }
 }
 
@@ -46,7 +46,7 @@ export class NomeCompletoDirective implements Validator {
     if (!valor.trim()) {
       return null;
     }
-    return validarNomeCompleto(valor) ? null : { nomeCompleto: true };
+    return isValidFullName(valor) ? null : { nomeCompleto: true };
   }
 }
 
@@ -61,7 +61,7 @@ export class NomeUsuarioDirective implements Validator {
     if (!valor.trim()) {
       return null;
     }
-    return validarNomeUsuario(valor) ? null : { nomeUsuario: true };
+    return isValidUsername(valor) ? null : { nomeUsuario: true };
   }
 }
 
@@ -76,7 +76,7 @@ export class SenhaForteDirective implements Validator {
     if (!valor) {
       return null;
     }
-    return validarSenhaForte(valor) ? null : { senhaForte: true };
+    return isValidPassword(valor) ? null : { senhaForte: true };
   }
 }
 
@@ -137,7 +137,7 @@ export class ImagemFonteDirective implements Validator {
     if (!valor.trim()) {
       return null;
     }
-    return validarFonteImagem(valor) ? null : { imagemFonte: true };
+    return isValidImageSource(valor) ? null : { imagemFonte: true };
   }
 }
 
@@ -152,7 +152,7 @@ export class YoutubeIdDirective implements Validator {
     if (!valor.trim()) {
       return null;
     }
-    return validarYoutubeId(valor) ? null : { youtubeId: true };
+    return isValidYoutubeId(valor) ? null : { youtubeId: true };
   }
 }
 
@@ -167,7 +167,7 @@ export class UfBrDirective implements Validator {
     if (!valor.trim()) {
       return null;
     }
-    return validarUfBr(valor) ? null : { ufBr: true };
+    return isValidStateCode(valor) ? null : { ufBr: true };
   }
 }
 
@@ -182,7 +182,7 @@ export class HorarioSessaoDirective implements Validator {
     if (!valor.trim()) {
       return null;
     }
-    return validarHorarioSessao(valor) ? null : { horarioSessao: true };
+    return isValidSessionTime(valor) ? null : { horarioSessao: true };
   }
 }
 
@@ -197,12 +197,12 @@ export class CepOuEnderecoDirective implements Validator {
     if (!valor.trim()) {
       return null;
     }
-    return validarCepOuEndereco(valor) ? null : { cepOuEndereco: true };
+    return isValidPostalOrAddress(valor) ? null : { cepOuEndereco: true };
   }
 }
 
 export const VALIDACAO_DIRECTIVES = [
-  EmailRobustoDirective,
+  EmailValidatorDirective,
   NomeCompletoDirective,
   NomeUsuarioDirective,
   SenhaForteDirective,

@@ -54,15 +54,15 @@ export class HomeComponent implements OnInit {
       dataMes: '05',
       dataAno: '2026',
       capa: 'https://m.media-amazon.com/images/M/MV5BMjRjMjUwM2QtMzk1OC00MGU4LTlmZTEtNTJjYWIzNDFlMDZhXkEyXkFqcGc@._V1_FMjpg_UX1200_.jpg',
-      trailerImg: 'https://i.ytimg.com/vi/4ydcWHJ7Klo/maxresdefault.jpg',
+      trailerImg: 'https://i.ytimg.com/vi/4ydcWHJ7Klo/sddefault.jpg',
       youtubeId: '4ydcWHJ7Klo',
       mostrarSeloJornal: false,
       linhasVazias: false,
       mostrarSetaPlay: true,
       resenha:
-        'Vencedor do Grand Prix em Cannes 2026, Minotaur marca o retorno de Andrey Zvyagintsev (Leviatã, Sem Amor) com um thriller político e doméstico ambientado na Rússia de 2022, em plena mobilização militar.\n' +
-        'Inspirado livremente em A Mulher Infiel, de Claude Chabrol, o filme acompanha Gleb (Dmitriy Mazurov), um executivo pressionado a entregar funcionários para o front enquanto descobre que a esposa, Galina (Iris Lebedeva), mantém um caso.\n' +
-        'Com fotografia gélida e tensão sufocante, Zvyagintsev transforma o colapso conjugal e a engrenagem burocrática do Estado em um labirinto moral onde cada tentativa de manter o controle empurra o protagonista para a violência.'
+        'Vencedor do Grand Prix em Cannes 2026, Minotaur traz Andrey Zvyagintsev (Leviatã, Sem Amor) de volta com um drama político e familiar passado na Rússia de 2022, durante a mobilização militar.\n' +
+        'Inspirado em A Mulher Infiel, de Claude Chabrol, o filme segue Gleb (Dmitriy Mazurov), pressionado no trabalho a indicar funcionários para a guerra enquanto descobre o caso da esposa, Galina (Iris Lebedeva).\n' +
+        'É um filme frio e tenso, em que a crise do casamento e o peso do Estado empurram o personagem aos poucos para a violência.'
     }
   ];
 

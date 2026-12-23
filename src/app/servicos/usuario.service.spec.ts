@@ -96,7 +96,7 @@ describe('UsuarioService', () => {
     expect(localStorage.getItem('altcine-usuario')).toBeNull();
   });
 
-  it('deve normalizar usuario e remover id ao cadastrar sem logar automaticamente', () => {
+  it('deve normalizar usuario, remover id e salvar sessao ao cadastrar', () => {
     const entrada: Usuario = {
       id: 'descartar',
       nomeCompleto: ' Ana Silva ',
@@ -124,7 +124,8 @@ describe('UsuarioService', () => {
     req.flush(resposta);
 
     expect(criado).toEqual(resposta);
-    expect(service.getUsuarioLogado()).toBeNull();
+    expect(service.getUsuarioLogado()).toEqual(resposta);
+    expect(JSON.parse(localStorage.getItem('altcine-usuario') ?? 'null')).toEqual(resposta);
   });
 
   it('deve atualizar plano via PATCH /usuarios/:id e sincronizar sessao ativa', () => {
@@ -181,8 +182,8 @@ describe('UsuarioService', () => {
     expect(servicoSeguro.getUsuarioLogado()).toBeNull();
   });
 
-  it('deve retornar estado correto em estaLogado()', () => {
-    expect(service.estaLogado()).toBe(false);
+  it('deve retornar estado correto em isAuthenticated()', () => {
+    expect(service.isAuthenticated()).toBe(false);
 
     service.login('cinefilo_bh', '123456').subscribe();
     const req = httpMock.expectOne(
@@ -191,10 +192,10 @@ describe('UsuarioService', () => {
     );
     req.flush([usuarioMock]);
 
-    expect(service.estaLogado()).toBe(true);
+    expect(service.isAuthenticated()).toBe(true);
 
     service.sair();
-    expect(service.estaLogado()).toBe(false);
+    expect(service.isAuthenticated()).toBe(false);
   });
 
   it('deve buscar usuario por id via GET /usuarios/:id', () => {

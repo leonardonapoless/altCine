@@ -18,16 +18,16 @@ export const REGEX_VALIDACAO = {
   ENDERECO_TEXTO: /^[\p{L}\d][\p{L}\d\s.,ºª°/#-]{2,119}$/u
 } as const;
 
-export interface RequisitosSenha {
-  min8: boolean;
-  maiuscula: boolean;
-  minuscula: boolean;
-  numero: boolean;
-  simbolo: boolean;
-  semEspacos: boolean;
-  valida: boolean;
-  pontuacao: number;
-  nivel: 'vazia' | 'fraca' | 'media' | 'forte';
+export interface PasswordRequirements {
+  hasMinLength: boolean;
+  hasUppercase: boolean;
+  hasLowercase: boolean;
+  hasNumber: boolean;
+  hasSymbol: boolean;
+  hasNoSpaces: boolean;
+  isValid: boolean;
+  score: number;
+  level: 'empty' | 'weak' | 'medium' | 'strong';
 }
 
 const OPCOES_SENHA_FORTE = {
@@ -38,22 +38,22 @@ const OPCOES_SENHA_FORTE = {
   minSymbols: 1
 } as const;
 
-export function validarEmailRobusto(valor: string): boolean {
+export function isValidEmail(valor: string): boolean {
   const limpo = (valor || '').trim();
   return limpo.length > 0 && isEmail(limpo, { allow_utf8_local_part: false, require_tld: true });
 }
 
-export function validarNomeCompleto(valor: string): boolean {
+export function isValidFullName(valor: string): boolean {
   const limpo = (valor || '').trim();
   return REGEX_VALIDACAO.NOME_COMPLETO.test(limpo);
 }
 
-export function validarNomeUsuario(valor: string): boolean {
+export function isValidUsername(valor: string): boolean {
   const limpo = (valor || '').trim();
   return limpo.length >= 3 && REGEX_VALIDACAO.NOME_USUARIO.test(limpo);
 }
 
-export function validarSenhaForte(valor: string): boolean {
+export function isValidPassword(valor: string): boolean {
   const texto = valor || '';
   if (!texto || /\s/.test(texto) || texto.length > 64) {
     return false;
@@ -61,32 +61,42 @@ export function validarSenhaForte(valor: string): boolean {
   return isStrongPassword(texto, OPCOES_SENHA_FORTE) && REGEX_VALIDACAO.SENHA_FORTE.test(texto);
 }
 
-export function avaliarForcaSenha(valor: string): RequisitosSenha {
+export function evaluatePasswordStrength(valor: string): PasswordRequirements {
   const texto = valor || '';
-  const min8 = texto.length >= 8 && texto.length <= 64;
-  const maiuscula = /[A-Z]/.test(texto);
-  const minuscula = /[a-z]/.test(texto);
-  const numero = /\d/.test(texto);
-  const simbolo = /[^A-Za-z0-9\s]/.test(texto);
-  const semEspacos = texto.length > 0 && !/\s/.test(texto);
-  const valida = validarSenhaForte(texto);
+  const hasMinLength = texto.length >= 8 && texto.length <= 64;
+  const hasUppercase = /[A-Z]/.test(texto);
+  const hasLowercase = /[a-z]/.test(texto);
+  const hasNumber = /\d/.test(texto);
+  const hasSymbol = /[^A-Za-z0-9\s]/.test(texto);
+  const hasNoSpaces = texto.length > 0 && !/\s/.test(texto);
+  const isValid = isValidPassword(texto);
 
-  const pontuacao = [min8, maiuscula, minuscula, numero, simbolo].filter(Boolean).length;
-  let nivel: RequisitosSenha['nivel'] = 'vazia';
+  const score = [hasMinLength, hasUppercase, hasLowercase, hasNumber, hasSymbol].filter(Boolean).length;
+  let level: PasswordRequirements['level'] = 'empty';
   if (texto.length > 0) {
-    if (valida) {
-      nivel = 'forte';
-    } else if (pontuacao >= 3) {
-      nivel = 'media';
+    if (isValid) {
+      level = 'strong';
+    } else if (score >= 3) {
+      level = 'medium';
     } else {
-      nivel = 'fraca';
+      level = 'weak';
     }
   }
 
-  return { min8, maiuscula, minuscula, numero, simbolo, semEspacos, valida, pontuacao, nivel };
+  return {
+    hasMinLength,
+    hasUppercase,
+    hasLowercase,
+    hasNumber,
+    hasSymbol,
+    hasNoSpaces,
+    isValid,
+    score,
+    level
+  };
 }
 
-export function validarUrlHttp(valor: string): boolean {
+export function isValidHttpUrl(valor: string): boolean {
   const limpo = (valor || '').trim();
   return (
     limpo.length > 0 &&
@@ -98,12 +108,12 @@ export function validarUrlHttp(valor: string): boolean {
   );
 }
 
-export function validarFonteImagem(valor: string): boolean {
+export function isValidImageSource(valor: string): boolean {
   const limpo = (valor || '').trim();
   if (!limpo) {
     return false;
   }
-  return REGEX_VALIDACAO.CAMINHO_IMAGEM_LOCAL.test(limpo) || validarUrlHttp(limpo);
+  return REGEX_VALIDACAO.CAMINHO_IMAGEM_LOCAL.test(limpo) || isValidHttpUrl(limpo);
 }
 
 export function extrairYoutubeId(valor: string): string {
@@ -118,7 +128,7 @@ export function extrairYoutubeId(valor: string): string {
   return match?.[1] || limpo;
 }
 
-export function validarYoutubeId(valor: string): boolean {
+export function isValidYoutubeId(valor: string): boolean {
   const limpo = (valor || '').trim();
   if (!limpo) {
     return true;
@@ -126,15 +136,15 @@ export function validarYoutubeId(valor: string): boolean {
   return REGEX_VALIDACAO.YOUTUBE_ID.test(extrairYoutubeId(limpo));
 }
 
-export function validarUfBr(valor: string): boolean {
+export function isValidStateCode(valor: string): boolean {
   return REGEX_VALIDACAO.UF_BR.test((valor || '').trim().toUpperCase());
 }
 
-export function validarHorarioSessao(valor: string): boolean {
+export function isValidSessionTime(valor: string): boolean {
   return REGEX_VALIDACAO.HORARIO_SESSAO.test((valor || '').trim());
 }
 
-export function validarDataCalendario(diaStr: string, mesStr: string, anoStr: string): boolean {
+export function isValidCalendarDate(diaStr: string, mesStr: string, anoStr: string): boolean {
   const dia = Number(diaStr);
   const mes = Number(mesStr);
   const ano = Number(anoStr);
@@ -148,7 +158,7 @@ export function validarDataCalendario(diaStr: string, mesStr: string, anoStr: st
   return data.getFullYear() === ano && data.getMonth() === mes - 1 && data.getDate() === dia;
 }
 
-export function validarCepOuEndereco(valor: string): boolean {
+export function isValidPostalOrAddress(valor: string): boolean {
   const limpo = (valor || '').trim();
   if (!limpo) {
     return false;

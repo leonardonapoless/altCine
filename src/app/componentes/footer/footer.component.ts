@@ -37,14 +37,14 @@ export class FooterComponent {
     return this.sugestaoTexto.trim().length;
   }
 
-  get textoPronto(): boolean {
+  get isReadyToSend(): boolean {
     return (
       this.caracteresLimpos >= this.minimoCaracteres &&
       this.sugestaoTexto.length <= this.limiteCaracteres
     );
   }
 
-  mostrarErroValidacao(invalido: boolean | null, dirty: boolean | null): boolean {
+  shouldShowValidationError(invalido: boolean | null, dirty: boolean | null): boolean {
     if (!invalido) {
       return false;
     }
