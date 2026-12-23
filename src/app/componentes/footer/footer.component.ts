@@ -44,14 +44,11 @@ export class FooterComponent {
     );
   }
 
-  shouldShowValidationError(invalido: boolean | null, dirty: boolean | null): boolean {
+  shouldShowValidationError(invalido: boolean | null, touched: boolean | null): boolean {
     if (!invalido) {
       return false;
     }
-    if (this.tentouEnviar) {
-      return true;
-    }
-    return Boolean(dirty && this.sugestaoTexto.length > 0);
+    return this.tentouEnviar || Boolean(touched);
   }
 
   aoDigitar(): void {

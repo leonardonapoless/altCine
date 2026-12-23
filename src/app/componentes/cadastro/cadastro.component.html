@@ -27,12 +27,11 @@
               maxlength="80"
               autocomplete="name"
               [(ngModel)]="nomeCompleto"
-              [class.campo-invalido]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || cadastroForm.submitted)"
-              [class.campo-valido]="nomeCtrl.valid && nomeCtrl.dirty"
-              [attr.aria-invalid]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || cadastroForm.submitted)"
-              [attr.aria-describedby]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || cadastroForm.submitted) ? 'erroCadNome' : null"
+              [class.campo-invalido]="nomeCtrl.invalid && (nomeCtrl.touched || cadastroForm.submitted)"
+              [attr.aria-invalid]="nomeCtrl.invalid && (nomeCtrl.touched || cadastroForm.submitted)"
+              [attr.aria-describedby]="nomeCtrl.invalid && (nomeCtrl.touched || cadastroForm.submitted) ? 'erroCadNome' : null"
             />
-            @if (nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || cadastroForm.submitted)) {
+            @if (nomeCtrl.invalid && (nomeCtrl.touched || cadastroForm.submitted)) {
               <p id="erroCadNome" class="msg-validacao-erro" role="alert">
                 @if (nomeCtrl.errors?.['required']) {
                   Informe seu nome completo.
@@ -56,12 +55,11 @@
               maxlength="30"
               autocomplete="username"
               [(ngModel)]="nomeUsuario"
-              [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || cadastroForm.submitted)"
-              [class.campo-valido]="usuarioCtrl.valid && usuarioCtrl.dirty"
-              [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || cadastroForm.submitted)"
-              [attr.aria-describedby]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || cadastroForm.submitted) ? 'erroCadUsuario' : null"
+              [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.touched || cadastroForm.submitted)"
+              [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.touched || cadastroForm.submitted)"
+              [attr.aria-describedby]="usuarioCtrl.invalid && (usuarioCtrl.touched || cadastroForm.submitted) ? 'erroCadUsuario' : null"
             />
-            @if (usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || cadastroForm.submitted)) {
+            @if (usuarioCtrl.invalid && (usuarioCtrl.touched || cadastroForm.submitted)) {
               <p id="erroCadUsuario" class="msg-validacao-erro" role="alert">
                 @if (usuarioCtrl.errors?.['required']) {
                   Informe um nome de usuário.
@@ -84,12 +82,11 @@
               appValidEmail
               autocomplete="email"
               [(ngModel)]="email"
-              [class.campo-invalido]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted)"
-              [class.campo-valido]="emailCtrl.valid && emailCtrl.dirty"
-              [attr.aria-invalid]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted)"
-              [attr.aria-describedby]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted) ? 'erroCadEmail' : null"
+              [class.campo-invalido]="emailCtrl.invalid && (emailCtrl.touched || cadastroForm.submitted)"
+              [attr.aria-invalid]="emailCtrl.invalid && (emailCtrl.touched || cadastroForm.submitted)"
+              [attr.aria-describedby]="emailCtrl.invalid && (emailCtrl.touched || cadastroForm.submitted) ? 'erroCadEmail' : null"
             />
-            @if (emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted)) {
+            @if (emailCtrl.invalid && (emailCtrl.touched || cadastroForm.submitted)) {
               <p id="erroCadEmail" class="msg-validacao-erro" role="alert">
                 @if (emailCtrl.errors?.['required']) {
                   Informe seu e-mail.
@@ -114,10 +111,9 @@
                 maxlength="64"
                 autocomplete="new-password"
                 [(ngModel)]="senha"
-                [class.campo-invalido]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || cadastroForm.submitted)"
-                [class.campo-valido]="senhaCtrl.valid && senhaCtrl.dirty"
-                [attr.aria-invalid]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || cadastroForm.submitted)"
-                [attr.aria-describedby]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || cadastroForm.submitted) ? 'erroCadSenha' : 'reqCadSenha'"
+                [class.campo-invalido]="senhaCtrl.invalid && (senhaCtrl.touched || cadastroForm.submitted)"
+                [attr.aria-invalid]="senhaCtrl.invalid && (senhaCtrl.touched || cadastroForm.submitted)"
+                [attr.aria-describedby]="senhaCtrl.invalid && (senhaCtrl.touched || cadastroForm.submitted) ? 'erroCadSenha' : 'reqCadSenha'"
               />
               <button
                 type="button"
@@ -158,7 +154,7 @@
                 </li>
               </ul>
             }
-            @if (senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || cadastroForm.submitted)) {
+            @if (senhaCtrl.invalid && (senhaCtrl.touched || cadastroForm.submitted)) {
               <p id="erroCadSenha" class="msg-validacao-erro" role="alert">
                 @if (senhaCtrl.errors?.['required']) {
                   Informe uma senha forte.
@@ -182,12 +178,11 @@
               maxlength="64"
               autocomplete="new-password"
               [(ngModel)]="confirmarSenha"
-              [class.campo-invalido]="confirmarCtrl.invalid && (confirmarCtrl.dirty || confirmarCtrl.touched || cadastroForm.submitted)"
-              [class.campo-valido]="confirmarCtrl.valid && confirmarCtrl.dirty"
-              [attr.aria-invalid]="confirmarCtrl.invalid && (confirmarCtrl.dirty || confirmarCtrl.touched || cadastroForm.submitted)"
-              [attr.aria-describedby]="confirmarCtrl.invalid && (confirmarCtrl.dirty || confirmarCtrl.touched || cadastroForm.submitted) ? 'erroCadConfirmar' : null"
+              [class.campo-invalido]="confirmarCtrl.invalid && (confirmarCtrl.touched || cadastroForm.submitted)"
+              [attr.aria-invalid]="confirmarCtrl.invalid && (confirmarCtrl.touched || cadastroForm.submitted)"
+              [attr.aria-describedby]="confirmarCtrl.invalid && (confirmarCtrl.touched || cadastroForm.submitted) ? 'erroCadConfirmar' : null"
             />
-            @if (confirmarCtrl.invalid && (confirmarCtrl.dirty || confirmarCtrl.touched || cadastroForm.submitted)) {
+            @if (confirmarCtrl.invalid && (confirmarCtrl.touched || cadastroForm.submitted)) {
               <p id="erroCadConfirmar" class="msg-validacao-erro" role="alert">
                 @if (confirmarCtrl.errors?.['required']) {
                   Confirme sua senha.

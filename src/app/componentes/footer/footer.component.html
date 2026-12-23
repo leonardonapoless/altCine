@@ -36,8 +36,7 @@
           <form
             #sugestaoForm="ngForm"
             class="caixa-sugestao-pill"
-            [class.caixa-sugestao-invalida]="shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.dirty)"
-            [class.caixa-sugestao-valida]="isReadyToSend && !sugestaoEnviada"
+            [class.caixa-sugestao-invalida]="shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.touched)"
             [class.caixa-sugestao-enviada]="sugestaoEnviada"
             (ngSubmit)="enviarSugestao(sugestaoForm)"
             novalidate>
@@ -54,8 +53,8 @@
               [(ngModel)]="sugestaoTexto"
               (input)="aoDigitar()"
               (keydown)="aoTeclar($event, sugestaoForm)"
-              [attr.aria-invalid]="shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.dirty)"
-              [attr.aria-describedby]="shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.dirty) ? 'erroSugestaoFooter' : 'dicaSugestaoFooter'"
+              [attr.aria-invalid]="shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.touched)"
+              [attr.aria-describedby]="shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.touched) ? 'erroSugestaoFooter' : 'dicaSugestaoFooter'"
               placeholder="Ex: Adicionar sessões no Cine Belas Artes ou indicar um filme..."
               aria-label="Campo para enviar opinião ou sugestão">
             </textarea>
@@ -86,7 +85,7 @@
             </div>
           </form>
 
-          @if (shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.dirty)) {
+          @if (shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.touched)) {
             <p id="erroSugestaoFooter" class="msg-validacao-erro mt-2 mb-0" role="alert">
               @if (sugestaoCtrl.errors?.['required'] || sugestaoCtrl.errors?.['textoVazio']) {
                 Escreva pelo menos 3 caracteres válidos antes de enviar.

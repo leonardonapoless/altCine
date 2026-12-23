@@ -99,12 +99,11 @@
                   [(ngModel)]="filmeModelo.titulo"
                   #tituloCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="tituloCtrl.invalid && (tituloCtrl.dirty || tituloCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="tituloCtrl.valid && (tituloCtrl.dirty || tituloCtrl.touched)"
-                  [attr.aria-invalid]="tituloCtrl.invalid && (tituloCtrl.dirty || tituloCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="tituloCtrl.invalid && (tituloCtrl.touched || filmeForm.submitted)"
+                  [attr.aria-invalid]="tituloCtrl.invalid && (tituloCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroFilmeTitulo"
                 />
-                @if (tituloCtrl.invalid && (tituloCtrl.dirty || tituloCtrl.touched || filmeForm.submitted)) {
+                @if (tituloCtrl.invalid && (tituloCtrl.touched || filmeForm.submitted)) {
                   <p id="erroFilmeTitulo" class="msg-validacao-erro" role="alert">
                     Informe o título com pelo menos 2 caracteres.
                   </p>
@@ -123,12 +122,11 @@
                   [(ngModel)]="filmeModelo.diretor"
                   #diretorCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="diretorCtrl.invalid && (diretorCtrl.dirty || diretorCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="diretorCtrl.valid && (diretorCtrl.dirty || diretorCtrl.touched)"
-                  [attr.aria-invalid]="diretorCtrl.invalid && (diretorCtrl.dirty || diretorCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="diretorCtrl.invalid && (diretorCtrl.touched || filmeForm.submitted)"
+                  [attr.aria-invalid]="diretorCtrl.invalid && (diretorCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroFilmeDiretor"
                 />
-                @if (diretorCtrl.invalid && (diretorCtrl.dirty || diretorCtrl.touched || filmeForm.submitted)) {
+                @if (diretorCtrl.invalid && (diretorCtrl.touched || filmeForm.submitted)) {
                   <p id="erroFilmeDiretor" class="msg-validacao-erro" role="alert">
                     Informe a direção (mín. 2 caracteres).
                   </p>
@@ -147,12 +145,11 @@
                   [(ngModel)]="filmeModelo.pais"
                   #paisCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="paisCtrl.invalid && (paisCtrl.dirty || paisCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="paisCtrl.valid && (paisCtrl.dirty || paisCtrl.touched)"
-                  [attr.aria-invalid]="paisCtrl.invalid && (paisCtrl.dirty || paisCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="paisCtrl.invalid && (paisCtrl.touched || filmeForm.submitted)"
+                  [attr.aria-invalid]="paisCtrl.invalid && (paisCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroFilmePais"
                 />
-                @if (paisCtrl.invalid && (paisCtrl.dirty || paisCtrl.touched || filmeForm.submitted)) {
+                @if (paisCtrl.invalid && (paisCtrl.touched || filmeForm.submitted)) {
                   <p id="erroFilmePais" class="msg-validacao-erro" role="alert">
                     Informe o país (mín. 2 caracteres).
                   </p>
@@ -171,12 +168,11 @@
                   [(ngModel)]="filmeModelo.duracaoMin"
                   #duracaoCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="duracaoCtrl.invalid && (duracaoCtrl.dirty || duracaoCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="duracaoCtrl.valid && (duracaoCtrl.dirty || duracaoCtrl.touched)"
-                  [attr.aria-invalid]="duracaoCtrl.invalid && (duracaoCtrl.dirty || duracaoCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="duracaoCtrl.invalid && (duracaoCtrl.touched || filmeForm.submitted)"
+                  [attr.aria-invalid]="duracaoCtrl.invalid && (duracaoCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroFilmeDuracao"
                 />
-                @if (duracaoCtrl.invalid && (duracaoCtrl.dirty || duracaoCtrl.touched || filmeForm.submitted)) {
+                @if (duracaoCtrl.invalid && (duracaoCtrl.touched || filmeForm.submitted)) {
                   <p id="erroFilmeDuracao" class="msg-validacao-erro" role="alert">
                     Entre 1 e 600 min.
                   </p>
@@ -192,8 +188,7 @@
                   [(ngModel)]="filmeModelo.classificacao"
                   #classifCtrl="ngModel"
                   class="crud-select"
-                  [class.campo-invalido]="classifCtrl.invalid && (classifCtrl.dirty || classifCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="classifCtrl.valid && (classifCtrl.dirty || classifCtrl.touched)"
+                  [class.campo-invalido]="classifCtrl.invalid && (classifCtrl.touched || filmeForm.submitted)"
                 >
                   <option value="L">L</option>
                   <option value="10">10</option>
@@ -213,8 +208,7 @@
                   [(ngModel)]="filmeModelo.categoria"
                   #catCtrl="ngModel"
                   class="crud-select"
-                  [class.campo-invalido]="catCtrl.invalid && (catCtrl.dirty || catCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="catCtrl.valid && (catCtrl.dirty || catCtrl.touched)"
+                  [class.campo-invalido]="catCtrl.invalid && (catCtrl.touched || filmeForm.submitted)"
                 >
                   <option value="NACIONAL">NACIONAL</option>
                   <option value="INTERNACIONAL">INTERNACIONAL</option>
@@ -234,12 +228,11 @@
                   [(ngModel)]="filmeModelo.dataDia"
                   #diaCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="diaCtrl.invalid && (diaCtrl.dirty || diaCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="diaCtrl.valid && (diaCtrl.dirty || diaCtrl.touched)"
-                  [attr.aria-invalid]="diaCtrl.invalid && (diaCtrl.dirty || diaCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="diaCtrl.invalid && (diaCtrl.touched || filmeForm.submitted)"
+                  [attr.aria-invalid]="diaCtrl.invalid && (diaCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroFilmeDia"
                 />
-                @if (diaCtrl.invalid && (diaCtrl.dirty || diaCtrl.touched || filmeForm.submitted)) {
+                @if (diaCtrl.invalid && (diaCtrl.touched || filmeForm.submitted)) {
                   <p id="erroFilmeDia" class="msg-validacao-erro" role="alert">
                     01 a 31.
                   </p>
@@ -258,12 +251,11 @@
                   [(ngModel)]="filmeModelo.dataMes"
                   #mesCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="mesCtrl.invalid && (mesCtrl.dirty || mesCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="mesCtrl.valid && (mesCtrl.dirty || mesCtrl.touched)"
-                  [attr.aria-invalid]="mesCtrl.invalid && (mesCtrl.dirty || mesCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="mesCtrl.invalid && (mesCtrl.touched || filmeForm.submitted)"
+                  [attr.aria-invalid]="mesCtrl.invalid && (mesCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroFilmeMes"
                 />
-                @if (mesCtrl.invalid && (mesCtrl.dirty || mesCtrl.touched || filmeForm.submitted)) {
+                @if (mesCtrl.invalid && (mesCtrl.touched || filmeForm.submitted)) {
                   <p id="erroFilmeMes" class="msg-validacao-erro" role="alert">
                     01 a 12.
                   </p>
@@ -282,12 +274,11 @@
                   [(ngModel)]="filmeModelo.dataAno"
                   #anoCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="anoCtrl.invalid && (anoCtrl.dirty || anoCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="anoCtrl.valid && (anoCtrl.dirty || anoCtrl.touched)"
-                  [attr.aria-invalid]="anoCtrl.invalid && (anoCtrl.dirty || anoCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="anoCtrl.invalid && (anoCtrl.touched || filmeForm.submitted)"
+                  [attr.aria-invalid]="anoCtrl.invalid && (anoCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroFilmeAno"
                 />
-                @if (anoCtrl.invalid && (anoCtrl.dirty || anoCtrl.touched || filmeForm.submitted)) {
+                @if (anoCtrl.invalid && (anoCtrl.touched || filmeForm.submitted)) {
                   <p id="erroFilmeAno" class="msg-validacao-erro" role="alert">
                     Ano 19xx/20xx.
                   </p>
@@ -305,12 +296,11 @@
                   [(ngModel)]="filmeModelo.capa"
                   #capaCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="capaCtrl.invalid && (capaCtrl.dirty || capaCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="capaCtrl.valid && (capaCtrl.dirty || capaCtrl.touched)"
-                  [attr.aria-invalid]="capaCtrl.invalid && (capaCtrl.dirty || capaCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="capaCtrl.invalid && (capaCtrl.touched || filmeForm.submitted)"
+                  [attr.aria-invalid]="capaCtrl.invalid && (capaCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroFilmeCapa"
                 />
-                @if (capaCtrl.invalid && (capaCtrl.dirty || capaCtrl.touched || filmeForm.submitted)) {
+                @if (capaCtrl.invalid && (capaCtrl.touched || filmeForm.submitted)) {
                   <p id="erroFilmeCapa" class="msg-validacao-erro" role="alert">
                     Informe uma URL http(s) ou caminho local (img/...).
                   </p>
@@ -336,12 +326,11 @@
                   [(ngModel)]="filmeModelo.trailerImg"
                   #trailerCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="trailerCtrl.invalid && (trailerCtrl.dirty || trailerCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="trailerCtrl.valid && (trailerCtrl.dirty || trailerCtrl.touched)"
-                  [attr.aria-invalid]="trailerCtrl.invalid && (trailerCtrl.dirty || trailerCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="trailerCtrl.invalid && (trailerCtrl.touched || filmeForm.submitted)"
+                  [attr.aria-invalid]="trailerCtrl.invalid && (trailerCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroFilmeTrailerImg"
                 />
-                @if (trailerCtrl.invalid && (trailerCtrl.dirty || trailerCtrl.touched || filmeForm.submitted)) {
+                @if (trailerCtrl.invalid && (trailerCtrl.touched || filmeForm.submitted)) {
                   <p id="erroFilmeTrailerImg" class="msg-validacao-erro" role="alert">
                     Informe uma URL http(s) ou caminho local (img/...).
                   </p>
@@ -360,12 +349,11 @@
                   (ngModelChange)="aoMudarYoutubeId($event)"
                   #youtubeCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="youtubeCtrl.invalid && (youtubeCtrl.dirty || youtubeCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="youtubeCtrl.valid && filmeModelo.youtubeId.trim().length > 0 && (youtubeCtrl.dirty || youtubeCtrl.touched)"
-                  [attr.aria-invalid]="youtubeCtrl.invalid && (youtubeCtrl.dirty || youtubeCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="youtubeCtrl.invalid && (youtubeCtrl.touched || filmeForm.submitted)"
+                  [attr.aria-invalid]="youtubeCtrl.invalid && (youtubeCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroFilmeYoutube"
                 />
-                @if (youtubeCtrl.invalid && (youtubeCtrl.dirty || youtubeCtrl.touched || filmeForm.submitted)) {
+                @if (youtubeCtrl.invalid && (youtubeCtrl.touched || filmeForm.submitted)) {
                   <p id="erroFilmeYoutube" class="msg-validacao-erro" role="alert">
                     ID do YouTube inválido (11 caracteres ou link válido).
                   </p>
@@ -384,12 +372,11 @@
                   [(ngModel)]="filmeModelo.resenha"
                   #resenhaCtrl="ngModel"
                   class="crud-textarea"
-                  [class.campo-invalido]="resenhaCtrl.invalid && (resenhaCtrl.dirty || resenhaCtrl.touched || filmeForm.submitted)"
-                  [class.campo-valido]="resenhaCtrl.valid && (resenhaCtrl.dirty || resenhaCtrl.touched)"
-                  [attr.aria-invalid]="resenhaCtrl.invalid && (resenhaCtrl.dirty || resenhaCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="resenhaCtrl.invalid && (resenhaCtrl.touched || filmeForm.submitted)"
+                  [attr.aria-invalid]="resenhaCtrl.invalid && (resenhaCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroFilmeResenha"
                 ></textarea>
-                @if (resenhaCtrl.invalid && (resenhaCtrl.dirty || resenhaCtrl.touched || filmeForm.submitted)) {
+                @if (resenhaCtrl.invalid && (resenhaCtrl.touched || filmeForm.submitted)) {
                   <p id="erroFilmeResenha" class="msg-validacao-erro" role="alert">
                     A resenha precisa ter pelo menos 15 caracteres.
                   </p>
@@ -545,9 +532,8 @@
                   [(ngModel)]="sessaoModelo.filmeId"
                   #sessaoFilmeCtrl="ngModel"
                   class="crud-select"
-                  [class.campo-invalido]="sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.dirty || sessaoFilmeCtrl.touched || sessaoForm.submitted)"
-                  [class.campo-valido]="sessaoFilmeCtrl.valid && (sessaoFilmeCtrl.dirty || sessaoFilmeCtrl.touched)"
-                  [attr.aria-invalid]="sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.dirty || sessaoFilmeCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.touched || sessaoForm.submitted)"
+                  [attr.aria-invalid]="sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroSessaoFilme"
                 >
                   <option value="" disabled>Selecione um filme</option>
@@ -555,7 +541,7 @@
                     <option [value]="filme.id">{{ filme.titulo }}</option>
                   }
                 </select>
-                @if (sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.dirty || sessaoFilmeCtrl.touched || sessaoForm.submitted)) {
+                @if (sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.touched || sessaoForm.submitted)) {
                   <p id="erroSessaoFilme" class="msg-validacao-erro" role="alert">
                     Selecione um filme.
                   </p>
@@ -575,12 +561,11 @@
                   [(ngModel)]="sessaoModelo.estado"
                   #estadoCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="estadoCtrl.invalid && (estadoCtrl.dirty || estadoCtrl.touched || sessaoForm.submitted)"
-                  [class.campo-valido]="estadoCtrl.valid && (estadoCtrl.dirty || estadoCtrl.touched)"
-                  [attr.aria-invalid]="estadoCtrl.invalid && (estadoCtrl.dirty || estadoCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="estadoCtrl.invalid && (estadoCtrl.touched || sessaoForm.submitted)"
+                  [attr.aria-invalid]="estadoCtrl.invalid && (estadoCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroSessaoEstado"
                 />
-                @if (estadoCtrl.invalid && (estadoCtrl.dirty || estadoCtrl.touched || sessaoForm.submitted)) {
+                @if (estadoCtrl.invalid && (estadoCtrl.touched || sessaoForm.submitted)) {
                   <p id="erroSessaoEstado" class="msg-validacao-erro" role="alert">
                     UF brasileira válida (ex: MG, SP).
                   </p>
@@ -599,12 +584,11 @@
                   [(ngModel)]="sessaoModelo.cidade"
                   #cidadeCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="cidadeCtrl.invalid && (cidadeCtrl.dirty || cidadeCtrl.touched || sessaoForm.submitted)"
-                  [class.campo-valido]="cidadeCtrl.valid && (cidadeCtrl.dirty || cidadeCtrl.touched)"
-                  [attr.aria-invalid]="cidadeCtrl.invalid && (cidadeCtrl.dirty || cidadeCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="cidadeCtrl.invalid && (cidadeCtrl.touched || sessaoForm.submitted)"
+                  [attr.aria-invalid]="cidadeCtrl.invalid && (cidadeCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroSessaoCidade"
                 />
-                @if (cidadeCtrl.invalid && (cidadeCtrl.dirty || cidadeCtrl.touched || sessaoForm.submitted)) {
+                @if (cidadeCtrl.invalid && (cidadeCtrl.touched || sessaoForm.submitted)) {
                   <p id="erroSessaoCidade" class="msg-validacao-erro" role="alert">
                     Informe a cidade.
                   </p>
@@ -623,12 +607,11 @@
                   [(ngModel)]="sessaoModelo.cinema"
                   #cinemaCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="cinemaCtrl.invalid && (cinemaCtrl.dirty || cinemaCtrl.touched || sessaoForm.submitted)"
-                  [class.campo-valido]="cinemaCtrl.valid && (cinemaCtrl.dirty || cinemaCtrl.touched)"
-                  [attr.aria-invalid]="cinemaCtrl.invalid && (cinemaCtrl.dirty || cinemaCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="cinemaCtrl.invalid && (cinemaCtrl.touched || sessaoForm.submitted)"
+                  [attr.aria-invalid]="cinemaCtrl.invalid && (cinemaCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroSessaoCinema"
                 />
-                @if (cinemaCtrl.invalid && (cinemaCtrl.dirty || cinemaCtrl.touched || sessaoForm.submitted)) {
+                @if (cinemaCtrl.invalid && (cinemaCtrl.touched || sessaoForm.submitted)) {
                   <p id="erroSessaoCinema" class="msg-validacao-erro" role="alert">
                     Informe o nome do cinema.
                   </p>
@@ -647,12 +630,11 @@
                   [(ngModel)]="sessaoModelo.endereco"
                   #enderecoCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="enderecoCtrl.invalid && (enderecoCtrl.dirty || enderecoCtrl.touched || sessaoForm.submitted)"
-                  [class.campo-valido]="enderecoCtrl.valid && (enderecoCtrl.dirty || enderecoCtrl.touched)"
-                  [attr.aria-invalid]="enderecoCtrl.invalid && (enderecoCtrl.dirty || enderecoCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="enderecoCtrl.invalid && (enderecoCtrl.touched || sessaoForm.submitted)"
+                  [attr.aria-invalid]="enderecoCtrl.invalid && (enderecoCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroSessaoEndereco"
                 />
-                @if (enderecoCtrl.invalid && (enderecoCtrl.dirty || enderecoCtrl.touched || sessaoForm.submitted)) {
+                @if (enderecoCtrl.invalid && (enderecoCtrl.touched || sessaoForm.submitted)) {
                   <p id="erroSessaoEndereco" class="msg-validacao-erro" role="alert">
                     Informe o endereço (mín. 4 caracteres).
                   </p>
@@ -671,12 +653,11 @@
                   [(ngModel)]="sessaoModelo.horario"
                   #horarioCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="horarioCtrl.invalid && (horarioCtrl.dirty || horarioCtrl.touched || sessaoForm.submitted)"
-                  [class.campo-valido]="horarioCtrl.valid && (horarioCtrl.dirty || horarioCtrl.touched)"
-                  [attr.aria-invalid]="horarioCtrl.invalid && (horarioCtrl.dirty || horarioCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="horarioCtrl.invalid && (horarioCtrl.touched || sessaoForm.submitted)"
+                  [attr.aria-invalid]="horarioCtrl.invalid && (horarioCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroSessaoHorario"
                 />
-                @if (horarioCtrl.invalid && (horarioCtrl.dirty || horarioCtrl.touched || sessaoForm.submitted)) {
+                @if (horarioCtrl.invalid && (horarioCtrl.touched || sessaoForm.submitted)) {
                   <p id="erroSessaoHorario" class="msg-validacao-erro" role="alert">
                     Use HHhMM ou HH:MM (ex: 19h30).
                   </p>
@@ -696,12 +677,11 @@
                   [(ngModel)]="sessaoModelo.formato"
                   #formatoCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="formatoCtrl.invalid && (formatoCtrl.dirty || formatoCtrl.touched || sessaoForm.submitted)"
-                  [class.campo-valido]="formatoCtrl.valid && (formatoCtrl.dirty || formatoCtrl.touched)"
-                  [attr.aria-invalid]="formatoCtrl.invalid && (formatoCtrl.dirty || formatoCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="formatoCtrl.invalid && (formatoCtrl.touched || sessaoForm.submitted)"
+                  [attr.aria-invalid]="formatoCtrl.invalid && (formatoCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroSessaoFormato"
                 />
-                @if (formatoCtrl.invalid && (formatoCtrl.dirty || formatoCtrl.touched || sessaoForm.submitted)) {
+                @if (formatoCtrl.invalid && (formatoCtrl.touched || sessaoForm.submitted)) {
                   <p id="erroSessaoFormato" class="msg-validacao-erro" role="alert">
                     Obrigatório.
                   </p>
@@ -720,12 +700,11 @@
                   [(ngModel)]="sessaoModelo.distanciaKm"
                   #distanciaCtrl="ngModel"
                   class="crud-input"
-                  [class.campo-invalido]="distanciaCtrl.invalid && (distanciaCtrl.dirty || distanciaCtrl.touched || sessaoForm.submitted)"
-                  [class.campo-valido]="distanciaCtrl.valid && (distanciaCtrl.dirty || distanciaCtrl.touched)"
-                  [attr.aria-invalid]="distanciaCtrl.invalid && (distanciaCtrl.dirty || distanciaCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
+                  [class.campo-invalido]="distanciaCtrl.invalid && (distanciaCtrl.touched || sessaoForm.submitted)"
+                  [attr.aria-invalid]="distanciaCtrl.invalid && (distanciaCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
                   aria-describedby="erroSessaoDistancia"
                 />
-                @if (distanciaCtrl.invalid && (distanciaCtrl.dirty || distanciaCtrl.touched || sessaoForm.submitted)) {
+                @if (distanciaCtrl.invalid && (distanciaCtrl.touched || sessaoForm.submitted)) {
                   <p id="erroSessaoDistancia" class="msg-validacao-erro" role="alert">
                     Entre 1 e 500 km.
                   </p>

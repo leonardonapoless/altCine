@@ -27,12 +27,11 @@
               maxlength="30"
               autocomplete="username"
               [(ngModel)]="nomeUsuario"
-              [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || loginForm.submitted)"
-              [class.campo-valido]="usuarioCtrl.valid && usuarioCtrl.dirty"
-              [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || loginForm.submitted)"
-              [attr.aria-describedby]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || loginForm.submitted) ? 'erroLoginUsuario' : null"
+              [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.touched || loginForm.submitted)"
+              [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.touched || loginForm.submitted)"
+              [attr.aria-describedby]="usuarioCtrl.invalid && (usuarioCtrl.touched || loginForm.submitted) ? 'erroLoginUsuario' : null"
             />
-            @if (usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || loginForm.submitted)) {
+            @if (usuarioCtrl.invalid && (usuarioCtrl.touched || loginForm.submitted)) {
               <p id="erroLoginUsuario" class="msg-validacao-erro" role="alert">
                 @if (usuarioCtrl.errors?.['required']) {
                   Informe seu nome de usuário.
@@ -58,10 +57,9 @@
                 maxlength="64"
                 autocomplete="current-password"
                 [(ngModel)]="senha"
-                [class.campo-invalido]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || loginForm.submitted)"
-                [class.campo-valido]="senhaCtrl.valid && senhaCtrl.dirty"
-                [attr.aria-invalid]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || loginForm.submitted)"
-                [attr.aria-describedby]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || loginForm.submitted) ? 'erroLoginSenha' : null"
+                [class.campo-invalido]="senhaCtrl.invalid && (senhaCtrl.touched || loginForm.submitted)"
+                [attr.aria-invalid]="senhaCtrl.invalid && (senhaCtrl.touched || loginForm.submitted)"
+                [attr.aria-describedby]="senhaCtrl.invalid && (senhaCtrl.touched || loginForm.submitted) ? 'erroLoginSenha' : null"
               />
               <button
                 type="button"
@@ -80,7 +78,7 @@
                 </svg>
               </button>
             </div>
-            @if (senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || loginForm.submitted)) {
+            @if (senhaCtrl.invalid && (senhaCtrl.touched || loginForm.submitted)) {
               <p id="erroLoginSenha" class="msg-validacao-erro" role="alert">
                 @if (senhaCtrl.errors?.['required']) {
                   Informe sua senha.

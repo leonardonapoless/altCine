@@ -254,11 +254,10 @@
                     #textoCtrl="ngModel"
                     class="detalhe-textarea-editorial"
                     placeholder="Conte o que achou da direção, fotografia ou ritmo (mínimo 10 caracteres)..."
-                    [class.campo-invalido]="(textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.dirty || textoCtrl.touched || reviewForm.submitted)"
-                    [class.campo-valido]="textoCtrl.valid && !isReviewTooShort() && (textoCtrl.dirty || textoCtrl.touched)"
-                    [attr.aria-invalid]="(textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.dirty || textoCtrl.touched || reviewForm.submitted) ? 'true' : 'false'"
+                    [class.campo-invalido]="(textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.touched || reviewForm.submitted)"
+                    [attr.aria-invalid]="(textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.touched || reviewForm.submitted) ? 'true' : 'false'"
                     aria-describedby="erroReviewTexto contadorReviewTexto"></textarea>
-                  @if ((textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.dirty || textoCtrl.touched || reviewForm.submitted)) {
+                  @if ((textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.touched || reviewForm.submitted)) {
                     <p id="erroReviewTexto" class="msg-validacao-erro" role="alert">
                       O review precisa ter pelo menos 10 caracteres.
                     </p>

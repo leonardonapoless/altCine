@@ -33,7 +33,7 @@
 .busca-cat-input { width: 100%; min-height: 46px; background: #14131c; color: #fff; border: 2px solid #524c70; border-radius: 10px; padding: 10px 44px 10px 42px; font: 600 .96rem var(--fonte-corpo); outline: none; transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease; }
 .busca-cat-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .busca-cat-input::placeholder { color: #9e9aa8; font-weight: 500; }
-.busca-cat-input:focus { border-color: var(--cor-amarelo-bloco); background: #0d0c14; box-shadow: 0 0 0 3px rgba(253,251,169,.18); }
+.busca-cat-input:focus { border-color: var(--cor-roxo); background: #0d0c14; box-shadow: 0 0 0 3px rgba(172, 132, 255, 0.25); outline: none; }
 
 .cat-btn-limpar-input { position: absolute; right: 8px; width: 32px; height: 32px; border-radius: 7px; border: 1.5px solid #524c70; background: #241f36; color: #fdfba9; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .cat-btn-limpar-input:hover { background: var(--cor-roxo-barra); border-color: var(--cor-amarelo-bloco); color: #fff; }

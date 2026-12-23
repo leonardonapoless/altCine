@@ -275,12 +275,11 @@
                     [(ngModel)]="nomeCompleto"
                     #nomeCtrl="ngModel"
                     class="campo-pill-preto perfil-input"
-                    [class.campo-invalido]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || perfilForm.submitted)"
-                    [class.campo-valido]="nomeCtrl.valid && nomeCtrl.dirty"
-                    [attr.aria-invalid]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || perfilForm.submitted) ? 'true' : 'false'"
+                    [class.campo-invalido]="nomeCtrl.invalid && (nomeCtrl.touched || perfilForm.submitted)"
+                    [attr.aria-invalid]="nomeCtrl.invalid && (nomeCtrl.touched || perfilForm.submitted) ? 'true' : 'false'"
                     aria-describedby="erroPerfilNome"
                   />
-                  @if (nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || perfilForm.submitted)) {
+                  @if (nomeCtrl.invalid && (nomeCtrl.touched || perfilForm.submitted)) {
                     <p id="erroPerfilNome" class="msg-validacao-erro" role="alert">
                       Use apenas letras e espaços (mín. 2 caracteres).
                     </p>
@@ -299,12 +298,11 @@
                     [(ngModel)]="nomeUsuario"
                     #usuarioCtrl="ngModel"
                     class="campo-pill-preto perfil-input"
-                    [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || perfilForm.submitted)"
-                    [class.campo-valido]="usuarioCtrl.valid && usuarioCtrl.dirty"
-                    [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || perfilForm.submitted) ? 'true' : 'false'"
+                    [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.touched || perfilForm.submitted)"
+                    [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.touched || perfilForm.submitted) ? 'true' : 'false'"
                     aria-describedby="erroPerfilUsuario"
                   />
-                  @if (usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || perfilForm.submitted)) {
+                  @if (usuarioCtrl.invalid && (usuarioCtrl.touched || perfilForm.submitted)) {
                     <p id="erroPerfilUsuario" class="msg-validacao-erro" role="alert">
                       Use 3 a 30 caracteres (letras, números, ponto, traço ou sublinhado).
                     </p>
@@ -322,12 +320,11 @@
                     [(ngModel)]="email"
                     #emailCtrl="ngModel"
                     class="campo-pill-preto perfil-input"
-                    [class.campo-invalido]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || perfilForm.submitted)"
-                    [class.campo-valido]="emailCtrl.valid && emailCtrl.dirty"
-                    [attr.aria-invalid]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || perfilForm.submitted) ? 'true' : 'false'"
+                    [class.campo-invalido]="emailCtrl.invalid && (emailCtrl.touched || perfilForm.submitted)"
+                    [attr.aria-invalid]="emailCtrl.invalid && (emailCtrl.touched || perfilForm.submitted) ? 'true' : 'false'"
                     aria-describedby="erroPerfilEmail"
                   />
-                  @if (emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || perfilForm.submitted)) {
+                  @if (emailCtrl.invalid && (emailCtrl.touched || perfilForm.submitted)) {
                     <p id="erroPerfilEmail" class="msg-validacao-erro" role="alert">
                       Informe um endereço de e-mail válido (ex: nome@dominio.com).
                     </p>
@@ -397,12 +394,11 @@
                         [(ngModel)]="senhaAtual"
                         #senhaAtualCtrl="ngModel"
                         class="campo-pill-preto perfil-input"
-                        [class.campo-invalido]="senhaAtualCtrl.invalid && (senhaAtualCtrl.dirty || senhaAtualCtrl.touched || senhaForm.submitted)"
-                        [class.campo-valido]="senhaAtualCtrl.valid && senhaAtualCtrl.dirty"
-                        [attr.aria-invalid]="senhaAtualCtrl.invalid && (senhaAtualCtrl.dirty || senhaAtualCtrl.touched || senhaForm.submitted) ? 'true' : 'false'"
+                        [class.campo-invalido]="senhaAtualCtrl.invalid && (senhaAtualCtrl.touched || senhaForm.submitted)"
+                        [attr.aria-invalid]="senhaAtualCtrl.invalid && (senhaAtualCtrl.touched || senhaForm.submitted) ? 'true' : 'false'"
                         aria-describedby="erroPerfilSenhaAtual"
                       />
-                      @if (senhaAtualCtrl.invalid && (senhaAtualCtrl.dirty || senhaAtualCtrl.touched || senhaForm.submitted)) {
+                      @if (senhaAtualCtrl.invalid && (senhaAtualCtrl.touched || senhaForm.submitted)) {
                         <p id="erroPerfilSenhaAtual" class="msg-validacao-erro" role="alert">
                           Informe sua senha atual.
                         </p>
@@ -423,9 +419,8 @@
                           [(ngModel)]="novaSenha"
                           #novaSenhaCtrl="ngModel"
                           class="campo-pill-preto perfil-input perfil-input-senha"
-                          [class.campo-invalido]="novaSenhaCtrl.invalid && (novaSenhaCtrl.dirty || novaSenhaCtrl.touched || senhaForm.submitted)"
-                          [class.campo-valido]="novaSenhaCtrl.valid && novaSenhaCtrl.dirty"
-                          [attr.aria-invalid]="novaSenhaCtrl.invalid && (novaSenhaCtrl.dirty || novaSenhaCtrl.touched || senhaForm.submitted) ? 'true' : 'false'"
+                          [class.campo-invalido]="novaSenhaCtrl.invalid && (novaSenhaCtrl.touched || senhaForm.submitted)"
+                          [attr.aria-invalid]="novaSenhaCtrl.invalid && (novaSenhaCtrl.touched || senhaForm.submitted) ? 'true' : 'false'"
                           aria-describedby="erroPerfilNovaSenha reqPerfilNovaSenha"
                         />
                         <button
@@ -465,7 +460,7 @@
                           {{ requisitosNovaSenha.hasNoSpaces ? '✓' : '•' }} Sem espaços
                         </li>
                       </ul>
-                      @if (novaSenhaCtrl.invalid && (novaSenhaCtrl.dirty || novaSenhaCtrl.touched || senhaForm.submitted)) {
+                      @if (novaSenhaCtrl.invalid && (novaSenhaCtrl.touched || senhaForm.submitted)) {
                         <p id="erroPerfilNovaSenha" class="msg-validacao-erro" role="alert">
                           A nova senha precisa cumprir todos os requisitos acima.
                         </p>
@@ -485,12 +480,11 @@
                         [(ngModel)]="confirmarNovaSenha"
                         #confirmarSenhaCtrl="ngModel"
                         class="campo-pill-preto perfil-input"
-                        [class.campo-invalido]="confirmarSenhaCtrl.invalid && (confirmarSenhaCtrl.dirty || confirmarSenhaCtrl.touched || senhaForm.submitted)"
-                        [class.campo-valido]="confirmarSenhaCtrl.valid && confirmarSenhaCtrl.dirty"
-                        [attr.aria-invalid]="confirmarSenhaCtrl.invalid && (confirmarSenhaCtrl.dirty || confirmarSenhaCtrl.touched || senhaForm.submitted) ? 'true' : 'false'"
+                        [class.campo-invalido]="confirmarSenhaCtrl.invalid && (confirmarSenhaCtrl.touched || senhaForm.submitted)"
+                        [attr.aria-invalid]="confirmarSenhaCtrl.invalid && (confirmarSenhaCtrl.touched || senhaForm.submitted) ? 'true' : 'false'"
                         aria-describedby="erroPerfilConfirmarSenha"
                       />
-                      @if (confirmarSenhaCtrl.invalid && (confirmarSenhaCtrl.dirty || confirmarSenhaCtrl.touched || senhaForm.submitted)) {
+                      @if (confirmarSenhaCtrl.invalid && (confirmarSenhaCtrl.touched || senhaForm.submitted)) {
                         <p id="erroPerfilConfirmarSenha" class="msg-validacao-erro" role="alert">
                           @if (confirmarSenhaCtrl.errors?.['required']) {
                             Confirme a nova senha.

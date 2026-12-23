@@ -61,12 +61,12 @@
 }
 
 .plano-card:focus-visible {
-  outline: 3px solid #fdfba9;
+  outline: 3px solid var(--cor-roxo);
   outline-offset: 4px;
 }
 
 .plano-selecionado {
-  outline: 3px solid #f7f6e6;
+  outline: 3px solid var(--cor-roxo);
   outline-offset: 3px;
 }
 

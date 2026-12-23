@@ -101,10 +101,9 @@
                       class="busca-cep-input"
                       [(ngModel)]="termoCepEndereco"
                       #cepCtrl="ngModel"
-                      [class.campo-invalido]="cepCtrl.invalid && (cepCtrl.dirty || cepCtrl.touched || cepForm.submitted)"
-                      [class.campo-valido]="cepCtrl.valid && cepCtrl.dirty"
-                      [attr.aria-invalid]="cepCtrl.invalid && (cepCtrl.dirty || cepCtrl.touched || cepForm.submitted) ? 'true' : 'false'"
-                      [attr.aria-describedby]="cepCtrl.invalid && (cepCtrl.dirty || cepCtrl.touched || cepForm.submitted) ? 'erroCepValidacao' : null"
+                      [class.campo-invalido]="cepCtrl.invalid && (cepCtrl.touched || cepForm.submitted)"
+                      [attr.aria-invalid]="cepCtrl.invalid && (cepCtrl.touched || cepForm.submitted) ? 'true' : 'false'"
+                      [attr.aria-describedby]="cepCtrl.invalid && (cepCtrl.touched || cepForm.submitted) ? 'erroCepValidacao' : null"
                       placeholder="Ex: 30130-010 ou Savassi, BH"
                       autocomplete="postal-code"
                     />
@@ -127,7 +126,7 @@
                       </button>
                     }
                   </div>
-                  @if (cepCtrl.invalid && (cepCtrl.dirty || cepCtrl.touched || cepForm.submitted)) {
+                  @if (cepCtrl.invalid && (cepCtrl.touched || cepForm.submitted)) {
                     <p id="erroCepValidacao" class="msg-validacao-erro" role="alert">
                       @if (cepCtrl.errors?.['required']) {
                         Informe um CEP (00000-000) ou endereço.
