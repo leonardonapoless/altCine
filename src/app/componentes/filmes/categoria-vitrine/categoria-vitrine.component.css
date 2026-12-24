@@ -77,15 +77,15 @@
 
 .cat-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-bottom: 18px; }
 
-.cat-busca-wrap {
-  position: relative;
-  flex: 1 1 260px;
-  max-width: 380px;
-  display: flex;
-  align-items: center;
-}
+.cat-busca-wrap,
+.cat-ord-wrap { position: relative; display: inline-flex; align-items: center; }
 
-.cat-busca-icone { position: absolute; left: 12px; display: inline-flex; pointer-events: none; }
+.cat-busca-wrap { flex: 1 1 260px; max-width: 380px; }
+
+.cat-busca-icone,
+.cat-ord-seta { position: absolute; pointer-events: none; }
+
+.cat-busca-icone { left: 12px; display: inline-flex; }
 
 .cat-busca-input,
 .cat-ord-select {
@@ -104,7 +104,8 @@
 .cat-busca-input::placeholder { color: #71717a; font-weight: 500; }
 :host-context(body.tema-escuro) .cat-busca-input::placeholder { color: #9e9aa8; }
 
-.cat-ord-select { padding: 0 12px; cursor: pointer; }
+.cat-ord-select { appearance: none; -webkit-appearance: none; padding: 0 36px 0 14px; cursor: pointer; }
+.cat-ord-seta { right: 12px; color: var(--cor-texto-principal); }
 
 .cat-busca-input:focus,
 .cat-ord-select:focus {
