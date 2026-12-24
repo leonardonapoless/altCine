@@ -88,7 +88,14 @@
           <form #filmeForm="ngForm" (ngSubmit)="salvarFilme(filmeForm)" novalidate>
             <div class="row g-3">
               <div class="col-12">
-                <label for="filmeTitulo" class="campo-label">Título</label>
+                <div class="campo-topo-linha">
+                  <label for="filmeTitulo" class="campo-label">Título</label>
+                  @if (tituloCtrl.invalid && (tituloCtrl.touched || filmeForm.submitted)) {
+                    <span id="erroFilmeTitulo" class="msg-validacao-erro" role="alert">
+                      Mín. 2 caracteres
+                    </span>
+                  }
+                </div>
                 <input
                   id="filmeTitulo"
                   type="text"
@@ -101,17 +108,19 @@
                   class="crud-input"
                   [class.campo-invalido]="tituloCtrl.invalid && (tituloCtrl.touched || filmeForm.submitted)"
                   [attr.aria-invalid]="tituloCtrl.invalid && (tituloCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroFilmeTitulo"
+                  [attr.aria-describedby]="tituloCtrl.invalid && (tituloCtrl.touched || filmeForm.submitted) ? 'erroFilmeTitulo' : null"
                 />
-                @if (tituloCtrl.invalid && (tituloCtrl.touched || filmeForm.submitted)) {
-                  <p id="erroFilmeTitulo" class="msg-validacao-erro" role="alert">
-                    Informe o título com pelo menos 2 caracteres.
-                  </p>
-                }
               </div>
 
               <div class="col-12 col-sm-6">
-                <label for="filmeDiretor" class="campo-label">Direção</label>
+                <div class="campo-topo-linha">
+                  <label for="filmeDiretor" class="campo-label">Direção</label>
+                  @if (diretorCtrl.invalid && (diretorCtrl.touched || filmeForm.submitted)) {
+                    <span id="erroFilmeDiretor" class="msg-validacao-erro" role="alert">
+                      Mín. 2 caracteres
+                    </span>
+                  }
+                </div>
                 <input
                   id="filmeDiretor"
                   type="text"
@@ -124,17 +133,19 @@
                   class="crud-input"
                   [class.campo-invalido]="diretorCtrl.invalid && (diretorCtrl.touched || filmeForm.submitted)"
                   [attr.aria-invalid]="diretorCtrl.invalid && (diretorCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroFilmeDiretor"
+                  [attr.aria-describedby]="diretorCtrl.invalid && (diretorCtrl.touched || filmeForm.submitted) ? 'erroFilmeDiretor' : null"
                 />
-                @if (diretorCtrl.invalid && (diretorCtrl.touched || filmeForm.submitted)) {
-                  <p id="erroFilmeDiretor" class="msg-validacao-erro" role="alert">
-                    Informe a direção (mín. 2 caracteres).
-                  </p>
-                }
               </div>
 
               <div class="col-12 col-sm-6">
-                <label for="filmePais" class="campo-label">País</label>
+                <div class="campo-topo-linha">
+                  <label for="filmePais" class="campo-label">País</label>
+                  @if (paisCtrl.invalid && (paisCtrl.touched || filmeForm.submitted)) {
+                    <span id="erroFilmePais" class="msg-validacao-erro" role="alert">
+                      Mín. 2 caracteres
+                    </span>
+                  }
+                </div>
                 <input
                   id="filmePais"
                   type="text"
@@ -147,17 +158,19 @@
                   class="crud-input"
                   [class.campo-invalido]="paisCtrl.invalid && (paisCtrl.touched || filmeForm.submitted)"
                   [attr.aria-invalid]="paisCtrl.invalid && (paisCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroFilmePais"
+                  [attr.aria-describedby]="paisCtrl.invalid && (paisCtrl.touched || filmeForm.submitted) ? 'erroFilmePais' : null"
                 />
-                @if (paisCtrl.invalid && (paisCtrl.touched || filmeForm.submitted)) {
-                  <p id="erroFilmePais" class="msg-validacao-erro" role="alert">
-                    Informe o país (mín. 2 caracteres).
-                  </p>
-                }
               </div>
 
               <div class="col-6 col-sm-4">
-                <label for="filmeDuracao" class="campo-label">Duração (min)</label>
+                <div class="campo-topo-linha">
+                  <label for="filmeDuracao" class="campo-label">Duração (min)</label>
+                  @if (duracaoCtrl.invalid && (duracaoCtrl.touched || filmeForm.submitted)) {
+                    <span id="erroFilmeDuracao" class="msg-validacao-erro" role="alert">
+                      1 a 600 min
+                    </span>
+                  }
+                </div>
                 <input
                   id="filmeDuracao"
                   type="number"
@@ -170,13 +183,8 @@
                   class="crud-input"
                   [class.campo-invalido]="duracaoCtrl.invalid && (duracaoCtrl.touched || filmeForm.submitted)"
                   [attr.aria-invalid]="duracaoCtrl.invalid && (duracaoCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroFilmeDuracao"
+                  [attr.aria-describedby]="duracaoCtrl.invalid && (duracaoCtrl.touched || filmeForm.submitted) ? 'erroFilmeDuracao' : null"
                 />
-                @if (duracaoCtrl.invalid && (duracaoCtrl.touched || filmeForm.submitted)) {
-                  <p id="erroFilmeDuracao" class="msg-validacao-erro" role="alert">
-                    Entre 1 e 600 min.
-                  </p>
-                }
               </div>
 
               <div class="col-6 col-sm-4">
@@ -217,7 +225,14 @@
               </div>
 
               <div class="col-4">
-                <label for="filmeDia" class="campo-label">Dia</label>
+                <div class="campo-topo-linha">
+                  <label for="filmeDia" class="campo-label">Dia</label>
+                  @if (diaCtrl.invalid && (diaCtrl.touched || filmeForm.submitted)) {
+                    <span id="erroFilmeDia" class="msg-validacao-erro" role="alert">
+                      01 a 31
+                    </span>
+                  }
+                </div>
                 <input
                   id="filmeDia"
                   type="text"
@@ -230,17 +245,19 @@
                   class="crud-input"
                   [class.campo-invalido]="diaCtrl.invalid && (diaCtrl.touched || filmeForm.submitted)"
                   [attr.aria-invalid]="diaCtrl.invalid && (diaCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroFilmeDia"
+                  [attr.aria-describedby]="diaCtrl.invalid && (diaCtrl.touched || filmeForm.submitted) ? 'erroFilmeDia' : null"
                 />
-                @if (diaCtrl.invalid && (diaCtrl.touched || filmeForm.submitted)) {
-                  <p id="erroFilmeDia" class="msg-validacao-erro" role="alert">
-                    01 a 31.
-                  </p>
-                }
               </div>
 
               <div class="col-4">
-                <label for="filmeMes" class="campo-label">Mês</label>
+                <div class="campo-topo-linha">
+                  <label for="filmeMes" class="campo-label">Mês</label>
+                  @if (mesCtrl.invalid && (mesCtrl.touched || filmeForm.submitted)) {
+                    <span id="erroFilmeMes" class="msg-validacao-erro" role="alert">
+                      01 a 12
+                    </span>
+                  }
+                </div>
                 <input
                   id="filmeMes"
                   type="text"
@@ -253,17 +270,19 @@
                   class="crud-input"
                   [class.campo-invalido]="mesCtrl.invalid && (mesCtrl.touched || filmeForm.submitted)"
                   [attr.aria-invalid]="mesCtrl.invalid && (mesCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroFilmeMes"
+                  [attr.aria-describedby]="mesCtrl.invalid && (mesCtrl.touched || filmeForm.submitted) ? 'erroFilmeMes' : null"
                 />
-                @if (mesCtrl.invalid && (mesCtrl.touched || filmeForm.submitted)) {
-                  <p id="erroFilmeMes" class="msg-validacao-erro" role="alert">
-                    01 a 12.
-                  </p>
-                }
               </div>
 
               <div class="col-4">
-                <label for="filmeAno" class="campo-label">Ano</label>
+                <div class="campo-topo-linha">
+                  <label for="filmeAno" class="campo-label">Ano</label>
+                  @if (anoCtrl.invalid && (anoCtrl.touched || filmeForm.submitted)) {
+                    <span id="erroFilmeAno" class="msg-validacao-erro" role="alert">
+                      Ano inválido
+                    </span>
+                  }
+                </div>
                 <input
                   id="filmeAno"
                   type="text"
@@ -276,17 +295,19 @@
                   class="crud-input"
                   [class.campo-invalido]="anoCtrl.invalid && (anoCtrl.touched || filmeForm.submitted)"
                   [attr.aria-invalid]="anoCtrl.invalid && (anoCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroFilmeAno"
+                  [attr.aria-describedby]="anoCtrl.invalid && (anoCtrl.touched || filmeForm.submitted) ? 'erroFilmeAno' : null"
                 />
-                @if (anoCtrl.invalid && (anoCtrl.touched || filmeForm.submitted)) {
-                  <p id="erroFilmeAno" class="msg-validacao-erro" role="alert">
-                    Ano 19xx/20xx.
-                  </p>
-                }
               </div>
 
               <div class="col-12 col-sm-6">
-                <label for="filmeCapa" class="campo-label">Imagem Capa</label>
+                <div class="campo-topo-linha">
+                  <label for="filmeCapa" class="campo-label">Imagem Capa</label>
+                  @if (capaCtrl.invalid && (capaCtrl.touched || filmeForm.submitted)) {
+                    <span id="erroFilmeCapa" class="msg-validacao-erro" role="alert">
+                      URL ou img/...
+                    </span>
+                  }
+                </div>
                 <input
                   id="filmeCapa"
                   type="text"
@@ -298,13 +319,8 @@
                   class="crud-input"
                   [class.campo-invalido]="capaCtrl.invalid && (capaCtrl.touched || filmeForm.submitted)"
                   [attr.aria-invalid]="capaCtrl.invalid && (capaCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroFilmeCapa"
+                  [attr.aria-describedby]="capaCtrl.invalid && (capaCtrl.touched || filmeForm.submitted) ? 'erroFilmeCapa' : null"
                 />
-                @if (capaCtrl.invalid && (capaCtrl.touched || filmeForm.submitted)) {
-                  <p id="erroFilmeCapa" class="msg-validacao-erro" role="alert">
-                    Informe uma URL http(s) ou caminho local (img/...).
-                  </p>
-                }
                 <button
                   type="button"
                   class="crud-btn-secundario mt-2"
@@ -316,7 +332,14 @@
               </div>
 
               <div class="col-12 col-sm-6">
-                <label for="filmeTrailerImg" class="campo-label">Imagem Trailer</label>
+                <div class="campo-topo-linha">
+                  <label for="filmeTrailerImg" class="campo-label">Imagem Trailer</label>
+                  @if (trailerCtrl.invalid && (trailerCtrl.touched || filmeForm.submitted)) {
+                    <span id="erroFilmeTrailerImg" class="msg-validacao-erro" role="alert">
+                      URL ou img/...
+                    </span>
+                  }
+                </div>
                 <input
                   id="filmeTrailerImg"
                   type="text"
@@ -328,17 +351,19 @@
                   class="crud-input"
                   [class.campo-invalido]="trailerCtrl.invalid && (trailerCtrl.touched || filmeForm.submitted)"
                   [attr.aria-invalid]="trailerCtrl.invalid && (trailerCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroFilmeTrailerImg"
+                  [attr.aria-describedby]="trailerCtrl.invalid && (trailerCtrl.touched || filmeForm.submitted) ? 'erroFilmeTrailerImg' : null"
                 />
-                @if (trailerCtrl.invalid && (trailerCtrl.touched || filmeForm.submitted)) {
-                  <p id="erroFilmeTrailerImg" class="msg-validacao-erro" role="alert">
-                    Informe uma URL http(s) ou caminho local (img/...).
-                  </p>
-                }
               </div>
 
               <div class="col-12">
-                <label for="filmeYoutube" class="campo-label">YouTube ID ou URL (opcional)</label>
+                <div class="campo-topo-linha">
+                  <label for="filmeYoutube" class="campo-label">YouTube ID ou URL (opcional)</label>
+                  @if (youtubeCtrl.invalid && (youtubeCtrl.touched || filmeForm.submitted)) {
+                    <span id="erroFilmeYoutube" class="msg-validacao-erro" role="alert">
+                      ID ou link inválido
+                    </span>
+                  }
+                </div>
                 <input
                   id="filmeYoutube"
                   type="text"
@@ -351,17 +376,19 @@
                   class="crud-input"
                   [class.campo-invalido]="youtubeCtrl.invalid && (youtubeCtrl.touched || filmeForm.submitted)"
                   [attr.aria-invalid]="youtubeCtrl.invalid && (youtubeCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroFilmeYoutube"
+                  [attr.aria-describedby]="youtubeCtrl.invalid && (youtubeCtrl.touched || filmeForm.submitted) ? 'erroFilmeYoutube' : null"
                 />
-                @if (youtubeCtrl.invalid && (youtubeCtrl.touched || filmeForm.submitted)) {
-                  <p id="erroFilmeYoutube" class="msg-validacao-erro" role="alert">
-                    ID do YouTube inválido (11 caracteres ou link válido).
-                  </p>
-                }
               </div>
 
               <div class="col-12">
-                <label for="filmeResenha" class="campo-label">Resenha</label>
+                <div class="campo-topo-linha">
+                  <label for="filmeResenha" class="campo-label">Resenha</label>
+                  @if (resenhaCtrl.invalid && (resenhaCtrl.touched || filmeForm.submitted)) {
+                    <span id="erroFilmeResenha" class="msg-validacao-erro" role="alert">
+                      Mín. 15 caracteres
+                    </span>
+                  }
+                </div>
                 <textarea
                   id="filmeResenha"
                   name="resenha"
@@ -374,13 +401,8 @@
                   class="crud-textarea"
                   [class.campo-invalido]="resenhaCtrl.invalid && (resenhaCtrl.touched || filmeForm.submitted)"
                   [attr.aria-invalid]="resenhaCtrl.invalid && (resenhaCtrl.touched || filmeForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroFilmeResenha"
+                  [attr.aria-describedby]="resenhaCtrl.invalid && (resenhaCtrl.touched || filmeForm.submitted) ? 'erroFilmeResenha' : null"
                 ></textarea>
-                @if (resenhaCtrl.invalid && (resenhaCtrl.touched || filmeForm.submitted)) {
-                  <p id="erroFilmeResenha" class="msg-validacao-erro" role="alert">
-                    A resenha precisa ter pelo menos 15 caracteres.
-                  </p>
-                }
               </div>
 
               <div class="col-12">
@@ -524,7 +546,14 @@
           <form #sessaoForm="ngForm" (ngSubmit)="salvarSessao(sessaoForm)" novalidate>
             <div class="row g-3">
               <div class="col-12">
-                <label for="sessaoFilmeId" class="campo-label">Filme</label>
+                <div class="campo-topo-linha">
+                  <label for="sessaoFilmeId" class="campo-label">Filme</label>
+                  @if (sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.touched || sessaoForm.submitted)) {
+                    <span id="erroSessaoFilme" class="msg-validacao-erro" role="alert">
+                      Obrigatório
+                    </span>
+                  }
+                </div>
                 <select
                   id="sessaoFilmeId"
                   name="filmeId"
@@ -534,22 +563,24 @@
                   class="crud-select"
                   [class.campo-invalido]="sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.touched || sessaoForm.submitted)"
                   [attr.aria-invalid]="sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroSessaoFilme"
+                  [attr.aria-describedby]="sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.touched || sessaoForm.submitted) ? 'erroSessaoFilme' : null"
                 >
                   <option value="" disabled>Selecione um filme</option>
                   @for (filme of filmes; track filme.id ?? filme.titulo) {
                     <option [value]="filme.id">{{ filme.titulo }}</option>
                   }
                 </select>
-                @if (sessaoFilmeCtrl.invalid && (sessaoFilmeCtrl.touched || sessaoForm.submitted)) {
-                  <p id="erroSessaoFilme" class="msg-validacao-erro" role="alert">
-                    Selecione um filme.
-                  </p>
-                }
               </div>
 
               <div class="col-4">
-                <label for="sessaoEstado" class="campo-label">UF</label>
+                <div class="campo-topo-linha">
+                  <label for="sessaoEstado" class="campo-label">UF</label>
+                  @if (estadoCtrl.invalid && (estadoCtrl.touched || sessaoForm.submitted)) {
+                    <span id="erroSessaoEstado" class="msg-validacao-erro" role="alert">
+                      UF inválida
+                    </span>
+                  }
+                </div>
                 <input
                   id="sessaoEstado"
                   type="text"
@@ -563,17 +594,19 @@
                   class="crud-input"
                   [class.campo-invalido]="estadoCtrl.invalid && (estadoCtrl.touched || sessaoForm.submitted)"
                   [attr.aria-invalid]="estadoCtrl.invalid && (estadoCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroSessaoEstado"
+                  [attr.aria-describedby]="estadoCtrl.invalid && (estadoCtrl.touched || sessaoForm.submitted) ? 'erroSessaoEstado' : null"
                 />
-                @if (estadoCtrl.invalid && (estadoCtrl.touched || sessaoForm.submitted)) {
-                  <p id="erroSessaoEstado" class="msg-validacao-erro" role="alert">
-                    UF brasileira válida (ex: MG, SP).
-                  </p>
-                }
               </div>
 
               <div class="col-8">
-                <label for="sessaoCidade" class="campo-label">Cidade</label>
+                <div class="campo-topo-linha">
+                  <label for="sessaoCidade" class="campo-label">Cidade</label>
+                  @if (cidadeCtrl.invalid && (cidadeCtrl.touched || sessaoForm.submitted)) {
+                    <span id="erroSessaoCidade" class="msg-validacao-erro" role="alert">
+                      Obrigatória
+                    </span>
+                  }
+                </div>
                 <input
                   id="sessaoCidade"
                   type="text"
@@ -586,17 +619,19 @@
                   class="crud-input"
                   [class.campo-invalido]="cidadeCtrl.invalid && (cidadeCtrl.touched || sessaoForm.submitted)"
                   [attr.aria-invalid]="cidadeCtrl.invalid && (cidadeCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroSessaoCidade"
+                  [attr.aria-describedby]="cidadeCtrl.invalid && (cidadeCtrl.touched || sessaoForm.submitted) ? 'erroSessaoCidade' : null"
                 />
-                @if (cidadeCtrl.invalid && (cidadeCtrl.touched || sessaoForm.submitted)) {
-                  <p id="erroSessaoCidade" class="msg-validacao-erro" role="alert">
-                    Informe a cidade.
-                  </p>
-                }
               </div>
 
               <div class="col-12">
-                <label for="sessaoCinema" class="campo-label">Cinema</label>
+                <div class="campo-topo-linha">
+                  <label for="sessaoCinema" class="campo-label">Cinema</label>
+                  @if (cinemaCtrl.invalid && (cinemaCtrl.touched || sessaoForm.submitted)) {
+                    <span id="erroSessaoCinema" class="msg-validacao-erro" role="alert">
+                      Obrigatório
+                    </span>
+                  }
+                </div>
                 <input
                   id="sessaoCinema"
                   type="text"
@@ -609,17 +644,19 @@
                   class="crud-input"
                   [class.campo-invalido]="cinemaCtrl.invalid && (cinemaCtrl.touched || sessaoForm.submitted)"
                   [attr.aria-invalid]="cinemaCtrl.invalid && (cinemaCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroSessaoCinema"
+                  [attr.aria-describedby]="cinemaCtrl.invalid && (cinemaCtrl.touched || sessaoForm.submitted) ? 'erroSessaoCinema' : null"
                 />
-                @if (cinemaCtrl.invalid && (cinemaCtrl.touched || sessaoForm.submitted)) {
-                  <p id="erroSessaoCinema" class="msg-validacao-erro" role="alert">
-                    Informe o nome do cinema.
-                  </p>
-                }
               </div>
 
               <div class="col-12">
-                <label for="sessaoEndereco" class="campo-label">Endereço</label>
+                <div class="campo-topo-linha">
+                  <label for="sessaoEndereco" class="campo-label">Endereço</label>
+                  @if (enderecoCtrl.invalid && (enderecoCtrl.touched || sessaoForm.submitted)) {
+                    <span id="erroSessaoEndereco" class="msg-validacao-erro" role="alert">
+                      Mín. 4 caracteres
+                    </span>
+                  }
+                </div>
                 <input
                   id="sessaoEndereco"
                   type="text"
@@ -632,17 +669,19 @@
                   class="crud-input"
                   [class.campo-invalido]="enderecoCtrl.invalid && (enderecoCtrl.touched || sessaoForm.submitted)"
                   [attr.aria-invalid]="enderecoCtrl.invalid && (enderecoCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroSessaoEndereco"
+                  [attr.aria-describedby]="enderecoCtrl.invalid && (enderecoCtrl.touched || sessaoForm.submitted) ? 'erroSessaoEndereco' : null"
                 />
-                @if (enderecoCtrl.invalid && (enderecoCtrl.touched || sessaoForm.submitted)) {
-                  <p id="erroSessaoEndereco" class="msg-validacao-erro" role="alert">
-                    Informe o endereço (mín. 4 caracteres).
-                  </p>
-                }
               </div>
 
               <div class="col-6 col-sm-4">
-                <label for="sessaoHorario" class="campo-label">Horário</label>
+                <div class="campo-topo-linha">
+                  <label for="sessaoHorario" class="campo-label">Horário</label>
+                  @if (horarioCtrl.invalid && (horarioCtrl.touched || sessaoForm.submitted)) {
+                    <span id="erroSessaoHorario" class="msg-validacao-erro" role="alert">
+                      Ex: 19h30
+                    </span>
+                  }
+                </div>
                 <input
                   id="sessaoHorario"
                   type="text"
@@ -655,17 +694,19 @@
                   class="crud-input"
                   [class.campo-invalido]="horarioCtrl.invalid && (horarioCtrl.touched || sessaoForm.submitted)"
                   [attr.aria-invalid]="horarioCtrl.invalid && (horarioCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroSessaoHorario"
+                  [attr.aria-describedby]="horarioCtrl.invalid && (horarioCtrl.touched || sessaoForm.submitted) ? 'erroSessaoHorario' : null"
                 />
-                @if (horarioCtrl.invalid && (horarioCtrl.touched || sessaoForm.submitted)) {
-                  <p id="erroSessaoHorario" class="msg-validacao-erro" role="alert">
-                    Use HHhMM ou HH:MM (ex: 19h30).
-                  </p>
-                }
               </div>
 
               <div class="col-6 col-sm-4">
-                <label for="sessaoFormato" class="campo-label">Formato</label>
+                <div class="campo-topo-linha">
+                  <label for="sessaoFormato" class="campo-label">Formato</label>
+                  @if (formatoCtrl.invalid && (formatoCtrl.touched || sessaoForm.submitted)) {
+                    <span id="erroSessaoFormato" class="msg-validacao-erro" role="alert">
+                      Obrigatório
+                    </span>
+                  }
+                </div>
                 <input
                   id="sessaoFormato"
                   type="text"
@@ -679,17 +720,19 @@
                   class="crud-input"
                   [class.campo-invalido]="formatoCtrl.invalid && (formatoCtrl.touched || sessaoForm.submitted)"
                   [attr.aria-invalid]="formatoCtrl.invalid && (formatoCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroSessaoFormato"
+                  [attr.aria-describedby]="formatoCtrl.invalid && (formatoCtrl.touched || sessaoForm.submitted) ? 'erroSessaoFormato' : null"
                 />
-                @if (formatoCtrl.invalid && (formatoCtrl.touched || sessaoForm.submitted)) {
-                  <p id="erroSessaoFormato" class="msg-validacao-erro" role="alert">
-                    Obrigatório.
-                  </p>
-                }
               </div>
 
               <div class="col-12 col-sm-4">
-                <label for="sessaoDistancia" class="campo-label">Distância (km)</label>
+                <div class="campo-topo-linha">
+                  <label for="sessaoDistancia" class="campo-label">Distância (km)</label>
+                  @if (distanciaCtrl.invalid && (distanciaCtrl.touched || sessaoForm.submitted)) {
+                    <span id="erroSessaoDistancia" class="msg-validacao-erro" role="alert">
+                      1 a 500 km
+                    </span>
+                  }
+                </div>
                 <input
                   id="sessaoDistancia"
                   type="number"
@@ -702,13 +745,8 @@
                   class="crud-input"
                   [class.campo-invalido]="distanciaCtrl.invalid && (distanciaCtrl.touched || sessaoForm.submitted)"
                   [attr.aria-invalid]="distanciaCtrl.invalid && (distanciaCtrl.touched || sessaoForm.submitted) ? 'true' : 'false'"
-                  aria-describedby="erroSessaoDistancia"
+                  [attr.aria-describedby]="distanciaCtrl.invalid && (distanciaCtrl.touched || sessaoForm.submitted) ? 'erroSessaoDistancia' : null"
                 />
-                @if (distanciaCtrl.invalid && (distanciaCtrl.touched || sessaoForm.submitted)) {
-                  <p id="erroSessaoDistancia" class="msg-validacao-erro" role="alert">
-                    Entre 1 e 500 km.
-                  </p>
-                }
               </div>
             </div>
 

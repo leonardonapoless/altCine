@@ -4,8 +4,6 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { UsuarioService } from '../../servicos/usuario.service';
 import { VALIDACAO_DIRECTIVES } from '../../validadores/validacao.directives';
 import {
-  PasswordRequirements,
-  evaluatePasswordStrength,
   isValidEmail,
   isValidFullName,
   isValidPassword,
@@ -52,10 +50,6 @@ export class CadastroComponent implements OnInit {
     });
   }
 
-  get requisitosSenha(): PasswordRequirements {
-    return evaluatePasswordStrength(this.senha);
-  }
-
   alternarMostrarSenha(): void {
     this.mostrarSenha = !this.mostrarSenha;
   }
@@ -79,8 +73,7 @@ export class CadastroComponent implements OnInit {
 
     if (form?.invalid || !this.isFormValid()) {
       form?.control.markAllAsTouched();
-      this.erro =
-        'Preencha todos os campos corretamente. A senha deve ter 8+ caracteres com maiúscula, minúscula, número e símbolo.';
+      this.erro = 'Revise os campos destacados.';
       return;
     }
 

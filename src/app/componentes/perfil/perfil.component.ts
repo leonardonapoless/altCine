@@ -9,8 +9,6 @@ import { ReviewService } from '../../servicos/review.service';
 import { UsuarioService } from '../../servicos/usuario.service';
 import { VALIDACAO_DIRECTIVES } from '../../validadores/validacao.directives';
 import {
-  PasswordRequirements,
-  evaluatePasswordStrength,
   isValidHttpUrl,
   isValidPassword
 } from '../../validadores/validacao.util';
@@ -73,10 +71,6 @@ export class PerfilComponent implements OnInit {
 
   get isAdmin(): boolean {
     return this.usuarioService.isAdmin(this.usuarioLogado);
-  }
-
-  get requisitosNovaSenha(): PasswordRequirements {
-    return evaluatePasswordStrength(this.novaSenha);
   }
 
   ngOnInit(): void {
@@ -444,8 +438,7 @@ export class PerfilComponent implements OnInit {
     }
 
     if (!isValidPassword(this.novaSenha)) {
-      this.erroSenha =
-        'A nova senha deve ter 8+ caracteres com maiúscula, minúscula, número, símbolo e sem espaços.';
+      this.erroSenha = 'Senha precisa de 8+ caracteres (Aa, 0-9 e símbolo).';
       return;
     }
 

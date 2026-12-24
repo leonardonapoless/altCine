@@ -241,7 +241,14 @@
                 </div>
 
                 <div class="mb-3">
-                  <label for="reviewTexto" class="detalhe-mesa-label">Sua crítica</label>
+                  <div class="campo-topo-linha">
+                    <label for="reviewTexto" class="detalhe-mesa-label">Sua crítica</label>
+                    @if ((textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.touched || reviewForm.submitted)) {
+                      <span id="erroReviewTexto" class="msg-validacao-erro" role="alert">
+                        Mín. 10 caracteres
+                      </span>
+                    }
+                  </div>
                   <textarea
                     id="reviewTexto"
                     name="texto"
@@ -256,12 +263,7 @@
                     placeholder="Conte o que achou da direção, fotografia ou ritmo (mínimo 10 caracteres)..."
                     [class.campo-invalido]="(textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.touched || reviewForm.submitted)"
                     [attr.aria-invalid]="(textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.touched || reviewForm.submitted) ? 'true' : 'false'"
-                    aria-describedby="erroReviewTexto contadorReviewTexto"></textarea>
-                  @if ((textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.touched || reviewForm.submitted)) {
-                    <p id="erroReviewTexto" class="msg-validacao-erro" role="alert">
-                      O review precisa ter pelo menos 10 caracteres.
-                    </p>
-                  }
+                    [attr.aria-describedby]="(textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.touched || reviewForm.submitted) ? 'erroReviewTexto contadorReviewTexto' : 'contadorReviewTexto'"></textarea>
                   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2">
                     <p id="contadorReviewTexto" class="detalhe-contador mb-0">
                       {{ textoReview.trim().length }}/400 caracteres

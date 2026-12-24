@@ -66,6 +66,15 @@
                   [class.sugestao-contador-alerta]="sugestaoTexto.length > 450">
                   {{ sugestaoTexto.length }}/{{ limiteCaracteres }}
                 </span>
+                @if (shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.touched)) {
+                  <span id="erroSugestaoFooter" class="sugestao-erro-inline" role="alert">
+                    @if (sugestaoCtrl.errors?.['required'] || sugestaoCtrl.errors?.['textoVazio'] || sugestaoCtrl.errors?.['minlength']) {
+                      Mín. 3 caracteres
+                    } @else {
+                      Máx. 500 caracteres
+                    }
+                  </span>
+                }
               </div>
 
               <button
@@ -84,18 +93,6 @@
               </button>
             </div>
           </form>
-
-          @if (shouldShowValidationError(sugestaoCtrl.invalid, sugestaoCtrl.touched)) {
-            <p id="erroSugestaoFooter" class="msg-validacao-erro mt-2 mb-0" role="alert">
-              @if (sugestaoCtrl.errors?.['required'] || sugestaoCtrl.errors?.['textoVazio']) {
-                Escreva pelo menos 3 caracteres válidos antes de enviar.
-              } @else if (sugestaoCtrl.errors?.['minlength']) {
-                Sua sugestão deve ter ao menos 3 caracteres.
-              } @else {
-                A sugestão deve ter no máximo 500 caracteres.
-              }
-            </p>
-          }
 
           @if (sugestaoEnviada) {
             <p class="aviso-sugestao mt-2 mb-0" role="status">

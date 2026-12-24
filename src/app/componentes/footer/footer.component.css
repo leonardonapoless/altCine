@@ -166,6 +166,11 @@
   color: #b91c1c;
 }
 
+.sugestao-erro-inline {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
 .btn-enviar-sugestao {
   display: inline-flex;
   align-items: center;

@@ -921,6 +921,8 @@ body.tema-escuro .meta-detalhe-cat {
   }
 
   .auth-col-form {
+    position: relative;
+    z-index: 2;
     padding-top: 28px;
   }
 
@@ -1216,12 +1218,12 @@ body.tema-escuro .menu-usuario-arroba {
 
 .campo-invalido {
   border-color: #dc2626 !important;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22) !important;
 }
 
 body.tema-escuro .campo-invalido {
   border-color: #f87171 !important;
-  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.28);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.28) !important;
 }
 
 .campo-valido {
@@ -1286,31 +1288,62 @@ body.tema-escuro .msg-validacao-ok {
   opacity: 1;
 }
 
-.senha-requisitos {
-  list-style: none;
-  margin: 8px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  font-size: 0.78rem;
-  font-weight: 700;
+.auth-campo,
+.auth-input-linha {
+  position: relative;
 }
 
-.senha-req-item {
+.auth-erro-lado {
+  position: absolute;
+  left: calc(100% + 16px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: 215px;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.25;
+  z-index: 2;
+}
+
+@media (max-width: 1279px) {
+  .auth-erro-lado {
+    left: auto;
+    right: 2px;
+    top: auto;
+    bottom: calc(100% + 6px);
+    transform: none;
+    max-width: 58%;
+    text-align: right;
+    font-size: 0.82rem;
+  }
+}
+
+.campo-topo-linha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.campo-topo-linha > label {
+  margin-bottom: 0 !important;
+}
+
+.campo-topo-linha .msg-validacao-erro {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.detalhe-mesa-papel .msg-validacao-erro {
   color: #b91c1c;
 }
 
-.senha-req-item.senha-req-ok {
-  color: #15803d;
-}
-
-body.tema-escuro .senha-req-item {
+.caixa-localizacao .msg-validacao-erro {
   color: #fca5a5;
-}
-
-body.tema-escuro .senha-req-item.senha-req-ok {
-  color: #86efac;
 }
 
 .crud-painel {

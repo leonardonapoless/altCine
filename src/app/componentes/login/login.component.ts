@@ -37,7 +37,7 @@ export class LoginComponent {
 
     if (form?.invalid || !this.nomeUsuario.trim() || !this.senha.trim()) {
       form?.control.markAllAsTouched();
-      this.erro = 'Preencha usuário e senha válidos para continuar.';
+      this.erro = 'Preencha usuário e senha.';
       return;
     }
 

@@ -89,7 +89,18 @@
 
               <form #cepForm="ngForm" class="busca-cep-linha mb-3" (ngSubmit)="buscarPorCepOuEndereco(cepForm)" novalidate>
                 <div class="busca-cep-campo">
-                  <label for="campoCepEndereco" class="label-filtro">CEP ou endereço</label>
+                  <div class="campo-topo-linha">
+                    <label for="campoCepEndereco" class="label-filtro">CEP ou endereço</label>
+                    @if (cepCtrl.invalid && (cepCtrl.touched || cepForm.submitted)) {
+                      <span id="erroCepValidacao" class="msg-validacao-erro" role="alert">
+                        @if (cepCtrl.errors?.['required']) {
+                          Informe CEP ou endereço
+                        } @else {
+                          CEP ou endereço inválido
+                        }
+                      </span>
+                    }
+                  </div>
                   <div class="busca-cep-controles">
                     <input
                       id="campoCepEndereco"
@@ -126,15 +137,6 @@
                       </button>
                     }
                   </div>
-                  @if (cepCtrl.invalid && (cepCtrl.touched || cepForm.submitted)) {
-                    <p id="erroCepValidacao" class="msg-validacao-erro" role="alert">
-                      @if (cepCtrl.errors?.['required']) {
-                        Informe um CEP (00000-000) ou endereço.
-                      } @else {
-                        CEP inválido ou endereço muito curto (use 8 dígitos ou ao menos 3 caracteres).
-                      }
-                    </p>
-                  }
                 </div>
               </form>
 
