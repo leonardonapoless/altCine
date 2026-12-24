@@ -12,7 +12,7 @@ import { RouterLink } from '@angular/router';
 import { Filme } from '../../../Filme';
 import { Sessao } from '../../../Sessao';
 import { FilmeDestaqueComponent } from '../../home/filme-destaque/filme-destaque.component';
-import { correspondeBusca, normalizarBusca } from '../../../validadores/validacao.util';
+import { correspondeBusca } from '../../../validadores/validacao.util';
 
 interface InfoPaginaCategoria {
   titulo: string;
@@ -23,12 +23,6 @@ interface InfoPaginaCategoria {
 }
 
 export type OrdenacaoCategoria = 'curadoria' | 'recentes' | 'classicos' | 'az';
-
-export interface FiltroRapidoCategoria {
-  id: string;
-  rotulo: string;
-  predicado: (filme: Filme) => boolean;
-}
 
 @Component({
   selector: 'app-categoria-vitrine',
@@ -68,29 +62,29 @@ export class CategoriaVitrineComponent {
   private readonly paginas: Record<string, InfoPaginaCategoria> = {
     NACIONAL: {
       titulo: 'CINEMA NACIONAL',
-      descricao: 'Filmes brasileiros independentes fora do circuito comercial.',
+      descricao: 'Filmes brasileiros fora do circuito comercial.',
       icone: 'img/assets/flag-brazil.svg',
       iconeInvertido: false,
-      placeholderBusca: 'Buscar título, diretor ou ano...'
+      placeholderBusca: 'Buscar por título, diretor ou ano...'
     },
     INTERNACIONAL: {
       titulo: 'CINEMA INTERNACIONAL',
-      descricao: 'Produções independentes exibidas em festivais pelo mundo.',
+      descricao: 'Produções independentes de festivais pelo mundo.',
       icone: 'img/assets/world.svg',
       iconeInvertido: false,
-      placeholderBusca: 'Buscar título, diretor ou país...'
+      placeholderBusca: 'Buscar por título, diretor ou país...'
     },
     THROWBACKS: {
-      titulo: 'THROWBACKS CULT',
-      descricao: 'Clássicos e cult dos anos 80, 90 e 2000 de volta às salas.',
+      titulo: 'THROWBACKS',
+      descricao: 'Clássicos e cult dos anos 80, 90 e 2000.',
       icone: 'img/assets/throwback.svg',
       iconeInvertido: true,
-      placeholderBusca: 'Buscar clássico, diretor ou ano...'
+      placeholderBusca: 'Buscar por título, diretor ou ano...'
     }
   };
 
   readonly opcoesOrdenacao: ReadonlyArray<{ valor: OrdenacaoCategoria; rotulo: string }> = [
-    { valor: 'curadoria', rotulo: 'Curadoria' },
+    { valor: 'curadoria', rotulo: 'Padrão' },
     { valor: 'recentes', rotulo: 'Mais recentes' },
     { valor: 'classicos', rotulo: 'Mais antigos' },
     { valor: 'az', rotulo: 'A-Z' }
@@ -126,103 +120,9 @@ export class CategoriaVitrineComponent {
     return mapa;
   });
 
-  readonly filtrosRapidos = computed<FiltroRapidoCategoria[]>(() => {
-    const base = this.filmesBase();
-    const total = base.length;
-    const chips: FiltroRapidoCategoria[] = [
-      {
-        id: 'todos',
-        rotulo: 'Todos',
-        predicado: () => true
-      }
-    ];
-
-    if (total <= 1) {
-      return chips;
-    }
-
-    const candidatos: FiltroRapidoCategoria[] = [];
-    const sessoesMap = this.sessoesPorFilme();
-
-    const comSessao = base.filter((f) => sessoesMap.has(String(f.id))).length;
-    if (comSessao > 0 && comSessao < total) {
-      candidatos.push({
-        id: 'em-cartaz',
-        rotulo: 'Em cartaz',
-        predicado: (f) => sessoesMap.has(String(f.id))
-      });
-    }
-
-    const recentes2022 = base.filter((f) => Number(f.dataAno) >= 2022).length;
-    if (recentes2022 > 0 && recentes2022 < total) {
-      candidatos.push({
-        id: 'recentes-2022',
-        rotulo: '2022+',
-        predicado: (f) => Number(f.dataAno) >= 2022
-      });
-    }
-
-    const anos8090 = base.filter((f) => {
-      const ano = Number(f.dataAno);
-      return ano >= 1980 && ano <= 1999;
-    }).length;
-    if (anos8090 > 0 && anos8090 < total) {
-      candidatos.push({
-        id: 'anos-80-90',
-        rotulo: 'Anos 80-90',
-        predicado: (f) => {
-          const ano = Number(f.dataAno);
-          return ano >= 1980 && ano <= 1999;
-        }
-      });
-    }
-
-    const anos2000 = base.filter((f) => Number(f.dataAno) >= 2000 && Number(f.dataAno) <= 2021).length;
-    if (anos2000 > 0 && anos2000 < total) {
-      candidatos.push({
-        id: 'anos-2000',
-        rotulo: anos8090 > 0 ? 'Anos 2000+' : 'Até 2021',
-        predicado: (f) => Number(f.dataAno) >= 2000 && Number(f.dataAno) <= 2021
-      });
-    }
-
-    const contagemPaises = new Map<string, number>();
-    for (const f of base) {
-      const paises = (f.pais || '')
-        .split('/')
-        .map((p) => p.trim())
-        .filter(Boolean);
-      for (const p of new Set(paises)) {
-        contagemPaises.set(p, (contagemPaises.get(p) || 0) + 1);
-      }
-    }
-
-    const paisesOrdenados = Array.from(contagemPaises.entries())
-      .filter(([, qtd]) => qtd >= 2 && qtd < total)
-      .sort((a, b) => b[1] - a[1]);
-
-    for (const [pais] of paisesOrdenados) {
-      const paisNorm = this.normalizar(pais);
-      candidatos.push({
-        id: `pais-${paisNorm}`,
-        rotulo: pais,
-        predicado: (f) => this.normalizar(f.pais || '').includes(paisNorm)
-      });
-    }
-
-    return [...chips, ...candidatos.slice(0, 4)];
-  });
-
   readonly filmesExibidos = computed<Filme[]>(() => {
-    const base = this.filmesBase();
     const sessoesMap = this.sessoesPorFilme();
-    const chipAtivo = this.filtrosRapidos().find((c) => c.id === this.filtroRapido());
-
-    let filtrados = base;
-
-    if (chipAtivo && chipAtivo.id !== 'todos') {
-      filtrados = filtrados.filter(chipAtivo.predicado);
-    }
+    let filtrados = this.filmesBase();
 
     if (this.termoBusca().trim().length > 0) {
       const consulta = this.termoBusca();
@@ -254,17 +154,8 @@ export class CategoriaVitrineComponent {
       this.ordenacao() !== 'curadoria'
   );
 
-  readonly rotuloFiltroAtivo = computed(() => {
-    const chip = this.filtrosRapidos().find((c) => c.id === this.filtroRapido());
-    return chip && chip.id !== 'todos' ? chip.rotulo : '';
-  });
-
   atualizarTermoBusca(valor: string): void {
     this.termoBusca.set(valor);
-  }
-
-  selecionarFiltroRapido(id: string): void {
-    this.filtroRapido.set(this.filtroRapido() === id ? 'todos' : id);
   }
 
   selecionarOrdenacao(ord: OrdenacaoCategoria): void {
@@ -300,9 +191,5 @@ export class CategoriaVitrineComponent {
 
   fecharTrailer(): void {
     this.filmeTrailerAtivo.set(null);
-  }
-
-  private normalizar(texto: string): string {
-    return normalizarBusca(texto);
   }
 }
