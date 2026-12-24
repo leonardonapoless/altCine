@@ -13,73 +13,84 @@
     <div class="col-12 col-lg-5 auth-col-form">
       <form #loginForm="ngForm" (ngSubmit)="entrar(loginForm)" class="auth-form mx-auto" novalidate>
         <div class="d-flex flex-column gap-3">
-          <div>
+          <div class="auth-campo">
             <label for="loginUsuario" class="label-auth">Nome de Usuário</label>
-            <input
-              id="loginUsuario"
-              type="text"
-              class="campo-pill-preto"
-              placeholder=""
-              name="nomeUsuario"
-              #usuarioCtrl="ngModel"
-              required
-              appNomeUsuario
-              maxlength="30"
-              autocomplete="username"
-              [(ngModel)]="nomeUsuario"
-              [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || loginForm.submitted)"
-              [class.campo-valido]="usuarioCtrl.valid && usuarioCtrl.dirty"
-              [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || loginForm.submitted)"
-              [attr.aria-describedby]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || loginForm.submitted) ? 'erroLoginUsuario' : null"
-            />
-            @if (usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || loginForm.submitted)) {
-              <p id="erroLoginUsuario" class="msg-validacao-erro" role="alert">
-                @if (usuarioCtrl.errors?.['required']) {
-                  Informe seu nome de usuário.
-                } @else {
-                  Usuário inválido (3–30 caracteres: letras, números, ponto, traço ou sublinhado).
-                }
-              </p>
-            }
-          </div>
-          <div>
-            <label for="loginSenha" class="label-auth">Senha</label>
-            <div class="auth-senha-wrap">
+            <div class="auth-input-linha">
               <input
-                id="loginSenha"
-                [type]="mostrarSenha ? 'text' : 'password'"
-                class="campo-pill-preto auth-input-senha"
+                id="loginUsuario"
+                type="text"
+                class="campo-pill-preto"
                 placeholder=""
-                name="senha"
-                #senhaCtrl="ngModel"
+                name="nomeUsuario"
+                #usuarioCtrl="ngModel"
                 required
-                minlength="4"
-                [appTextoNaoVazio]="4"
-                maxlength="64"
-                autocomplete="current-password"
-                [(ngModel)]="senha"
-                [class.campo-invalido]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || loginForm.submitted)"
-                [class.campo-valido]="senhaCtrl.valid && senhaCtrl.dirty"
-                [attr.aria-invalid]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || loginForm.submitted)"
-                [attr.aria-describedby]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || loginForm.submitted) ? 'erroLoginSenha' : null"
+                appNomeUsuario
+                maxlength="30"
+                autocomplete="username"
+                [(ngModel)]="nomeUsuario"
+                [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.touched || loginForm.submitted)"
+                [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.touched || loginForm.submitted)"
+                [attr.aria-describedby]="usuarioCtrl.invalid && (usuarioCtrl.touched || loginForm.submitted) ? 'erroLoginUsuario' : null"
               />
-              <button
-                type="button"
-                class="auth-btn-ver"
-                (click)="alternarMostrarSenha()"
-                [attr.aria-label]="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'">
-                {{ mostrarSenha ? 'OCULTAR' : 'VER' }}
-              </button>
+              @if (usuarioCtrl.invalid && (usuarioCtrl.touched || loginForm.submitted)) {
+                <span id="erroLoginUsuario" class="msg-validacao-erro auth-erro-lado" role="alert">
+                  @if (usuarioCtrl.errors?.['required']) {
+                    Obrigatório
+                  } @else {
+                    Usuário inválido
+                  }
+                </span>
+              }
             </div>
-            @if (senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || loginForm.submitted)) {
-              <p id="erroLoginSenha" class="msg-validacao-erro" role="alert">
-                @if (senhaCtrl.errors?.['required']) {
-                  Informe sua senha.
-                } @else {
-                  A senha deve ter ao menos 4 caracteres válidos.
-                }
-              </p>
-            }
+          </div>
+          <div class="auth-campo">
+            <label for="loginSenha" class="label-auth">Senha</label>
+            <div class="auth-input-linha">
+              <div class="auth-senha-wrap">
+                <input
+                  id="loginSenha"
+                  [type]="mostrarSenha ? 'text' : 'password'"
+                  class="campo-pill-preto auth-input-senha"
+                  placeholder=""
+                  name="senha"
+                  #senhaCtrl="ngModel"
+                  required
+                  minlength="4"
+                  [appTextoNaoVazio]="4"
+                  maxlength="64"
+                  autocomplete="current-password"
+                  [(ngModel)]="senha"
+                  [class.campo-invalido]="senhaCtrl.invalid && (senhaCtrl.touched || loginForm.submitted)"
+                  [attr.aria-invalid]="senhaCtrl.invalid && (senhaCtrl.touched || loginForm.submitted)"
+                  [attr.aria-describedby]="senhaCtrl.invalid && (senhaCtrl.touched || loginForm.submitted) ? 'erroLoginSenha' : null"
+                />
+                <button
+                  type="button"
+                  class="auth-btn-ver"
+                  (click)="alternarMostrarSenha()"
+                  [attr.aria-pressed]="mostrarSenha"
+                  [attr.aria-label]="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    @if (mostrarSenha) {
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    } @else {
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    }
+                  </svg>
+                </button>
+              </div>
+              @if (senhaCtrl.invalid && (senhaCtrl.touched || loginForm.submitted)) {
+                <span id="erroLoginSenha" class="msg-validacao-erro auth-erro-lado" role="alert">
+                  @if (senhaCtrl.errors?.['required']) {
+                    Obrigatória
+                  } @else {
+                    Mín. 4 caracteres
+                  }
+                </span>
+              }
+            </div>
           </div>
         </div>
 

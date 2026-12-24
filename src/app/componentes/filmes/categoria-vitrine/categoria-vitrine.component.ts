@@ -12,11 +12,10 @@ import { RouterLink } from '@angular/router';
 import { Filme } from '../../../Filme';
 import { Sessao } from '../../../Sessao';
 import { FilmeDestaqueComponent } from '../../home/filme-destaque/filme-destaque.component';
-import { correspondeBusca, normalizarBusca } from '../../../validadores/validacao.util';
+import { correspondeBusca } from '../../../validadores/validacao.util';
 
 interface InfoPaginaCategoria {
   titulo: string;
-  subtitulo: string;
   descricao: string;
   icone: string;
   iconeInvertido: boolean;
@@ -25,23 +24,13 @@ interface InfoPaginaCategoria {
 
 export type OrdenacaoCategoria = 'curadoria' | 'recentes' | 'classicos' | 'az';
 
-export interface FiltroRapidoCategoria {
-  id: string;
-  rotulo: string;
-  quantidade: number;
-  predicado: (filme: Filme) => boolean;
-}
-
 @Component({
   selector: 'app-categoria-vitrine',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, RouterLink, FilmeDestaqueComponent],
   templateUrl: './categoria-vitrine.component.html',
-  styleUrl: './categoria-vitrine.component.css',
-  host: {
-    '(document:keydown)': 'aoPressionarTeclaGlobal($event)'
-  }
+  styleUrl: './categoria-vitrine.component.css'
 })
 export class CategoriaVitrineComponent {
   readonly categoria = input<string>('NACIONAL');
@@ -73,38 +62,32 @@ export class CategoriaVitrineComponent {
   private readonly paginas: Record<string, InfoPaginaCategoria> = {
     NACIONAL: {
       titulo: 'CINEMA NACIONAL',
-      subtitulo: 'MOSTRA BRASIL INDEPENDENTE',
-      descricao:
-        'Produções brasileiras autorais de Contagem, Recife, Ceará e São Paulo premiadas no circuito independente.',
+      descricao: 'Filmes brasileiros fora do circuito comercial.',
       icone: 'img/assets/flag-brazil.svg',
       iconeInvertido: false,
-      placeholderBusca: 'Buscar por título, diretor (ex: Kleber, Gabriel), ano ou cidade...'
+      placeholderBusca: 'Buscar por título, diretor ou ano...'
     },
     INTERNACIONAL: {
       titulo: 'CINEMA INTERNACIONAL',
-      subtitulo: 'CIRCUITO MUNDIAL INDEPENDENTE',
-      descricao:
-        'Obras autorais de Sundance, Cannes, Berlim e Veneza que desafiam a narrativa dos grandes estúdios.',
+      descricao: 'Produções independentes de festivais pelo mundo.',
       icone: 'img/assets/world.svg',
       iconeInvertido: false,
-      placeholderBusca: 'Buscar por título, diretor, país (ex: França, Japão) ou ano...'
+      placeholderBusca: 'Buscar por título, diretor ou país...'
     },
     THROWBACKS: {
-      titulo: 'THROWBACKS CULT',
-      subtitulo: 'CLÁSSICOS & RESTAURAÇÕES 35MM',
-      descricao:
-        'Marcos definitivos do cinema de arte mundial dos anos 80, 90 e 2000 de volta às salas em sessões especiais.',
+      titulo: 'THROWBACKS',
+      descricao: 'Clássicos e cult dos anos 80, 90 e 2000.',
       icone: 'img/assets/throwback.svg',
       iconeInvertido: true,
-      placeholderBusca: 'Buscar clássico por título, diretor (ex: Lynch, Wong Kar-wai) ou ano...'
+      placeholderBusca: 'Buscar por título, diretor ou ano...'
     }
   };
 
   readonly opcoesOrdenacao: ReadonlyArray<{ valor: OrdenacaoCategoria; rotulo: string }> = [
-    { valor: 'curadoria', rotulo: 'Curadoria' },
+    { valor: 'curadoria', rotulo: 'Padrão' },
     { valor: 'recentes', rotulo: 'Mais recentes' },
     { valor: 'classicos', rotulo: 'Mais antigos' },
-    { valor: 'az', rotulo: 'A–Z' }
+    { valor: 'az', rotulo: 'A-Z' }
   ];
 
   readonly infoAtual = computed<InfoPaginaCategoria>(
@@ -137,128 +120,9 @@ export class CategoriaVitrineComponent {
     return mapa;
   });
 
-  readonly totalSessoesCategoria = computed(() => {
-    const ids = new Set(
-      (this.filmes() || [])
-        .filter((f) => f.id !== undefined && f.id !== null)
-        .map((f) => String(f.id))
-    );
-    return (this.sessoes() || []).filter((s) => ids.has(String(s.filmeId))).length;
-  });
-
-  readonly filtrosRapidos = computed<FiltroRapidoCategoria[]>(() => {
-    const base = this.filmesBase();
-    const total = base.length;
-    const chips: FiltroRapidoCategoria[] = [
-      {
-        id: 'todos',
-        rotulo: 'Todos',
-        quantidade: total,
-        predicado: () => true
-      }
-    ];
-
-    if (total <= 1) {
-      return chips;
-    }
-
-    const candidatos: FiltroRapidoCategoria[] = [];
-    const sessoesMap = this.sessoesPorFilme();
-
-    const comSessao = base.filter((f) => sessoesMap.has(String(f.id))).length;
-    if (comSessao > 0 && comSessao < total) {
-      candidatos.push({
-        id: 'em-cartaz',
-        rotulo: 'Em cartaz',
-        quantidade: comSessao,
-        predicado: (f) => sessoesMap.has(String(f.id))
-      });
-    }
-
-    const recentes2022 = base.filter((f) => Number(f.dataAno) >= 2022).length;
-    if (recentes2022 > 0 && recentes2022 < total) {
-      candidatos.push({
-        id: 'recentes-2022',
-        rotulo: '2022+',
-        quantidade: recentes2022,
-        predicado: (f) => Number(f.dataAno) >= 2022
-      });
-    }
-
-    const anos8090 = base.filter((f) => {
-      const ano = Number(f.dataAno);
-      return ano >= 1980 && ano <= 1999;
-    }).length;
-    if (anos8090 > 0 && anos8090 < total) {
-      candidatos.push({
-        id: 'anos-80-90',
-        rotulo: 'Anos 80–90',
-        quantidade: anos8090,
-        predicado: (f) => {
-          const ano = Number(f.dataAno);
-          return ano >= 1980 && ano <= 1999;
-        }
-      });
-    }
-
-    const anos2000 = base.filter((f) => Number(f.dataAno) >= 2000 && Number(f.dataAno) <= 2021).length;
-    if (anos2000 > 0 && anos2000 < total) {
-      candidatos.push({
-        id: 'anos-2000',
-        rotulo: anos8090 > 0 ? 'Anos 2000+' : 'Até 2021',
-        quantidade: anos2000,
-        predicado: (f) => Number(f.dataAno) >= 2000 && Number(f.dataAno) <= 2021
-      });
-    }
-
-    const contagemPaises = new Map<string, number>();
-    for (const f of base) {
-      const paises = (f.pais || '')
-        .split('/')
-        .map((p) => p.trim())
-        .filter(Boolean);
-      for (const p of new Set(paises)) {
-        contagemPaises.set(p, (contagemPaises.get(p) || 0) + 1);
-      }
-    }
-
-    const paisesOrdenados = Array.from(contagemPaises.entries())
-      .filter(([, qtd]) => qtd >= 2 && qtd < total)
-      .sort((a, b) => b[1] - a[1]);
-
-    for (const [pais, qtd] of paisesOrdenados) {
-      const paisNorm = this.normalizar(pais);
-      candidatos.push({
-        id: `pais-${paisNorm}`,
-        rotulo: pais,
-        quantidade: qtd,
-        predicado: (f) => this.normalizar(f.pais || '').includes(paisNorm)
-      });
-    }
-
-    const curtos = base.filter((f) => Boolean(f.duracaoMin && f.duracaoMin <= 105)).length;
-    if (curtos > 0 && curtos < total) {
-      candidatos.push({
-        id: 'ate-105',
-        rotulo: 'Até 105 min',
-        quantidade: curtos,
-        predicado: (f) => Boolean(f.duracaoMin && f.duracaoMin <= 105)
-      });
-    }
-
-    return [...chips, ...candidatos.slice(0, 4)];
-  });
-
   readonly filmesExibidos = computed<Filme[]>(() => {
-    const base = this.filmesBase();
     const sessoesMap = this.sessoesPorFilme();
-    const chipAtivo = this.filtrosRapidos().find((c) => c.id === this.filtroRapido());
-
-    let filtrados = base;
-
-    if (chipAtivo && chipAtivo.id !== 'todos') {
-      filtrados = filtrados.filter(chipAtivo.predicado);
-    }
+    let filtrados = this.filmesBase();
 
     if (this.termoBusca().trim().length > 0) {
       const consulta = this.termoBusca();
@@ -283,24 +147,15 @@ export class CategoriaVitrineComponent {
     return filtrados;
   });
 
-  readonly temFiltroAtivo = computed(
+  readonly hasActiveFilter = computed(
     () =>
       this.termoBusca().trim().length > 0 ||
       this.filtroRapido() !== 'todos' ||
       this.ordenacao() !== 'curadoria'
   );
 
-  readonly rotuloFiltroAtivo = computed(() => {
-    const chip = this.filtrosRapidos().find((c) => c.id === this.filtroRapido());
-    return chip && chip.id !== 'todos' ? chip.rotulo : '';
-  });
-
   atualizarTermoBusca(valor: string): void {
     this.termoBusca.set(valor);
-  }
-
-  selecionarFiltroRapido(id: string): void {
-    this.filtroRapido.set(this.filtroRapido() === id ? 'todos' : id);
   }
 
   selecionarOrdenacao(ord: OrdenacaoCategoria): void {
@@ -330,37 +185,11 @@ export class CategoriaVitrineComponent {
     }
   }
 
-  aoPressionarTeclaGlobal(event: KeyboardEvent): void {
-    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) {
-      return;
-    }
-    const alvo = event.target as HTMLElement | null;
-    if (
-      alvo &&
-      (alvo.tagName === 'INPUT' ||
-        alvo.tagName === 'TEXTAREA' ||
-        alvo.tagName === 'SELECT' ||
-        alvo.isContentEditable)
-    ) {
-      return;
-    }
-    const inputEl = this.campoBuscaInput()?.nativeElement;
-    if (inputEl) {
-      event.preventDefault();
-      inputEl.focus();
-      inputEl.select();
-    }
-  }
-
   abrirTrailer(filme: Filme): void {
     this.filmeTrailerAtivo.set(filme);
   }
 
   fecharTrailer(): void {
     this.filmeTrailerAtivo.set(null);
-  }
-
-  private normalizar(texto: string): string {
-    return normalizarBusca(texto);
   }
 }

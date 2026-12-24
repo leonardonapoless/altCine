@@ -438,12 +438,12 @@ export class MapaCinemasComponent implements AfterViewInit, OnDestroy {
   }
 
   private desenharTilesSlippy(ctx: CanvasRenderingContext2D, w: number, h: number, escuro: boolean): void {
-    const podeCarregar =
+    const canLoad =
       typeof Image !== 'undefined' &&
       typeof navigator !== 'undefined' &&
       navigator.onLine !== false &&
       !/jsdom/i.test(navigator.userAgent || '');
-    if (!podeCarregar) {
+    if (!canLoad) {
       return;
     }
 

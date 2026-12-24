@@ -23,17 +23,29 @@ export class YoutubePlayerComponent implements OnInit, OnChanges, OnDestroy {
   @Input() cardRef: string | number = 'f1';
   @Input() titulo = 'Trailer YouTube';
   @Input() iframeClass = '';
+  @Input() autoplay = true;
+  @Input() posterUrl = '';
 
   @ViewChild('playerWrap') wrapRef?: ElementRef<HTMLDivElement>;
   @ViewChild('playerIframe') iframeRef?: ElementRef<HTMLIFrameElement>;
 
   urlSeguraTrailer: SafeResourceUrl | null = null;
+  hasStarted = false;
+  posterFallbackUsed = false;
   pronto = false;
   reproduzindo = true;
   mutado = true;
   telaCheia = false;
   tempoAtual = 0;
   duracao = 0;
+
+  get resolvedPosterUrl(): string {
+    const id = encodeURIComponent((this.youtubeId || 'z9gIOmX1G-s').trim());
+    if (!this.posterFallbackUsed && this.posterUrl.trim()) {
+      return this.posterUrl.trim();
+    }
+    return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  }
 
   private static contadorId = 0;
   private readonly playerId = ++YoutubePlayerComponent.contadorId;
@@ -59,31 +71,59 @@ export class YoutubePlayerComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['youtubeId'] || changes['cardRef']) {
+    if (changes['youtubeId'] || changes['cardRef'] || changes['autoplay'] || changes['posterUrl']) {
       this.limparTimers();
       this.pronto = false;
       this.reproduzindo = true;
-      this.mutado = true;
+      this.mutado = this.autoplay;
       this.tempoAtual = 0;
       this.duracao = 0;
+      this.posterFallbackUsed = false;
 
-      const id = (this.youtubeId || 'z9gIOmX1G-s').trim();
-      const ref = encodeURIComponent(String(this.cardRef || 'f1'));
-      const origemRaw = typeof window !== 'undefined' ? window.location?.origin || '' : '';
-      const origem =
-        origemRaw.startsWith('http://') || origemRaw.startsWith('https://')
-          ? `&origin=${encodeURIComponent(origemRaw)}`
-          : '';
-      const url = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&controls=0&iv_load_policy=3&rel=0&playsinline=1&enablejsapi=1${origem}&card=${ref}`;
-      this.urlSeguraTrailer = this.sanitizer.bypassSecurityTrustResourceUrl(url);
-
-      this.timers.push(
-        setTimeout(() => {
-          this.pronto = true;
-          this.cdr.detectChanges();
-        }, 1800)
-      );
+      if (this.autoplay) {
+        this.hasStarted = true;
+        this.buildEmbedUrl(true);
+      } else {
+        this.hasStarted = false;
+        this.urlSeguraTrailer = null;
+      }
     }
+  }
+
+  startPlayback(): void {
+    this.hasStarted = true;
+    this.pronto = false;
+    this.reproduzindo = true;
+    this.mutado = false;
+    this.buildEmbedUrl(false);
+    this.cdr.detectChanges();
+  }
+
+  onPosterError(): void {
+    if (!this.posterFallbackUsed) {
+      this.posterFallbackUsed = true;
+    }
+  }
+
+  private buildEmbedUrl(muted: boolean): void {
+    const id = (this.youtubeId || 'z9gIOmX1G-s').trim();
+    const ref = encodeURIComponent(String(this.cardRef || 'f1'));
+    const origemRaw = typeof window !== 'undefined' ? window.location?.origin || '' : '';
+    const origem =
+      origemRaw.startsWith('http://') || origemRaw.startsWith('https://')
+        ? `&origin=${encodeURIComponent(origemRaw)}`
+        : '';
+    const muteFlag = muted ? '1' : '0';
+    const url = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=${muteFlag}&controls=0&iv_load_policy=3&rel=0&playsinline=1&enablejsapi=1${origem}&card=${ref}`;
+    this.urlSeguraTrailer = this.sanitizer.bypassSecurityTrustResourceUrl(url);
+
+    this.limparTimers();
+    this.timers.push(
+      setTimeout(() => {
+        this.pronto = true;
+        this.cdr.detectChanges();
+      }, 1800)
+    );
   }
 
   ngOnDestroy(): void {

@@ -335,7 +335,7 @@ export class FilmesDadosComponent implements OnInit {
     },
     {
       id: 'f19',
-      titulo: 'La Haine — O Ódio',
+      titulo: 'La Haine - O Ódio',
       diretor: 'Mathieu Kassovitz',
       pais: 'França',
       duracaoMin: 98,
@@ -353,7 +353,7 @@ export class FilmesDadosComponent implements OnInit {
   ];
 
   filme: Filme = this.catalogo[0];
-  naoEncontrado = false;
+  isNotFound = false;
   usuarioLogado: Usuario | null = null;
 
   reviews: Review[] = [];
@@ -370,17 +370,20 @@ export class FilmesDadosComponent implements OnInit {
   erroReview = '';
 
   private filmeIdAtual = 'f1';
+  private routeInitialized = false;
 
   ngOnInit(): void {
     this.usuarioService.usuarioAtual$
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((usuario) => {
         this.usuarioLogado = usuario;
-        if (usuario) {
-          this.carregarReviews(this.filmeIdAtual);
-        } else {
-          this.reviews = [];
-          this.carregandoReviews = false;
+        if (this.routeInitialized) {
+          if (usuario) {
+            this.carregarReviews(this.filmeIdAtual);
+          } else {
+            this.reviews = [];
+            this.carregandoReviews = false;
+          }
         }
         this.cdr.detectChanges();
       });
@@ -388,11 +391,12 @@ export class FilmesDadosComponent implements OnInit {
     this.route.paramMap
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((params) => {
+        this.routeInitialized = true;
         const paramId = (params.get('id') || 'f1').trim();
         const idNormalizado = /^\d+$/.test(paramId) ? `f${paramId}` : paramId;
         this.filmeIdAtual = idNormalizado;
 
-        this.naoEncontrado = false;
+        this.isNotFound = false;
         this.editandoReviewId = null;
         this.confirmarExcluirReviewId = null;
         this.excluindoReviewId = null;
@@ -414,9 +418,9 @@ export class FilmesDadosComponent implements OnInit {
             }
             if (remoto && remoto.id) {
               this.filme = remoto;
-              this.naoEncontrado = false;
+              this.isNotFound = false;
             } else if (!local) {
-              this.naoEncontrado = true;
+              this.isNotFound = true;
             }
             this.cdr.detectChanges();
           },
@@ -425,7 +429,7 @@ export class FilmesDadosComponent implements OnInit {
               return;
             }
             if (erro?.status === 404 || !local) {
-              this.naoEncontrado = true;
+              this.isNotFound = true;
             }
             this.cdr.detectChanges();
           }
@@ -536,7 +540,7 @@ export class FilmesDadosComponent implements OnInit {
 
   mediaTomatesTexto(): string {
     if (this.reviews.length === 0) {
-      return '—';
+      return '-';
     }
     return this.mediaTomates().toFixed(1);
   }
@@ -563,7 +567,7 @@ export class FilmesDadosComponent implements OnInit {
     FilmeService.aplicarCapaFallback(evento, item);
   }
 
-  textoCurto(): boolean {
+  isReviewTooShort(): boolean {
     return this.textoReview.trim().length < 10;
   }
 

@@ -13,180 +13,174 @@
     <div class="col-12 col-lg-5 auth-col-form">
       <form #cadastroForm="ngForm" (ngSubmit)="cadastrar(cadastroForm)" class="auth-form mx-auto" novalidate>
         <div class="d-flex flex-column gap-3">
-          <div>
+          <div class="auth-campo">
             <label for="cadNome" class="label-auth">Nome Completo</label>
-            <input
-              id="cadNome"
-              type="text"
-              class="campo-pill-preto"
-              placeholder=""
-              name="nomeCompleto"
-              #nomeCtrl="ngModel"
-              required
-              appNomeCompleto
-              maxlength="80"
-              autocomplete="name"
-              [(ngModel)]="nomeCompleto"
-              [class.campo-invalido]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || cadastroForm.submitted)"
-              [class.campo-valido]="nomeCtrl.valid && nomeCtrl.dirty"
-              [attr.aria-invalid]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || cadastroForm.submitted)"
-              [attr.aria-describedby]="nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || cadastroForm.submitted) ? 'erroCadNome' : null"
-            />
-            @if (nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched || cadastroForm.submitted)) {
-              <p id="erroCadNome" class="msg-validacao-erro" role="alert">
-                @if (nomeCtrl.errors?.['required']) {
-                  Informe seu nome completo.
-                } @else {
-                  Use apenas letras e espaços (mín. 2 caracteres).
-                }
-              </p>
-            }
-          </div>
-          <div>
-            <label for="cadUsuario" class="label-auth">Nome de Usuário</label>
-            <input
-              id="cadUsuario"
-              type="text"
-              class="campo-pill-preto"
-              placeholder=""
-              name="nomeUsuario"
-              #usuarioCtrl="ngModel"
-              required
-              appNomeUsuario
-              maxlength="30"
-              autocomplete="username"
-              [(ngModel)]="nomeUsuario"
-              [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || cadastroForm.submitted)"
-              [class.campo-valido]="usuarioCtrl.valid && usuarioCtrl.dirty"
-              [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || cadastroForm.submitted)"
-              [attr.aria-describedby]="usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || cadastroForm.submitted) ? 'erroCadUsuario' : null"
-            />
-            @if (usuarioCtrl.invalid && (usuarioCtrl.dirty || usuarioCtrl.touched || cadastroForm.submitted)) {
-              <p id="erroCadUsuario" class="msg-validacao-erro" role="alert">
-                @if (usuarioCtrl.errors?.['required']) {
-                  Informe um nome de usuário.
-                } @else {
-                  3 a 30 caracteres (letras, números, ponto, traço ou sublinhado; sem iniciar/terminar com símbolo).
-                }
-              </p>
-            }
-          </div>
-          <div>
-            <label for="cadEmail" class="label-auth">E-Mail</label>
-            <input
-              id="cadEmail"
-              type="email"
-              class="campo-pill-preto"
-              placeholder=""
-              name="email"
-              #emailCtrl="ngModel"
-              required
-              appEmailRobusto
-              autocomplete="email"
-              [(ngModel)]="email"
-              [class.campo-invalido]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted)"
-              [class.campo-valido]="emailCtrl.valid && emailCtrl.dirty"
-              [attr.aria-invalid]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted)"
-              [attr.aria-describedby]="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted) ? 'erroCadEmail' : null"
-            />
-            @if (emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched || cadastroForm.submitted)) {
-              <p id="erroCadEmail" class="msg-validacao-erro" role="alert">
-                @if (emailCtrl.errors?.['required']) {
-                  Informe seu e-mail.
-                } @else {
-                  Informe um e-mail válido (ex: nome@dominio.com).
-                }
-              </p>
-            }
-          </div>
-          <div>
-            <label for="cadSenha" class="label-auth">Senha</label>
-            <div class="auth-senha-wrap">
+            <div class="auth-input-linha">
               <input
-                id="cadSenha"
-                [type]="mostrarSenha ? 'text' : 'password'"
-                class="campo-pill-preto auth-input-senha"
+                id="cadNome"
+                type="text"
+                class="campo-pill-preto"
                 placeholder=""
-                name="senha"
-                #senhaCtrl="ngModel"
+                name="nomeCompleto"
+                #nomeCtrl="ngModel"
                 required
-                appSenhaForte
+                appNomeCompleto
+                maxlength="80"
+                autocomplete="name"
+                [(ngModel)]="nomeCompleto"
+                [class.campo-invalido]="nomeCtrl.invalid && (nomeCtrl.touched || cadastroForm.submitted)"
+                [attr.aria-invalid]="nomeCtrl.invalid && (nomeCtrl.touched || cadastroForm.submitted)"
+                [attr.aria-describedby]="nomeCtrl.invalid && (nomeCtrl.touched || cadastroForm.submitted) ? 'erroCadNome' : null"
+              />
+              @if (nomeCtrl.invalid && (nomeCtrl.touched || cadastroForm.submitted)) {
+                <span id="erroCadNome" class="msg-validacao-erro auth-erro-lado" role="alert">
+                  @if (nomeCtrl.errors?.['required']) {
+                    Obrigatório
+                  } @else {
+                    Nome inválido
+                  }
+                </span>
+              }
+            </div>
+          </div>
+          <div class="auth-campo">
+            <label for="cadUsuario" class="label-auth">Nome de Usuário</label>
+            <div class="auth-input-linha">
+              <input
+                id="cadUsuario"
+                type="text"
+                class="campo-pill-preto"
+                placeholder=""
+                name="nomeUsuario"
+                #usuarioCtrl="ngModel"
+                required
+                appNomeUsuario
+                maxlength="30"
+                autocomplete="username"
+                [(ngModel)]="nomeUsuario"
+                [class.campo-invalido]="usuarioCtrl.invalid && (usuarioCtrl.touched || cadastroForm.submitted)"
+                [attr.aria-invalid]="usuarioCtrl.invalid && (usuarioCtrl.touched || cadastroForm.submitted)"
+                [attr.aria-describedby]="usuarioCtrl.invalid && (usuarioCtrl.touched || cadastroForm.submitted) ? 'erroCadUsuario' : null"
+              />
+              @if (usuarioCtrl.invalid && (usuarioCtrl.touched || cadastroForm.submitted)) {
+                <span id="erroCadUsuario" class="msg-validacao-erro auth-erro-lado" role="alert">
+                  @if (usuarioCtrl.errors?.['required']) {
+                    Obrigatório
+                  } @else {
+                    Usuário inválido (3 a 30)
+                  }
+                </span>
+              }
+            </div>
+          </div>
+          <div class="auth-campo">
+            <label for="cadEmail" class="label-auth">E-Mail</label>
+            <div class="auth-input-linha">
+              <input
+                id="cadEmail"
+                type="email"
+                class="campo-pill-preto"
+                placeholder=""
+                name="email"
+                #emailCtrl="ngModel"
+                required
+                appValidEmail
+                autocomplete="email"
+                [(ngModel)]="email"
+                [class.campo-invalido]="emailCtrl.invalid && (emailCtrl.touched || cadastroForm.submitted)"
+                [attr.aria-invalid]="emailCtrl.invalid && (emailCtrl.touched || cadastroForm.submitted)"
+                [attr.aria-describedby]="emailCtrl.invalid && (emailCtrl.touched || cadastroForm.submitted) ? 'erroCadEmail' : null"
+              />
+              @if (emailCtrl.invalid && (emailCtrl.touched || cadastroForm.submitted)) {
+                <span id="erroCadEmail" class="msg-validacao-erro auth-erro-lado" role="alert">
+                  @if (emailCtrl.errors?.['required']) {
+                    Obrigatório
+                  } @else {
+                    E-mail inválido
+                  }
+                </span>
+              }
+            </div>
+          </div>
+          <div class="auth-campo">
+            <label for="cadSenha" class="label-auth">Senha</label>
+            <div class="auth-input-linha">
+              <div class="auth-senha-wrap">
+                <input
+                  id="cadSenha"
+                  [type]="mostrarSenha ? 'text' : 'password'"
+                  class="campo-pill-preto auth-input-senha"
+                  placeholder=""
+                  name="senha"
+                  #senhaCtrl="ngModel"
+                  required
+                  appSenhaForte
+                  maxlength="64"
+                  autocomplete="new-password"
+                  [(ngModel)]="senha"
+                  [class.campo-invalido]="senhaCtrl.invalid && (senhaCtrl.touched || cadastroForm.submitted)"
+                  [attr.aria-invalid]="senhaCtrl.invalid && (senhaCtrl.touched || cadastroForm.submitted)"
+                  [attr.aria-describedby]="senhaCtrl.invalid && (senhaCtrl.touched || cadastroForm.submitted) ? 'erroCadSenha' : null"
+                />
+                <button
+                  type="button"
+                  class="auth-btn-ver"
+                  (click)="alternarMostrarSenha()"
+                  [attr.aria-pressed]="mostrarSenha"
+                  [attr.aria-label]="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    @if (mostrarSenha) {
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                      <line x1="1" y1="1" x2="23" y2="23"></line>
+                    } @else {
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    }
+                  </svg>
+                </button>
+              </div>
+              @if (senhaCtrl.invalid && (senhaCtrl.touched || cadastroForm.submitted)) {
+                <span id="erroCadSenha" class="msg-validacao-erro auth-erro-lado" role="alert">
+                  @if (senhaCtrl.errors?.['required']) {
+                    Obrigatória
+                  } @else if (senha.includes(' ')) {
+                    Sem espaços
+                  } @else {
+                    Mín. 8 (Aa, 0-9 e símbolo)
+                  }
+                </span>
+              }
+            </div>
+          </div>
+          <div class="auth-campo">
+            <label for="cadConfirmarSenha" class="label-auth">Confirmar Senha</label>
+            <div class="auth-input-linha">
+              <input
+                id="cadConfirmarSenha"
+                [type]="mostrarSenha ? 'text' : 'password'"
+                class="campo-pill-preto"
+                placeholder=""
+                name="confirmarSenha"
+                #confirmarCtrl="ngModel"
+                required
+                [appConfirmarSenha]="senha"
                 maxlength="64"
                 autocomplete="new-password"
-                [(ngModel)]="senha"
-                [class.campo-invalido]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || cadastroForm.submitted)"
-                [class.campo-valido]="senhaCtrl.valid && senhaCtrl.dirty"
-                [attr.aria-invalid]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || cadastroForm.submitted)"
-                [attr.aria-describedby]="senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || cadastroForm.submitted) ? 'erroCadSenha' : 'reqCadSenha'"
+                [(ngModel)]="confirmarSenha"
+                [class.campo-invalido]="confirmarCtrl.invalid && (confirmarCtrl.touched || cadastroForm.submitted)"
+                [attr.aria-invalid]="confirmarCtrl.invalid && (confirmarCtrl.touched || cadastroForm.submitted)"
+                [attr.aria-describedby]="confirmarCtrl.invalid && (confirmarCtrl.touched || cadastroForm.submitted) ? 'erroCadConfirmar' : null"
               />
-              <button
-                type="button"
-                class="auth-btn-ver"
-                (click)="alternarMostrarSenha()"
-                [attr.aria-label]="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'">
-                {{ mostrarSenha ? 'OCULTAR' : 'VER' }}
-              </button>
+              @if (confirmarCtrl.invalid && (confirmarCtrl.touched || cadastroForm.submitted)) {
+                <span id="erroCadConfirmar" class="msg-validacao-erro auth-erro-lado" role="alert">
+                  @if (confirmarCtrl.errors?.['required']) {
+                    Confirme a senha
+                  } @else {
+                    Senhas diferentes
+                  }
+                </span>
+              }
             </div>
-            @if (senha.length > 0 || senhaCtrl.touched || cadastroForm.submitted) {
-              <ul id="reqCadSenha" class="senha-requisitos" aria-live="polite">
-                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.min8">
-                  {{ requisitosSenha.min8 ? '✓' : '•' }} 8+ chars
-                </li>
-                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.maiuscula">
-                  {{ requisitosSenha.maiuscula ? '✓' : '•' }} Maiúscula
-                </li>
-                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.minuscula">
-                  {{ requisitosSenha.minuscula ? '✓' : '•' }} Minúscula
-                </li>
-                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.numero">
-                  {{ requisitosSenha.numero ? '✓' : '•' }} Número
-                </li>
-                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.simbolo">
-                  {{ requisitosSenha.simbolo ? '✓' : '•' }} Símbolo
-                </li>
-                <li class="senha-req-item" [class.senha-req-ok]="requisitosSenha.semEspacos">
-                  {{ requisitosSenha.semEspacos ? '✓' : '•' }} Sem espaços
-                </li>
-              </ul>
-            }
-            @if (senhaCtrl.invalid && (senhaCtrl.dirty || senhaCtrl.touched || cadastroForm.submitted)) {
-              <p id="erroCadSenha" class="msg-validacao-erro" role="alert">
-                @if (senhaCtrl.errors?.['required']) {
-                  Informe uma senha forte.
-                } @else {
-                  A senha precisa cumprir todos os requisitos acima.
-                }
-              </p>
-            }
-          </div>
-          <div>
-            <label for="cadConfirmarSenha" class="label-auth">Confirmar Senha</label>
-            <input
-              id="cadConfirmarSenha"
-              [type]="mostrarSenha ? 'text' : 'password'"
-              class="campo-pill-preto"
-              placeholder=""
-              name="confirmarSenha"
-              #confirmarCtrl="ngModel"
-              required
-              [appConfirmarSenha]="senha"
-              maxlength="64"
-              autocomplete="new-password"
-              [(ngModel)]="confirmarSenha"
-              [class.campo-invalido]="confirmarCtrl.invalid && (confirmarCtrl.dirty || confirmarCtrl.touched || cadastroForm.submitted)"
-              [class.campo-valido]="confirmarCtrl.valid && confirmarCtrl.dirty"
-              [attr.aria-invalid]="confirmarCtrl.invalid && (confirmarCtrl.dirty || confirmarCtrl.touched || cadastroForm.submitted)"
-              [attr.aria-describedby]="confirmarCtrl.invalid && (confirmarCtrl.dirty || confirmarCtrl.touched || cadastroForm.submitted) ? 'erroCadConfirmar' : null"
-            />
-            @if (confirmarCtrl.invalid && (confirmarCtrl.dirty || confirmarCtrl.touched || cadastroForm.submitted)) {
-              <p id="erroCadConfirmar" class="msg-validacao-erro" role="alert">
-                @if (confirmarCtrl.errors?.['required']) {
-                  Confirme sua senha.
-                } @else {
-                  As senhas não conferem.
-                }
-              </p>
-            }
           </div>
         </div>
 
@@ -198,7 +192,7 @@
           <button
             type="submit"
             class="btn-auth-principal"
-            [disabled]="cadastroForm.invalid || !dadosValidos() || enviando"
+            [disabled]="cadastroForm.invalid || !isFormValid() || enviando"
           >
             Criar Conta
           </button>

@@ -9,10 +9,8 @@ import { ReviewService } from '../../servicos/review.service';
 import { UsuarioService } from '../../servicos/usuario.service';
 import { VALIDACAO_DIRECTIVES } from '../../validadores/validacao.directives';
 import {
-  RequisitosSenha,
-  avaliarForcaSenha,
-  validarSenhaForte,
-  validarUrlHttp
+  isValidHttpUrl,
+  isValidPassword
 } from '../../validadores/validacao.util';
 
 @Component({
@@ -71,12 +69,8 @@ export class PerfilComponent implements OnInit {
   erroReview = '';
   mostrarSenha = false;
 
-  get ehAdmin(): boolean {
-    return this.usuarioService.ehAdmin(this.usuarioLogado);
-  }
-
-  get requisitosNovaSenha(): RequisitosSenha {
-    return avaliarForcaSenha(this.novaSenha);
+  get isAdmin(): boolean {
+    return this.usuarioService.isAdmin(this.usuarioLogado);
   }
 
   ngOnInit(): void {
@@ -182,11 +176,11 @@ export class PerfilComponent implements OnInit {
     return this.usuarioLogado?.avatar || this.avatarPadrao;
   }
 
-  temAvatarCustomizado(): boolean {
+  hasCustomAvatar(): boolean {
     return Boolean(this.usuarioLogado?.avatar && this.usuarioLogado.avatar !== this.avatarPadrao);
   }
 
-  avatarAlterado(): boolean {
+  hasAvatarChanged(): boolean {
     return Boolean(this.avatarPreview && this.avatarPreview !== this.avatarAtual());
   }
 
@@ -243,7 +237,7 @@ export class PerfilComponent implements OnInit {
     this.avatarPreviewErro = false;
 
     const limpa = this.avatarUrlInput.trim();
-    if (!validarUrlHttp(limpa)) {
+    if (!isValidHttpUrl(limpa)) {
       this.erroAvatar = 'Informe uma URL válida começando com http:// ou https://.';
       this.cdr.detectChanges();
       return;
@@ -270,7 +264,7 @@ export class PerfilComponent implements OnInit {
 
   salvarAvatar(): void {
     const id = this.usuarioLogado?.id;
-    if (!id || this.salvandoAvatar || this.avatarPreviewErro || !this.avatarAlterado()) {
+    if (!id || this.salvandoAvatar || this.avatarPreviewErro || !this.hasAvatarChanged()) {
       return;
     }
 
@@ -301,7 +295,7 @@ export class PerfilComponent implements OnInit {
       return;
     }
 
-    if (!this.temAvatarCustomizado()) {
+    if (!this.hasCustomAvatar()) {
       this.avatarPreview = this.avatarPadrao;
       this.avatarUrlInput = '';
       this.avatarPreviewErro = false;
@@ -443,9 +437,8 @@ export class PerfilComponent implements OnInit {
       return;
     }
 
-    if (!validarSenhaForte(this.novaSenha)) {
-      this.erroSenha =
-        'A nova senha deve ter 8+ caracteres com maiúscula, minúscula, número, símbolo e sem espaços.';
+    if (!isValidPassword(this.novaSenha)) {
+      this.erroSenha = 'Senha precisa de 8+ caracteres (Aa, 0-9 e símbolo).';
       return;
     }
 
@@ -496,7 +489,7 @@ export class PerfilComponent implements OnInit {
 
   mediaNotas(): string {
     if (this.minhasReviews.length === 0) {
-      return '—';
+      return '-';
     }
     const soma = this.minhasReviews.reduce((acc, r) => acc + (r.nota || 0), 0);
     return (soma / this.minhasReviews.length).toFixed(1);

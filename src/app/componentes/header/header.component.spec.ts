@@ -3,7 +3,6 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Usuario } from '../../Usuario';
-import { TemaService } from '../../servicos/tema.service';
 import { UsuarioService } from '../../servicos/usuario.service';
 import { HeaderComponent } from './header.component';
 
@@ -143,26 +142,6 @@ describe('HeaderComponent', () => {
     expect(menuText).not.toContain('Gerenciar Catálogo');
     expect(menuText).toContain('Entrar');
     expect(menuText).toContain('Criar Conta');
-  });
-
-  it('deve alternar o tema escuro e trocar o icone Home para branco', () => {
-    const fixture = TestBed.createComponent(HeaderComponent);
-    const temaService = TestBed.inject(TemaService);
-    const el = fixture.nativeElement as HTMLElement;
-
-    fixture.componentRef.setInput('modo', 'planos');
-    fixture.detectChanges();
-
-    (el.querySelector('.btn-menu-hamburguer') as HTMLButtonElement).click();
-    fixture.detectChanges();
-
-    (el.querySelector('.btn-tema-menu') as HTMLButtonElement).click();
-    fixture.detectChanges();
-
-    expect(temaService.modoEscuro).toBe(true);
-    expect(document.body.classList.contains('tema-escuro')).toBe(true);
-    const homeImg = el.querySelector('a[title="Voltar para Home"] img') as HTMLImageElement;
-    expect(homeImg.getAttribute('src')).toBe('img/assets/icone-home-branco.svg');
   });
 
   it('deve exibir avatar customizado no header quando diferente do padrao', () => {

@@ -118,4 +118,33 @@ describe('YoutubePlayerComponent', () => {
     const tempo = fixture.nativeElement.querySelector('.yt-tempo') as HTMLElement;
     expect(tempo.textContent).toContain('0:12 / 1:18');
   });
+
+  it('deve exibir poster quando autoplay=false e iniciar iframe com audio ao clicar', () => {
+    const fixture = TestBed.createComponent(YoutubePlayerComponent);
+    const comp = fixture.componentInstance;
+    comp.youtubeId = 'z9gIOmX1G-s';
+    comp.autoplay = false;
+    comp.posterUrl = 'https://i.ytimg.com/vi/z9gIOmX1G-s/sddefault.jpg';
+    comp.ngOnChanges({
+      youtubeId: new SimpleChange(undefined, 'z9gIOmX1G-s', true),
+      autoplay: new SimpleChange(true, false, true),
+      posterUrl: new SimpleChange('', comp.posterUrl, true)
+    });
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('iframe')).toBeNull();
+    const posterBtn = fixture.nativeElement.querySelector('.yt-poster-btn') as HTMLButtonElement;
+    expect(posterBtn).not.toBeNull();
+    const posterImg = posterBtn.querySelector('.yt-poster-img') as HTMLImageElement;
+    expect(posterImg.getAttribute('src')).toBe('https://i.ytimg.com/vi/z9gIOmX1G-s/sddefault.jpg');
+
+    posterBtn.click();
+    fixture.detectChanges();
+
+    const iframe = fixture.nativeElement.querySelector('iframe') as HTMLIFrameElement;
+    expect(iframe).not.toBeNull();
+    const src = iframe.getAttribute('src') || '';
+    expect(src).toContain('autoplay=1');
+    expect(src).toContain('mute=0');
+  });
 });

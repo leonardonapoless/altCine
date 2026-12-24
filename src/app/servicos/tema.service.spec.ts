@@ -28,25 +28,18 @@ describe('TemaService', () => {
     expect(document.documentElement.getAttribute('data-bs-theme')).toBe('light');
   });
 
-  it('deve carregar o modo escuro salvo no localStorage', () => {
+  it('deve manter modo claro mesmo quando houver preferencia salva no localStorage', () => {
     localStorage.setItem('altcine-tema', 'escuro');
 
     service.carregarTema();
 
-    expect(service.modoEscuro).toBe(true);
-    expect(document.body.classList.contains('tema-escuro')).toBe(true);
-    expect(document.documentElement.getAttribute('data-bs-theme')).toBe('dark');
+    expect(service.modoEscuro).toBe(false);
+    expect(document.body.classList.contains('tema-escuro')).toBe(false);
+    expect(document.documentElement.getAttribute('data-bs-theme')).toBe('light');
   });
 
-  it('deve alternar entre claro e escuro e persistir no localStorage', () => {
+  it('deve manter modo claro ao alternar tema e persistir claro no localStorage', () => {
     service.carregarTema();
-    service.alternarTema();
-
-    expect(service.modoEscuro).toBe(true);
-    expect(localStorage.getItem('altcine-tema')).toBe('escuro');
-    expect(document.body.classList.contains('tema-escuro')).toBe(true);
-    expect(document.documentElement.getAttribute('data-bs-theme')).toBe('dark');
-
     service.alternarTema();
 
     expect(service.modoEscuro).toBe(false);
@@ -67,7 +60,7 @@ describe('TemaService', () => {
     expect(service.modoEscuro).toBe(false);
 
     expect(() => service.alternarTema()).not.toThrow();
-    expect(service.modoEscuro).toBe(true);
-    expect(document.body.classList.contains('tema-escuro')).toBe(true);
+    expect(service.modoEscuro).toBe(false);
+    expect(document.body.classList.contains('tema-escuro')).toBe(false);
   });
 });

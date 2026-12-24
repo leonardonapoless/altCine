@@ -4,12 +4,10 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { UsuarioService } from '../../servicos/usuario.service';
 import { VALIDACAO_DIRECTIVES } from '../../validadores/validacao.directives';
 import {
-  RequisitosSenha,
-  avaliarForcaSenha,
-  validarEmailRobusto,
-  validarNomeCompleto,
-  validarNomeUsuario,
-  validarSenhaForte
+  isValidEmail,
+  isValidFullName,
+  isValidPassword,
+  isValidUsername
 } from '../../validadores/validacao.util';
 
 @Component({
@@ -52,20 +50,16 @@ export class CadastroComponent implements OnInit {
     });
   }
 
-  get requisitosSenha(): RequisitosSenha {
-    return avaliarForcaSenha(this.senha);
-  }
-
   alternarMostrarSenha(): void {
     this.mostrarSenha = !this.mostrarSenha;
   }
 
-  dadosValidos(): boolean {
+  isFormValid(): boolean {
     return (
-      validarNomeCompleto(this.nomeCompleto) &&
-      validarNomeUsuario(this.nomeUsuario) &&
-      validarEmailRobusto(this.email) &&
-      validarSenhaForte(this.senha) &&
+      isValidFullName(this.nomeCompleto) &&
+      isValidUsername(this.nomeUsuario) &&
+      isValidEmail(this.email) &&
+      isValidPassword(this.senha) &&
       this.confirmarSenha === this.senha
     );
   }
@@ -77,10 +71,9 @@ export class CadastroComponent implements OnInit {
 
     this.erro = '';
 
-    if (form?.invalid || !this.dadosValidos()) {
+    if (form?.invalid || !this.isFormValid()) {
       form?.control.markAllAsTouched();
-      this.erro =
-        'Preencha todos os campos corretamente. A senha deve ter 8+ caracteres com maiúscula, minúscula, número e símbolo.';
+      this.erro = 'Revise os campos destacados.';
       return;
     }
 

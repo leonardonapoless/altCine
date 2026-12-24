@@ -1,5 +1,5 @@
 <main class="detalhe-pagina-root">
-  @if (naoEncontrado) {
+  @if (isNotFound) {
     <div class="container-xxl py-4 px-3 px-md-5 detalhe-pagina">
       <section class="card-detalhes p-4 p-md-5 text-center nao-encontrado-card" aria-labelledby="tituloNaoEncontrado">
         <span class="badge-categoria fonte-kumbh">ACERVO ALTCINE: 404</span>
@@ -137,7 +137,7 @@
               <div class="mt-2 d-flex flex-wrap gap-4 align-items-center">
                 <a
                   routerLink="/filmes"
-                  [queryParams]="filme.id && filme.id !== 'f1' ? { filme: filme.id } : null"
+                  [queryParams]="{ filme: filme.id || 'f1' }"
                   class="btn-onde-assistir detalhe-btn-sessoes">
                   <img src="img/assets/ticket-left.svg" alt="" class="ingresso-esq" width="44" height="54">
                   <span>VER SESSÕES</span>
@@ -157,8 +157,7 @@
       <div class="container-xxl px-3 px-md-5 detalhe-pagina">
         <div class="detalhe-trailer-secao mx-auto">
           <div class="detalhe-trailer-cabecalho mb-4">
-            <span class="detalhe-player-tag">SALA DE PROJEÇÃO</span>
-            <h2 id="tituloTrailerSecao" class="detalhe-trailer-titulo mb-0">TRAILER E CENAS</h2>
+            <h2 id="tituloTrailerSecao" class="detalhe-trailer-titulo mb-0">TRAILER</h2>
           </div>
 
           <div class="detalhe-player-janela">
@@ -167,6 +166,8 @@
                 [youtubeId]="filme.youtubeId || 'z9gIOmX1G-s'"
                 [cardRef]="filme.id || 'f1'"
                 [titulo]="'Trailer de ' + filme.titulo"
+                [autoplay]="false"
+                [posterUrl]="filme.trailerImg || ''"
                 iframeClass="trailer-iframe">
               </app-youtube-player>
             </div>
@@ -213,7 +214,7 @@
                           role="radio"
                           [attr.data-nota]="n"
                           [attr.aria-checked]="notaReview === n"
-                          [attr.aria-label]="n + ' de 5 — ' + rotuloNota(n)"
+                          [attr.aria-label]="n + ' de 5 - ' + rotuloNota(n)"
                           [class.tomate-selecionado]="n === notaReview"
                           [class.tomate-hover]="n === notaHover && n !== notaReview"
                           (click)="selecionarNota(n)"
@@ -240,7 +241,14 @@
                 </div>
 
                 <div class="mb-3">
-                  <label for="reviewTexto" class="detalhe-mesa-label">Sua crítica</label>
+                  <div class="campo-topo-linha">
+                    <label for="reviewTexto" class="detalhe-mesa-label">Sua crítica</label>
+                    @if ((textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.touched || reviewForm.submitted)) {
+                      <span id="erroReviewTexto" class="msg-validacao-erro" role="alert">
+                        Mín. 10 caracteres
+                      </span>
+                    }
+                  </div>
                   <textarea
                     id="reviewTexto"
                     name="texto"
@@ -253,15 +261,9 @@
                     #textoCtrl="ngModel"
                     class="detalhe-textarea-editorial"
                     placeholder="Conte o que achou da direção, fotografia ou ritmo (mínimo 10 caracteres)..."
-                    [class.campo-invalido]="(textoCtrl.invalid || textoCurto()) && (textoCtrl.dirty || textoCtrl.touched || reviewForm.submitted)"
-                    [class.campo-valido]="textoCtrl.valid && !textoCurto() && (textoCtrl.dirty || textoCtrl.touched)"
-                    [attr.aria-invalid]="(textoCtrl.invalid || textoCurto()) && (textoCtrl.dirty || textoCtrl.touched || reviewForm.submitted) ? 'true' : 'false'"
-                    aria-describedby="erroReviewTexto contadorReviewTexto"></textarea>
-                  @if ((textoCtrl.invalid || textoCurto()) && (textoCtrl.dirty || textoCtrl.touched || reviewForm.submitted)) {
-                    <p id="erroReviewTexto" class="msg-validacao-erro" role="alert">
-                      O review precisa ter pelo menos 10 caracteres.
-                    </p>
-                  }
+                    [class.campo-invalido]="(textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.touched || reviewForm.submitted)"
+                    [attr.aria-invalid]="(textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.touched || reviewForm.submitted) ? 'true' : 'false'"
+                    [attr.aria-describedby]="(textoCtrl.invalid || isReviewTooShort()) && (textoCtrl.touched || reviewForm.submitted) ? 'erroReviewTexto contadorReviewTexto' : 'contadorReviewTexto'"></textarea>
                   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2">
                     <p id="contadorReviewTexto" class="detalhe-contador mb-0">
                       {{ textoReview.trim().length }}/400 caracteres

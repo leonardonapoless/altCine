@@ -60,7 +60,7 @@
               routerLink="/perfil"
               class="acao-icone acao-perfil-header badge-usuario-header text-decoration-none"
               title="Meu Perfil">
-              @if (temAvatarCustomizado() && !avatarHeaderErro) {
+              @if (hasCustomAvatar() && !avatarHeaderErro) {
                 <img
                   [src]="usuarioLogado.avatar"
                   [alt]="'Foto de ' + usuarioLogado.nomeCompleto"
@@ -89,7 +89,7 @@
               routerLink="/perfil"
               class="acao-icone acao-perfil-header badge-usuario-header text-decoration-none"
               title="Meu Perfil">
-              @if (temAvatarCustomizado() && !avatarHeaderErro) {
+              @if (hasCustomAvatar() && !avatarHeaderErro) {
                 <img
                   [src]="usuarioLogado.avatar"
                   [alt]="'Foto de ' + usuarioLogado.nomeCompleto"
@@ -135,7 +135,7 @@
               <a routerLink="/perfil" routerLinkActive="link-ativo" (click)="fecharMenu()">
                 Meu Perfil
               </a>
-              @if (ehAdmin()) {
+              @if (isAdmin()) {
                 <a routerLink="/gerenciar" routerLinkActive="link-ativo" (click)="fecharMenu()">
                   Gerenciar Catálogo
                 </a>

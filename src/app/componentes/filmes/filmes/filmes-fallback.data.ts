@@ -292,7 +292,7 @@ export const FILMES_FALLBACK: Filme[] = [
   },
   {
     id: 'f19',
-    titulo: 'La Haine — O Ódio',
+    titulo: 'La Haine - O Ódio',
     diretor: 'Mathieu Kassovitz',
     pais: 'França',
     duracaoMin: 98,

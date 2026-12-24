@@ -46,12 +46,12 @@ export class HeaderComponent implements OnInit {
       });
   }
 
-  temAvatarCustomizado(): boolean {
+  hasCustomAvatar(): boolean {
     return Boolean(this.usuarioLogado?.avatar && this.usuarioLogado.avatar !== 'img/assets/boy.svg');
   }
 
-  ehAdmin(): boolean {
-    return this.usuarioService.ehAdmin(this.usuarioLogado);
+  isAdmin(): boolean {
+    return this.usuarioService.isAdmin(this.usuarioLogado);
   }
 
   aoErrarAvatarHeader(): void {

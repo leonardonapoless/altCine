@@ -30,7 +30,7 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should load saved theme on init', () => {
+  it('should load theme on init keeping light mode', () => {
     localStorage.setItem('altcine-tema', 'escuro');
     const temaService = TestBed.inject(TemaService);
     const spy = vi.spyOn(temaService, 'carregarTema');
@@ -39,7 +39,7 @@ describe('AppComponent', () => {
     fixture.detectChanges();
 
     expect(spy).toHaveBeenCalledTimes(1);
-    expect(document.body.classList.contains('tema-escuro')).toBe(true);
+    expect(document.body.classList.contains('tema-escuro')).toBe(false);
   });
 
   it('should update header mode, background class and footer visibility per route', async () => {

@@ -97,7 +97,7 @@
 
 .caixa-sugestao-pill {
   background-color: #f7f6e6;
-  border: 2px solid #2b2738;
+  border: 2px solid #52525b;
   border-radius: 14px;
   padding: 12px 14px 10px;
   display: flex;
@@ -117,14 +117,9 @@
   box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.24);
 }
 
-.caixa-sugestao-pill.caixa-sugestao-valida:focus-within {
-  border-color: #4ade80;
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
-}
-
 .caixa-sugestao-pill.caixa-sugestao-enviada {
-  border-color: var(--cor-amarelo-bloco);
-  box-shadow: 0 0 0 3px rgba(253, 251, 169, 0.22);
+  border-color: var(--cor-roxo);
+  box-shadow: 0 0 0 3px rgba(172, 132, 255, 0.22);
 }
 
 .campo-sugestao {
@@ -171,13 +166,9 @@
   color: #b91c1c;
 }
 
-.sugestao-atalho {
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: rgba(17, 17, 17, 0.08);
-  color: rgba(17, 17, 17, 0.58);
-  font-size: 0.68rem;
-  letter-spacing: 0.02em;
+.sugestao-erro-inline {
+  color: #b91c1c;
+  font-weight: 700;
 }
 
 .btn-enviar-sugestao {
@@ -275,11 +266,5 @@
 
   .footer-logo {
     width: 170px;
-  }
-}
-
-@media (max-width: 575px) {
-  .sugestao-atalho {
-    display: none;
   }
 }

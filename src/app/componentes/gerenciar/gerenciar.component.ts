@@ -10,7 +10,7 @@ import { VALIDACAO_DIRECTIVES } from '../../validadores/validacao.directives';
 import {
   correspondeBusca,
   extrairYoutubeId,
-  validarDataCalendario
+  isValidCalendarDate
 } from '../../validadores/validacao.util';
 
 interface FilmeFormulario {
@@ -151,7 +151,7 @@ export class GerenciarComponent implements OnInit {
     }
 
     if (
-      !validarDataCalendario(
+      !isValidCalendarDate(
         this.filmeModelo.dataDia.trim(),
         this.filmeModelo.dataMes.trim(),
         this.filmeModelo.dataAno.trim()
@@ -571,13 +571,5 @@ export class GerenciarComponent implements OnInit {
       formato: '',
       distanciaKm: 5
     };
-  }
-
-  private normalizarTexto(valor: string): string {
-    return (valor || '')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .trim();
   }
 }

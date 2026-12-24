@@ -102,7 +102,7 @@ export class ReviewBannerComponent implements OnInit {
     return `img/assets/tomate-${nivel}.svg`;
   }
 
-  estaExpandido(review: Review): boolean {
+  isExpanded(review: Review): boolean {
     return this.expandidos().has(this.reviewKey(review));
   }
 

@@ -81,7 +81,7 @@
     <div class="text-center mt-2">
       <a
         routerLink="/filmes"
-        [queryParams]="filme.id && filme.id !== 'f1' ? { filme: filme.id } : null"
+        [queryParams]="{ filme: filme.id || 'f1' }"
         class="btn-onde-assistir btn-onde-assistir-card">
         <img src="img/assets/ticket-left.svg" alt="" class="ingresso-esq" width="52" height="64">
         <span class="texto-onde-assistir">ONDE ASSISTIR</span>
